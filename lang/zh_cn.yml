@@ -1,6 +1,11 @@
 # XPVaultEconomy – 简体中文文本（MiniMessage 格式，占位符写在 {花括号} 中）。
 # 将 en.yml 复制为 <code>.yml（例如 fr.yml）即可添加语言。缺失的键会回退为英语。
 # 编辑后执行 /economy admin reload（或 /vadmin language reload）。
+area-flag:
+  online-rewards: "在线奖励"
+  online-rewards-desc: "禁用后，玩家在此区域内停留的时间不计入在线经验奖励。"
+  cheques: "支票兑付"
+  cheques-desc: "禁用后，玩家无法在此区域内兑付经验支票。"
 currency:
   singular: "经验值"
   plural: "经验值"

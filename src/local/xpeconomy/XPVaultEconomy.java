@@ -68,6 +68,7 @@ public final class XPVaultEconomy extends JavaPlugin implements Listener {
     private RewardActivity rewardActivity;
     private long afkTimeoutMillis;
     private Lang lang;
+    private EconomyFlags flags = EconomyFlags.NONE;
     private String languageSetting = "auto";
     private final Map<UUID, StoredAccount> accounts = new ConcurrentHashMap<>();
     private final Map<String, UUID> names = new ConcurrentHashMap<>();
@@ -172,6 +173,7 @@ public final class XPVaultEconomy extends JavaPlugin implements Listener {
         privacy = new BalancePrivacy(getDataFolder().toPath().resolve("data/player-privacy.json"), core.data().files());
         if (!privacy.readable()) getLogger().warning("Player privacy storage is unreadable; public balance visibility is disabled.");
         lang = core.lang().register(this);
+        registerAreaFlags();
         paymentCommands = new PaymentCommands(this, core, paymentDesk);
         applyLanguageSetting();
         registerCommands();
@@ -658,6 +660,7 @@ public final class XPVaultEconomy extends JavaPlugin implements Listener {
         if (lang != null) {
             lang.reload();
             applyLanguageSetting();
+            registerAreaFlags();
         }
         EconomySettings next = EconomySettings.read(getConfig(), maximumBalance);
         EconomySettings previous = settings;
@@ -806,6 +809,12 @@ public final class XPVaultEconomy extends JavaPlugin implements Listener {
     Lang lang() {
         return lang;
     }
+
+    private void registerAreaFlags() {
+        flags = EconomyFlags.register(CoreApi.has("area-flags"), core, this, lang);
+    }
+
+    EconomyFlags flags() { return flags; }
 
     /**
      * /money, /pay, /baltop and /economy as Vystorm Core command trees ({@link EconomyCommands}). Registered in
@@ -959,6 +968,11 @@ public final class XPVaultEconomy extends JavaPlugin implements Listener {
             return;
         }
 
+        if (!flags.onlineRewards(player)) {
+            putOnlineReward(new OnlineRewardState(player.getUniqueId(), player.getName(), previous.completedIntervals(),
+                    previous.fractionalXp(), previous.partialIntervalMillis(), now));
+            return;
+        }
         long elapsed = rewardActivity == null ? Math.max(0L, now - previous.lastActiveEpochMillis())
                 : rewardActivity.eligible(player.getUniqueId(), previous.lastActiveEpochMillis(), now);
         long accumulated = saturatingAdd(previous.partialIntervalMillis(), elapsed);

@@ -1,4 +1,9 @@
 # Français — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+area-flag:
+  online-rewards: "Bonus de présence"
+  online-rewards-desc: "Si cette option est refusée, le temps passé dans cette zone ne compte plus pour le bonus d’XP."
+  cheques: "Encaissement des chèques"
+  cheques-desc: "Si cette option est refusée, les joueurs ne peuvent pas encaisser de chèques d’XP dans cette zone."
 currency:
   singular: XP point
   plural: XP points

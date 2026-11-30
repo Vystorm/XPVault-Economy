@@ -1,6 +1,11 @@
 # XPVaultEconomy – English texts (MiniMessage formatting, placeholders in {curly braces}).
 # Copy this file to <code>.yml (e.g. fr.yml) to add a language. Missing keys fall back to English.
 # After editing run /economy admin reload (or /vadmin language reload).
+area-flag:
+  online-rewards: "Online rewards"
+  online-rewards-desc: "Denying this flag pauses online XP rewards in this area."
+  cheques: "Cheque redemption"
+  cheques-desc: "Denying this flag prevents players from redeeming XP cheques in this area."
 currency:
   singular: "XP point"
   plural: "XP points"

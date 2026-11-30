@@ -41,6 +41,27 @@ class SwitchesTest {
             "banks_count", "goal_percent", "reward_streak", "reward_next_xp", "reward_remaining", "accounts");
     @TempDir Path dir;
 
+    @Test void deniedRewardTimeIsDiscardedAndExistingProgressResumes() throws Exception {
+        XPVaultEconomy plugin = plugin();
+        Player player = player();
+        UUID id = player.getUniqueId();
+        var states = new HashMap<UUID, OnlineRewardState>();
+        states.put(id, new OnlineRewardState(id, "Tester", 3, 0.25, 500, 1000));
+        EconomyFlags flags = mock(EconomyFlags.class);
+        when(flags.onlineRewards(player)).thenReturn(false, true);
+        field(plugin, "flags", flags);
+        field(plugin, "onlineRewards", states);
+        field(plugin, "revision", new java.util.concurrent.atomic.AtomicLong());
+        field(plugin, "onlineRewardIntervalMillis", 60_000L);
+
+        Class<?>[] signature = {Player.class, long.class};
+        call(plugin, "processOnlineReward", signature, player, 121_000L);
+        assertEquals(new OnlineRewardState(id, "Tester", 3, 0.25, 500, 121_000), states.get(id));
+        call(plugin, "processOnlineReward", signature, player, 122_000L);
+        assertEquals(new OnlineRewardState(id, "Tester", 3, 0.25, 1500, 122_000), states.get(id));
+        verify(plugin, never()).deposit(eq(player), anyLong());
+    }
+
     // ------------------------------------------------------------------ config, descriptions, old configs
 
     @Test void givenPackagedConfig_whenRead_thenEverySwitchIsOnAndExplained() {

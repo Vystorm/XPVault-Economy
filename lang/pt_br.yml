@@ -1,4 +1,9 @@
 # Português (Brasil) — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+area-flag:
+  online-rewards: "Bônus por tempo online"
+  online-rewards-desc: "Ao negar esta permissão, o tempo passado nesta área deixa de contar para o bônus de XP."
+  cheques: "Resgate de cheques"
+  cheques-desc: "Ao negar esta permissão, os jogadores ficam impedidos de resgatar cheques de XP nesta área."
 currency:
   singular: XP ponto
   plural: XP pontos

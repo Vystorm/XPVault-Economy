@@ -163,6 +163,13 @@ refunded, and issued cheques can still be redeemed while their switch is off.
 
 XP as the Vault currency, `/money` and the admin tools have no switch: they are the plugin itself.
 
+## Area flags
+
+With Vystorm Core 0.74.0 or newer and Vystorm Protect, open **Plugins → XPVaultEconomy** in Protect's area menu.
+
+- `online-rewards` pauses online bonus progress while the player is in the area. Progress already earned carries over.
+- `cheques` controls redemption at the clicked block, or at the player's position when clicking the air. A denied cheque can still be redeemed elsewhere.
+
 ## Placeholders
 
 The plugin registers its values with Vystorm Core under the namespace `xpvault`; `/vadmin placeholders xpvault` lists

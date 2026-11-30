@@ -43,6 +43,31 @@ class SharedEventStagesTest {
         return player;
     }
 
+    @Test void deniedChequeKeepsItsItemAndLedgerEntry(@TempDir Path dir) throws Exception {
+        XPVaultEconomy plugin = mock(XPVaultEconomy.class);
+        when(plugin.getName()).thenReturn("XPVaultEconomy");
+        when(plugin.namespace()).thenReturn("xpvaulteconomy");
+        EconomyFlags flags = mock(EconomyFlags.class);
+        when(plugin.flags()).thenReturn(flags);
+        ChequeLedger ledger = new ChequeLedger(dir.resolve("cheques.json"), AtomicFilesInterface.DEFAULT);
+        String chequeId = ledger.issue(id, 20, 1, 1000).getFirst().id();
+        Cheques cheques = org.mockito.Mockito.spy(new Cheques(plugin, mock(PlatformCompatInterface.class), ledger));
+        Player player = player();
+        var hand = player.getInventory().getItemInMainHand();
+        org.mockito.Mockito.doReturn(chequeId).when(cheques).chequeId(hand);
+        Block block = mock(Block.class);
+        when(block.getLocation()).thenReturn(new org.bukkit.Location(null, 8, 9, 10));
+        var click = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, null, block, BlockFace.UP);
+        cheques.redeem(click);
+        verify(flags).redeemCheque(player, block.getLocation());
+        assertFalse(click.isCancelled());
+        cheques.redeem(new PlayerInteractEvent(player, Action.RIGHT_CLICK_AIR, null, null, BlockFace.SELF));
+        verify(flags).redeemCheque(player, player.getLocation());
+        assertEquals(20, ledger.get(chequeId).orElseThrow().amount());
+        verify(hand, never()).setAmount(org.mockito.ArgumentMatchers.anyInt());
+        verify(plugin, never()).deposit(org.mockito.ArgumentMatchers.eq(player), org.mockito.ArgumentMatchers.anyLong());
+    }
+
     @Test void givenInteraction_whenCalledByCoresStages_thenOnlyAnInteractionThatWasNotDeniedCountsAsActivity() {
         AtomicLong now = new AtomicLong(1000);
         RewardActivity activity = new RewardActivity(now::get, () -> 10_000L);

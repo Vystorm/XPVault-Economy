@@ -1,4 +1,9 @@
 # Italiano — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+area-flag:
+  online-rewards: "Premi di presenza"
+  online-rewards-desc: "Se neghi questo permesso, il tempo trascorso in quest’area non conta per il bonus XP."
+  cheques: "Riscossione degli assegni"
+  cheques-desc: "Se neghi questo permesso, i giocatori non possono riscuotere assegni XP in quest’area."
 currency:
   singular: XP punti
   plural: XP punti

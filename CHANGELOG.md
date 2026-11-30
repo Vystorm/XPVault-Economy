@@ -1,3 +1,7 @@
+## 1.29.0-26.2 — 2026-11-29
+
+- With Vystorm Core 0.74.0 or newer and Vystorm Protect, the **Plugins** section of Protect's area menu lets you pause online XP rewards and block cheque redemption independently in each area. Players keep their reward progress and can take their cheques elsewhere. Without this integration, both features work as before.
+
 ## 1.28.0-26.2 — 2026-11-27
 
 - New in the XP account menu: **Request XP** in the "More" area. It opens a form in the same menu with the player, the XP points and the purpose, and "Send request" does what `/economy request <player> <XP> <purpose>` does, with the same checks, limits and messages. The player confirms the request before any XP moves, as before.

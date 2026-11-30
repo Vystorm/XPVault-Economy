@@ -1,4 +1,9 @@
 # Русский — UTF-8. Keep keys, placeholders and formatting tokens unchanged.
+area-flag:
+  online-rewards: "Награды за время в игре"
+  online-rewards-desc: "При запрете время в этой области не засчитывается для получения бонусного опыта."
+  cheques: "Обналичивание чеков"
+  cheques-desc: "При запрете игроки не могут обналичивать чеки на опыт в этой области."
 currency:
   singular: Точка XP
   plural: XP баллов

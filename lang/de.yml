@@ -1,5 +1,10 @@
 # XPVaultEconomy – deutsche Texte (MiniMessage, Platzhalter in {geschweiften Klammern}).
 # Fehlende Schlüssel fallen auf die mitgelieferte Datei zurück; nach Änderungen /economy admin reload.
+area-flag:
+  online-rewards: "Online-Bonus"
+  online-rewards-desc: "Bei verweigerter Freigabe pausiert der Online-XP-Bonus in diesem Gebiet."
+  cheques: "Scheckeinlösung"
+  cheques-desc: "Bei verweigerter Freigabe können Spieler in diesem Gebiet keine XP-Schecks einlösen."
 currency:
   singular: "XP-Punkt"
   plural: "XP-Punkte"

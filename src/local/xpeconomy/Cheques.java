@@ -131,6 +131,8 @@ final class Cheques implements Listener {
         ItemStack hand = player.getInventory().getItemInMainHand();
         String id = chequeId(hand);
         if (id == null) return;
+        var block = event.getClickedBlock();
+        if (!economy.flags().redeemCheque(player, block == null ? player.getLocation() : block.getLocation())) return;
         event.setCancelled(true);
         if (!player.hasPermission("xpeconomy.cheque")) { economy.lang().send(player, "common.no-permission"); return; }
         if (!ledger.readable()) { economy.lang().send(player, "cheque.unavailable"); return; }
