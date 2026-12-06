@@ -1,3 +1,25 @@
+## 1.30.2-26.2 — 2026-12-04
+
+- A broken config stops full-mode startup before Vault registration. Lowering the balance limit preserves existing XP. The migration preview verifies backups of saved local wallets. MySQL saves changed rows and checks their previous values before writing.
+- Term deposits keep their agreed interest. Oversized matured deposits pay out as space becomes available. Donation refunds settle independently, and owners can see when a goal is waiting for payout.
+- Choose rights when adding a bank member. Bank history records membership changes and keeps closed-bank logs for admin lookup. Banks can stop accepting new deposits while players withdraw their XP.
+- Players can edit standing orders without another first payment. Cancellation shows the next payment, missed dates during downtime are skipped, and players get one summary of offline payment failures on return.
+- Open requests generate a join reminder. Definitely unpaid requests can be retried. Staff can inspect interrupted requests and record a resolution with `/economy admin review [ID paid|unpaid]`.
+- Cheques show the issuing server and available inventory space. Sneak-right-click to redeem. Right-clicking in the air shows instructions in the holder’s language.
+- Bonus displays reflect area restrictions and full balances. Players can choose individual, summarized or silent bonus notices. Incoming payment popups are optional.
+- Statements include term deposits and donation goals. CSV exports keep distinct snapshots. Personal history shows the counterparty, and admin adjustments can include a reason.
+- Transfer and goal forms preserve entered values. Amounts accept shorthand and grouped numbers. Sync and save timers and the tutorial switch now reload. A separate optional first-login grant supplements imported XP. Added a Simplified Chinese guide and clarified wallet risks in every guide.
+
+## 1.30.1-26.2 — 2026-12-03
+
+- XP Account now opens a paged payment inbox, bill splitting with a share preview, cheque issuance and payment settings. Open incoming requests appear first. Players can search their block list and see their remaining daily allowance.
+- Every donation goal has a Donate button. Cancelling shows the refund and donor count first. Bank history has page controls, and editing a member starts with their saved policy.
+- Short forms of `/pay` open the transfer form. Saved payees appear in favourite completion even when offline. Cheques and in-game admin balance changes show the amount before confirmation.
+
+## 1.30.0-26.2 — 2026-12-03
+
+- Shops can now charge or award whole XP points to online players when Vystorm Core is missing or too old. Lite mode uses the player's XP bar as their balance. VaultUnlocked is still required. Install Core 0.65.0 or newer for offline accounts, player commands, menus, and online rewards.
+
 ## 1.29.0-26.2 — 2026-11-29
 
 - With Vystorm Core 0.74.0 or newer and Vystorm Protect, the **Plugins** section of Protect's area menu lets you pause online XP rewards and block cheque redemption independently in each area. Players keep their reward progress and can take their cheques elsewhere. Without this integration, both features work as before.

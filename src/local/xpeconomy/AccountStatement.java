@@ -30,7 +30,9 @@ record AccountStatement(UUID account, int days, long from, long until, List<Tran
 
     Map<String, Totals> byCause() {
         Map<String, Totals> result = new LinkedHashMap<>();
-        for (String cause : List.of("pay", "standing", "bank", "credit", "debit", "set")) {
+        Set<String> causes = new LinkedHashSet<>(List.of("pay", "standing", "bank", "credit", "debit", "set"));
+        rows.forEach(row -> causes.add(row.cause()));
+        for (String cause : causes) {
             var group = rows.stream().filter(b -> b.cause().equals(cause)).toList();
             if (!group.isEmpty()) result.put(cause, sum(group));
         }
@@ -59,8 +61,6 @@ record AccountStatement(UUID account, int days, long from, long until, List<Tran
         for (var b : rows) csv.append(b.paymentId()).append(',').append(Instant.ofEpochMilli(b.time())).append(',')
                 .append(account).append(',').append(b.counterparty() == null ? "" : b.counterparty()).append(',').append(b.cause())
                 .append(',').append(b.before()).append(',').append(b.after()).append(',').append(b.after() - b.before()).append('\n');
-        Path file = folder.resolve(account + "-statement-" + days + "d.csv");
-        files.write(file, csv.toString().getBytes(StandardCharsets.UTF_8));
-        return file;
+        return TransactionHistory.writeExport(files, folder, account + "-statement-" + days + "d", csv.toString());
     }
 }

@@ -45,8 +45,10 @@ class SharedEventStagesTest {
 
     @Test void deniedChequeKeepsItsItemAndLedgerEntry(@TempDir Path dir) throws Exception {
         XPVaultEconomy plugin = mock(XPVaultEconomy.class);
-        when(plugin.getName()).thenReturn("XPVaultEconomy");
-        when(plugin.namespace()).thenReturn("xpvaulteconomy");
+        var owner = mock(org.bukkit.plugin.java.JavaPlugin.class);
+        when(plugin.owner()).thenReturn(owner);
+        when(owner.getName()).thenReturn("XPVaultEconomy");
+        when(owner.namespace()).thenReturn("xpvaulteconomy");
         EconomyFlags flags = mock(EconomyFlags.class);
         when(plugin.flags()).thenReturn(flags);
         ChequeLedger ledger = new ChequeLedger(dir.resolve("cheques.json"), AtomicFilesInterface.DEFAULT);
@@ -58,6 +60,9 @@ class SharedEventStagesTest {
         Block block = mock(Block.class);
         when(block.getLocation()).thenReturn(new org.bukkit.Location(null, 8, 9, 10));
         var click = new PlayerInteractEvent(player, Action.RIGHT_CLICK_BLOCK, null, block, BlockFace.UP);
+        cheques.redeem(click);
+        org.mockito.Mockito.verifyNoInteractions(flags);
+        when(player.isSneaking()).thenReturn(true);
         cheques.redeem(click);
         verify(flags).redeemCheque(player, block.getLocation());
         assertFalse(click.isCancelled());
@@ -111,9 +116,11 @@ class SharedEventStagesTest {
 
     @Test void givenCheques_whenRegistered_thenRedeemingActsAndAlsoSeesClicksIntoTheAir(@TempDir Path dir) {
         XPVaultEconomy plugin = mock(XPVaultEconomy.class);
-        when(plugin.getName()).thenReturn("XPVaultEconomy");
-        when(plugin.namespace()).thenReturn("xpvaulteconomy");
-        when(plugin.isEnabled()).thenReturn(true);
+        var owner = mock(org.bukkit.plugin.java.JavaPlugin.class);
+        when(plugin.owner()).thenReturn(owner);
+        when(owner.getName()).thenReturn("XPVaultEconomy");
+        when(owner.namespace()).thenReturn("xpvaulteconomy");
+        when(owner.isEnabled()).thenReturn(true);
         Cheques cheques = new Cheques(plugin, mock(PlatformCompatInterface.class),
                 new ChequeLedger(dir.resolve("data/cheques.json"), AtomicFilesInterface.DEFAULT));
         EventStageTesting stages = EventStageTesting.detached();

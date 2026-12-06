@@ -7,7 +7,7 @@ import Vystorm.vystorm_core.lang.Lang;
 import Vystorm.vystorm_core.compat.dialog.DialogBody;
 import Vystorm.vystorm_core.compat.dialog.DialogInput;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.event.ClickEvent;
+
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -48,7 +48,7 @@ final class PaymentCommands {
                     lang.send(p, "requests.created", "count", count, "amount", plugin.formatPoints(p, total));
                 }
                 case "requests" -> {
-                    if (listsRequests(args)) list(p);
+                    if (listsRequests(args)) list(p, 1);
                     else if (args.length == 2 && args[0].equalsIgnoreCase("accept")) confirm(p, UUID.fromString(args[1]));
                     else if (args.length == 2 && args[0].equalsIgnoreCase("decline")) {
                         desk.decline(p.getUniqueId(), UUID.fromString(args[1])); lang.send(p, "requests.declined");
@@ -126,8 +126,8 @@ final class PaymentCommands {
             String purpose = String.valueOf(response.getText("purpose")).trim();
             command(p, "request", new String[] {target, amount, purpose});
         });
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "requests.dialog-title", "player", target),
-                body, inputs, List.of(send), p -> p.isOnline() && plugin.isEnabled(), () -> {}));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "requests.dialog-title", "player", target),
+                body, inputs, List.of(send), p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}));
     }
     /**
      * Asking for XP and accepting a request move XP, so they need payments.enabled; listing, declining, cancelling and
@@ -147,28 +147,145 @@ final class PaymentCommands {
         if (value == null) throw new IOException("invalid");
         return value;
     }
-    private void list(Player player) {
+    private void list(Player player, int requested) {
+        if (!allowed(player, Feature.REQUESTS)) return;
         var rows = desk.requests(player.getUniqueId());
-        if (rows.isEmpty()) { lang.send(player, "requests.empty"); return; }
-        for (var row : rows) {
+        var page = new MenuPage(requested, rows.size(), 5);
+        List<DialogBody> body = new ArrayList<>();
+        List<DialogButton> buttons = new ArrayList<>();
+        if (rows.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "requests.empty")));
+        for (var row : page.rows(rows)) {
             String state = row.status() == PaymentDesk.Status.OPEN && System.currentTimeMillis() >= row.expires()
                     ? "expired" : row.status().name().toLowerCase(Locale.ROOT);
             Component line = lang.component(player, "requests.row", "payer", plugin.displayName(plugin.player(row.payer())),
                     "payee", plugin.displayName(plugin.player(row.payee())), "amount", plugin.formatPoints(player, row.amount()),
                     "purpose", row.purpose(), "state", lang.component(player, stateKey(state)));
-            if (row.payer().equals(player.getUniqueId()) && state.equals("open")) {
-                line = line.append(Component.space()).append(lang.component(player, "requests.accept")
-                        .clickEvent(ClickEvent.runCommand("/economy requests accept " + row.id())))
-                        .append(Component.space()).append(lang.component(player, "requests.decline")
-                                .clickEvent(ClickEvent.runCommand("/economy requests decline " + row.id())));
-            }
-            if (row.payee().equals(player.getUniqueId()) && state.equals("open")) {
-                line = line.append(Component.space()).append(lang.component(player, "requests.cancel")
-                        .clickEvent(ClickEvent.runCommand("/economy requests cancel " + row.id())));
-            }
-            core.compat().platform().sendMessage(player, line);
+            body.add(DialogBody.plainMessage(line));
+            if (!state.equals("open")) continue;
+            if (row.payer().equals(player.getUniqueId())) {
+                if (plugin.on(Feature.PAYMENTS)) requestButton(player, buttons, row, "accept", page.number());
+                requestButton(player, buttons, row, "decline", page.number());
+            } else requestButton(player, buttons, row, "cancel", page.number());
         }
+        page.navigate(buttons, lang, player, n -> list(player, n));
+        if (plugin.on(Feature.PAYMENTS))
+            buttons.add(new DialogButton(lang.component(player, "qol.split"), (p, r) -> splitForm(p, List.of(), "", "")));
+        buttons.add(MenuButtons.back(core, plugin::openAccount));
+        dialog(player, "client.panel-more-requests", body, List.of(), buttons);
     }
+
+    private void requestButton(Player player, List<DialogButton> buttons, PaymentDesk.Request row, String action, int page) {
+        UUID other = row.payer().equals(player.getUniqueId()) ? row.payee() : row.payer();
+        var label = lang.component(player, "requests." + action).append(Component.space())
+                .append(Component.text(plugin.displayName(plugin.player(other)) + " · " + row.purpose() + " · " + plugin.formatPoints(player, row.amount())));
+        buttons.add(new DialogButton(label, (p, r) -> {
+            plugin.dispatch(p, "economy", new String[]{"requests", action, row.id().toString()});
+            if (!action.equals("accept")) list(p, page);
+        }));
+    }
+
+    private void dialog(Player player, String title, List<DialogBody> body, List<DialogInput> inputs, List<DialogButton> buttons) {
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, title), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}));
+    }
+
+    private boolean allowed(Player player, Feature feature) {
+        if (!player.hasPermission("xpeconomy.pay")) { lang.send(player, "common.no-permission"); return false; }
+        if (!plugin.on(feature)) { lang.send(player, "feature-off"); return false; }
+        return true;
+    }
+
+    private void splitForm(Player player, List<UUID> selected, String total, String purpose) {
+        if (!allowed(player, Feature.REQUESTS) || !allowed(player, Feature.PAYMENTS)) return;
+        List<DialogInput> inputs = new ArrayList<>();
+        inputs.add(DialogInput.text("total", lang.component(player, "qol.total")).initial(total).maxLength(16).build());
+        inputs.add(DialogInput.text("purpose", lang.component(player, "requests.dialog-purpose")).initial(purpose).maxLength(80).build());
+        var names = selected.stream().map(id -> plugin.displayName(plugin.player(id))).toList();
+        List<DialogBody> body = new ArrayList<>();
+        List<DialogButton> buttons = new ArrayList<>();
+        boolean picker = plugin.playerPickerAvailable();
+        if (picker) {
+            if (!names.isEmpty()) body.add(DialogBody.plainMessage(Component.text(String.join(", ", names))));
+            buttons.add(new DialogButton(lang.component(player, "qol.players"), (p, r) -> {
+                String enteredTotal = r.getText("total"), enteredPurpose = r.getText("purpose");
+                EconomyPicks.split(core, plugin, p, selected, ids -> splitForm(p, ids, enteredTotal, enteredPurpose));
+            }));
+        } else inputs.add(DialogInput.text("players", lang.component(player, "qol.payer-names")).initial(String.join(",", names)).maxLength(271).build());
+        buttons.add(new DialogButton(lang.component(player, "qol.preview"), (p, r) -> {
+            try {
+                List<UUID> ids = new ArrayList<>(selected);
+                if (!picker) for (String name : r.getText("players").split(",", -1)) {
+                    var target = plugin.resolveKnownPlayer(name.trim());
+                    if (target == null || !plugin.hasAccount(target.getUniqueId())) throw new IOException("account");
+                    ids.add(target.getUniqueId());
+                }
+                splitPreview(p, ids, amount(r.getText("total")), r.getText("purpose"));
+            } catch (IOException ex) { error(p, ex); }
+        }));
+        buttons.add(MenuButtons.back(core, p -> list(p, 1)));
+        dialog(player, "qol.split", body, inputs, buttons);
+    }
+
+    private void splitPreview(Player player, List<UUID> ids, long total, String purpose) throws IOException {
+        var shares = PaymentDesk.shares(player.getUniqueId(), ids, total);
+        if (purpose == null || purpose.isBlank()) throw new IOException("purpose");
+        List<DialogBody> body = new ArrayList<>();
+        body.add(DialogBody.plainMessage(Component.text(purpose)));
+        shares.forEach((id, share) -> body.add(DialogBody.plainMessage(Component.text(
+                plugin.displayName(plugin.player(id)) + " · " + plugin.formatPoints(player, share)))));
+        var send = new DialogButton(lang.component(player, "requests.dialog-send"), (p, r) -> {
+            if (!allowed(p, Feature.REQUESTS) || !allowed(p, Feature.PAYMENTS)) return;
+            try {
+                for (UUID id : ids) if (!plugin.hasAccount(id)) throw new IOException("account");
+                int count = create(p, ids, total, purpose);
+                lang.send(p, "requests.created", "count", count, "amount", plugin.formatPoints(p, total));
+                list(p, 1);
+            } catch (IOException ex) { error(p, ex); }
+        });
+        dialog(player, "qol.split", body, List.of(), List.of(send,
+                MenuButtons.back(core, p -> splitForm(p, ids, Long.toString(total), purpose))));
+    }
+
+    void settings(Player player, String search, int requested) {
+        if (!player.hasPermission("xpeconomy.pay")) { lang.send(player, "common.no-permission"); return; }
+        if (!desk.readable()) { lang.send(player, "requests.error.storage"); return; }
+        List<DialogBody> body = new ArrayList<>();
+        List<DialogInput> inputs = new ArrayList<>();
+        List<DialogButton> buttons = new ArrayList<>();
+        if (plugin.on(Feature.LIMITS)) {
+            var limit = desk.limit(player.getUniqueId());
+            body.add(DialogBody.plainMessage(lang.component(player, "requests.limits", "single", limit.single(), "daily", limit.daily(), "spent", limit.spent())));
+            body.add(DialogBody.plainMessage(lang.component(player, "qol.remaining", "amount", limit.daily() == 0
+                    ? "∞" : plugin.formatPoints(player, Math.max(0, limit.daily() - limit.spent())))));
+            inputs.add(DialogInput.text("single", lang.component(player, "qol.single")).initial(Long.toString(limit.single())).maxLength(10).build());
+            inputs.add(DialogInput.text("daily", lang.component(player, "treasury.daily")).initial(Long.toString(limit.daily())).maxLength(10).build());
+            buttons.add(new DialogButton(lang.component(player, "qol.save-limits"), (p, r) -> {
+                plugin.dispatch(p, "economy", new String[]{"limits", r.getText("single"), r.getText("daily")});
+                settings(p, search, requested);
+            }));
+        }
+        if (plugin.on(Feature.REQUESTS)) {
+            inputs.add(DialogInput.text("query", lang.component(player, "qol.block-name")).initial(search).maxLength(36).build());
+            buttons.add(new DialogButton(lang.component(player, "qol.search"), (p, r) -> settings(p, r.getText("query").trim(), 1)));
+            buttons.add(new DialogButton(lang.component(player, "qol.block"), (p, r) -> {
+                plugin.dispatch(p, "economy", new String[]{"requestblock", r.getText("query").trim(), "on"});
+                settings(p, "", 1);
+            }));
+            var blocked = desk.blocked(player.getUniqueId()).stream().map(plugin::player)
+                    .filter(target -> plugin.displayName(target).toLowerCase(Locale.ROOT).contains(search.toLowerCase(Locale.ROOT)))
+                    .sorted(Comparator.comparing(plugin::displayName, String.CASE_INSENSITIVE_ORDER)).toList();
+            var page = new MenuPage(requested, blocked.size(), 6);
+            for (var target : page.rows(blocked)) buttons.add(new DialogButton(lang.component(player, "qol.unblock", "player", plugin.displayName(target)), (p, r) -> {
+                if (!allowed(p, Feature.REQUESTS)) return;
+                try { desk.block(p.getUniqueId(), target.getUniqueId(), false); settings(p, search, requested); }
+                catch (IOException ex) { error(p, ex); }
+            }));
+            page.navigate(buttons, lang, player, n -> settings(player, search, n));
+        }
+        buttons.add(MenuButtons.back(core, plugin::openAccount));
+        dialog(player, "qol.settings", body, inputs, buttons);
+    }
+
     private void confirm(Player player, UUID id) throws IOException {
         var row = desk.incoming(player.getUniqueId(), id).orElseThrow(() -> new IOException("not-open"));
         if (row.status() != PaymentDesk.Status.OPEN || System.currentTimeMillis() >= row.expires()) throw new IOException("not-open");
@@ -184,27 +301,30 @@ final class PaymentCommands {
                 DialogBody.plainMessage(lang.component(player, "requests.preview", "before", before, "after", preview.after(),
                         "levelBefore", preview.currentLevel(), "levelAfter", preview.projectedLevel())));
         var button = new DialogButton(lang.component(player, "transfer.confirm"), (payer, response) -> {
-            if (!payer.hasPermission("xpeconomy.pay")) { lang.send(payer, "common.no-permission"); return; }
+            if (!allowed(payer, Feature.REQUESTS) || !allowed(payer, Feature.PAYMENTS)) return;
             try {
                 // Checked at the click; a balance change while the dialog is open does not reopen it.
                 if (plugin.balance(payer) < row.amount()) { lang.send(payer, "error.insufficient"); return; }
                 desk.claim(payer.getUniqueId(), id);
-                Component failure = plugin.transfer(payer, target, row.amount());
+                Component failure = plugin.transfer(payer, target, row.amount(), lang.language(payer), id);
                 try { desk.finish(id, failure == null); }
                 catch (IOException saveFailure) {
-                    plugin.getLogger().warning("Payment request " + id + " remains PROCESSING; verify the transfer before any manual resolution.");
+                    plugin.owner().getLogger().warning("Payment request " + id + " remains PROCESSING; verify the transfer before any manual resolution.");
                     lang.send(payer, "requests.review"); return;
                 }
-                if (failure != null) core.compat().platform().sendMessage(payer, failure);
+                if (failure != null) {
+                    core.compat().platform().sendMessage(payer, failure);
+                    if (System.currentTimeMillis() < row.expires()) lang.send(payer, "requests.retry");
+                }
                 else lang.send(payer, "requests.paid");
             } catch (IOException ex) { error(payer, ex); }
             catch (RuntimeException failure) {
-                plugin.getLogger().warning("Payment request " + id + " requires manual review after " + failure.getClass().getSimpleName());
+                plugin.owner().getLogger().warning("Payment request " + id + " requires manual review after " + failure.getClass().getSimpleName());
                 lang.send(payer, "requests.review");
             }
         });
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "transfer.confirm-title"), body,
-                List.of(), List.of(button), p -> p.isOnline() && plugin.isEnabled(), () -> {}));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "transfer.confirm-title"), body,
+                List.of(), List.of(button), p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}));
     }
     static String errorKey(String code) {
         return switch (code) {
@@ -212,6 +332,8 @@ final class PaymentCommands {
             case "invalid" -> "requests.error.invalid";
             case "account" -> "requests.error.account";
             case "purpose" -> "requests.error.purpose";
+            case "inbox-full" -> "requests.inbox-full";
+            case "server-capacity" -> "requests.server-capacity";
             case "capacity" -> "requests.error.capacity";
             case "rate" -> "requests.error.rate";
             case "blocked" -> "requests.error.blocked";
@@ -236,7 +358,7 @@ final class PaymentCommands {
         lang.send(p, errorKey(known(ex.getMessage())));
     }
     private static String known(String code) {
-        return Set.of("usage", "invalid", "account", "purpose", "capacity", "rate", "blocked", "not-open", "single", "daily")
+        return Set.of("usage", "invalid", "account", "purpose", "capacity", "inbox-full", "server-capacity", "rate", "blocked", "not-open", "single", "daily")
                 .contains(code == null ? "" : code) ? code : "storage";
     }
 }

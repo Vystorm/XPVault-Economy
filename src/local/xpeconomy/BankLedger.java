@@ -54,7 +54,7 @@ final class BankLedger {
             nextLog.add(entry);
             while (nextLog.size() > LOG_SIZE) nextLog.removeFirst();
             Map<UUID, Spending> nextSpending = new LinkedHashMap<>(spending);
-            nextSpending.values().removeIf(value -> value.day() < Math.floorDiv(entry.time(), 86_400_000L));
+            if (entry.delta() != 0) nextSpending.values().removeIf(value -> value.day() < Math.floorDiv(entry.time(), 86_400_000L));
             if (entry.actor() != null && entry.delta() < 0 && entry.kind().equals("withdraw"))
                 nextSpending.put(entry.actor(), new Spending(Math.floorDiv(entry.time(), 86_400_000L),
                         Math.addExact(spent(entry.actor(), entry.time()), -entry.delta())));
@@ -144,21 +144,31 @@ final class BankLedger {
         return bank;
     }
 
-    synchronized Bank addMember(String name, UUID member, int maxMembers) throws IOException {
+    synchronized Bank invite(String name, UUID actor, UUID member, int maximum, Allowance rule, boolean admin, long now) throws IOException {
         Bank bank = existing(name);
+        if (!admin && !bank.owner().equals(actor)) throw new IOException("not-owner");
         if (bank.member(member)) throw new IOException("member");
-        if (bank.members().size() >= Math.min(MAX_MEMBERS, Math.max(0, maxMembers))) throw new IOException("members");
-        List<UUID> members = new ArrayList<>(bank.members());
+        if (bank.members().size() >= Math.min(MAX_MEMBERS, maximum)) throw new IOException("members");
+        if (!rule.valid()) throw new IOException("invalid");
+        var members = new ArrayList<>(bank.members());
         members.add(member);
-        return put(bank.withMembers(members));
+        var rules = new LinkedHashMap<>(bank.permissions());
+        rules.put(member, rule);
+        var updated = new Bank(bank.name(), bank.owner(), List.copyOf(members), bank.balance(), bank.created(), bank.log(), rules, bank.spending());
+        return put(updated.with(bank.balance(), new Entry(now, actor, "add:" + member + ":" + rule.deposit() + ":"
+                + rule.withdraw() + ":" + rule.single() + ":" + rule.daily(), 0, bank.balance())));
     }
 
     synchronized Bank removeMember(String name, UUID member) throws IOException {
+        return removeMember(name, member, existing(name).owner(), System.currentTimeMillis());
+    }
+
+    synchronized Bank removeMember(String name, UUID member, UUID actor, long now) throws IOException {
         Bank bank = existing(name);
         if (!bank.members().contains(member)) throw new IOException("member");
         List<UUID> members = new ArrayList<>(bank.members());
         members.remove(member);
-        return put(bank.withMembers(members));
+        return put(bank.withMembers(members).with(bank.balance(), new Entry(now, actor, "remove:" + member, 0, bank.balance())));
     }
 
     /** Owner-authorized policy changes share the same atomic bank file and audit history as money movements. */
@@ -204,10 +214,29 @@ final class BankLedger {
     /** {@link #remove} that also journals the owner's balance after the payout in the same write. */
     synchronized Bank remove(String name, List<PendingBookings.Intent> intents) throws IOException {
         Bank bank = existing(name);
+        Path archive = file.resolveSibling("closed-banks").resolve(key(name) + "-" + bank.created() + ".json");
+        Files.createDirectories(archive.getParent());
+        writer.write(archive, GSON.toJson(bank).getBytes(StandardCharsets.UTF_8));
         Map<String, Bank> next = new LinkedHashMap<>(banks);
         next.remove(key(name));
         save(next, pending.with(intents));
         return bank;
+    }
+
+    synchronized List<Bank> archived(String name) throws IOException {
+        if (!validName(name)) return List.of();
+        Path folder = file.resolveSibling("closed-banks");
+        if (!Files.isDirectory(folder)) return List.of();
+        var result = new ArrayList<Bank>();
+        try (var paths = Files.newDirectoryStream(folder, key(name) + "-*.json")) {
+            for (Path path : paths) {
+                if (Files.size(path) > 16_777_216L) throw new IOException("archive");
+                Bank bank = GSON.fromJson(Files.readString(path), Bank.class);
+                // A failed close can leave a provisional copy. Its live bank still owns the history.
+                if (bank != null && name.equalsIgnoreCase(bank.name()) && get(name).filter(b -> b.created() == bank.created()).isEmpty()) result.add(bank);
+            }
+        } catch (RuntimeException invalid) { throw new IOException("archive", invalid); }
+        return result;
     }
 
     /** Journaled player balances not yet confirmed by a balance save. */

@@ -11,9 +11,21 @@ import org.junit.jupiter.api.io.TempDir;
 class TreasuryTest {
     @TempDir Path folder;
     final UUID owner = UUID.randomUUID(), member = UUID.randomUUID(), outsider = UUID.randomUUID();
+    @Test void invitationCommitsRightsAndActorWithMembership() throws Exception {
+        Path file = folder.resolve("invitation.json");
+        var ledger = new BankLedger(file, AtomicFilesInterface.DEFAULT);
+        ledger.create("Guild", owner, 1, 3);
+        ledger.invite("Guild", owner, member, 10, new BankLedger.Allowance(true, false, 100, 100), false, 2);
+        var bank = new BankLedger(file, AtomicFilesInterface.DEFAULT).get("Guild").orElseThrow();
+        assertTrue(bank.member(member));
+        assertEquals("spend-denied", bank.maySpend(member, 1, 3));
+        assertEquals(owner, bank.log().getLast().actor());
+        assertTrue(bank.log().getLast().kind().contains(member.toString()));
+    }
+
     @Test void limitsAndPermissionsPersistWithoutCreatingMoney() throws Exception {
         Path file = folder.resolve("banks.json"); BankLedger ledger = new BankLedger(file, AtomicFilesInterface.DEFAULT);
-        ledger.create("Guild", owner, 1, 3); ledger.addMember("Guild", member, 10);
+        ledger.create("Guild", owner, 1, 3); ledger.invite("Guild", owner, member, 10, BankLedger.Allowance.LEGACY, false, 1);
         BankTest.FakeWallet wallet = new BankTest.FakeWallet(); wallet.balances.put(owner, 1000L);
         assertNull(BankTransfers.deposit(ledger, wallet, owner, "Guild", 800, 2, 10000, s -> fail(s)));
         assertThrows(java.io.IOException.class, () -> ledger.allowance("Guild", outsider, member, new BankLedger.Allowance(true, true, 100, 150), 3, false));
@@ -24,7 +36,7 @@ class TreasuryTest {
         BankLedger restarted = new BankLedger(file, AtomicFilesInterface.DEFAULT);
         assertTrue(restarted.readable());
         assertEquals("daily-limit", BankTransfers.withdraw(restarted, wallet, member, "Guild", 51, 6, 10000, false, s -> fail(s)));
-        restarted.removeMember("Guild", member); restarted.addMember("Guild", member, 10);
+        restarted.removeMember("Guild", member); restarted.invite("Guild", owner, member, 10, BankLedger.Allowance.LEGACY, false, 1);
         restarted.allowance("Guild", owner, member, new BankLedger.Allowance(true, true, 100, 150), 7, false);
         assertEquals("daily-limit", BankTransfers.withdraw(restarted, wallet, member, "Guild", 51, 8, 10000, false, s -> fail(s)), "rejoining must not reset today's spend");
         assertNull(BankTransfers.withdraw(restarted, wallet, member, "Guild", 100, 86_400_000L, 10000, false, s -> fail(s)));
@@ -34,7 +46,7 @@ class TreasuryTest {
     @Test void failedWriteRestoresWalletAndDoesNotConsumeSpendingAllowance() throws Exception {
         BankTest.FlakyWriter writer = new BankTest.FlakyWriter();
         BankLedger ledger = new BankLedger(folder.resolve("banks.json"), writer);
-        ledger.create("Guild", owner, 1, 3); ledger.addMember("Guild", member, 10);
+        ledger.create("Guild", owner, 1, 3); ledger.invite("Guild", owner, member, 10, BankLedger.Allowance.LEGACY, false, 1);
         BankTest.FakeWallet wallet = new BankTest.FakeWallet(); wallet.balances.put(owner, 1000L);
         BankTransfers.deposit(ledger, wallet, owner, "Guild", 800, 2, 10000, s -> fail(s));
         ledger.allowance("Guild", owner, member, new BankLedger.Allowance(true, true, 100, 100), 3, false);

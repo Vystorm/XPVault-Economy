@@ -22,7 +22,7 @@
         "zh_cn": "新玩家的初始余额？"
       },
       "type": "number",
-      "target": "config.yml:economy.starting-balance",
+      "target": "config.yml:economy.first-join-grant",
       "min": 0,
       "max": 2000000000
     },

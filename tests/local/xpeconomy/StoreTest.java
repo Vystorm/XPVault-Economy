@@ -21,6 +21,25 @@ class StoreTest {
         return new VersionedStore<>(memory, type, schema, Map.of(), empty, null);
     }
 
+    @Test void migrationPreviewVerifiesLegacyAndCurrentBackups(@org.junit.jupiter.api.io.TempDir java.nio.file.Path dir) throws Exception {
+        UUID id = UUID.randomUUID();
+        var legacy = dir.resolve("legacy.yml");
+        java.nio.file.Files.writeString(legacy, "accounts:\n  " + id + ":\n    balance: 150\n");
+        var snapshot = MigrationPreview.inspect(legacy, true, dir.resolve("backups"));
+        assertEquals(1, snapshot.accounts());
+        assertEquals(150, snapshot.xp());
+        assertArrayEquals(java.nio.file.Files.readAllBytes(legacy), java.nio.file.Files.readAllBytes(snapshot.backup()));
+        java.nio.file.Files.writeString(snapshot.backup(), "corrupted");
+        assertThrows(java.io.IOException.class, () -> MigrationPreview.inspect(legacy, true, dir.resolve("backups")));
+
+        Memory memory = new Memory();
+        new LocalBalanceStore(store(memory, LocalBalanceStore.State.class, 1, LocalBalanceStore.State::new))
+                .save(List.of(new StoredAccount(id, "Alex", 99, true)));
+        var current = dir.resolve("current.yml");
+        java.nio.file.Files.writeString(current, memory.value);
+        assertEquals(99, MigrationPreview.inspect(current, false, dir.resolve("backups")).xp());
+    }
+
     @Test void balancesRoundTripThroughTheVersionedStore() {
         Memory memory = new Memory();
         LocalBalanceStore store = new LocalBalanceStore(store(memory, LocalBalanceStore.State.class, LocalBalanceStore.SCHEMA, LocalBalanceStore.State::new));

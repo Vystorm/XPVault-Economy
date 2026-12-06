@@ -35,36 +35,58 @@ final class TermDeposits {
         this.book = book;
         this.wallet = wallet;
         this.lang = plugin.lang();
+        reloadTerms();
     }
 
     TermDepositBook book() { return book; }
 
-    boolean enabled() { return plugin.getConfig().getBoolean("term-deposits.enabled", true); }
-    List<TermDepositBook.Term> terms() { return TermDepositBook.parseTerms(plugin.getConfig().getStringList("term-deposits.terms")); }
-    long minimum() { return Math.max(1, plugin.getConfig().getLong("term-deposits.minimum", 100)); }
-    int maxPerPlayer() { return Math.max(0, Math.min(50, plugin.getConfig().getInt("term-deposits.max-per-player", 3))); }
-    long interestCap() { return Math.max(0, plugin.getConfig().getLong("term-deposits.interest-cap", 0)); }
-    boolean earlyWithdrawal() { return plugin.getConfig().getBoolean("term-deposits.early-withdrawal", true); }
+    boolean enabled() { return plugin.owner().getConfig().getBoolean("term-deposits.enabled", true); }
+    private List<TermDepositBook.Term> offers = List.of();
+    List<TermDepositBook.Term> terms() { return offers; }
+
+    void reloadTerms() {
+        var raw = plugin.owner().getConfig().getList("term-deposits.terms");
+        if (raw == null) {
+            plugin.owner().getLogger().warning("term-deposits.terms must be a list. Keeping previous offers.");
+            return;
+        }
+        Map<Integer, TermDepositBook.Term> valid = new TreeMap<>();
+        boolean invalid = false;
+        for (Object entry : raw) {
+            var parsed = TermDepositBook.parseTerms(List.of(String.valueOf(entry)));
+            if (parsed.isEmpty() || valid.putIfAbsent(parsed.getFirst().days(), parsed.getFirst()) != null) {
+                plugin.owner().getLogger().warning("Invalid or duplicate term-deposits.terms entry: " + entry);
+                invalid = true;
+            }
+        }
+        if (!invalid) offers = List.copyOf(valid.values());
+    }
+    long minimum() { return Math.max(1, plugin.owner().getConfig().getLong("term-deposits.minimum", 100)); }
+    int maxPerPlayer() { return Math.max(0, Math.min(50, plugin.owner().getConfig().getInt("term-deposits.max-per-player", 3))); }
+    long interestCap() { return Math.max(0, plugin.owner().getConfig().getLong("term-deposits.interest-cap", 0)); }
+    boolean earlyWithdrawal() { return plugin.owner().getConfig().getBoolean("term-deposits.early-withdrawal", true); }
 
     // ---- bookings ----
 
     /** Takes {@code amount} from the player and opens a deposit; returns an error key or null. */
-    String open(Player player, long amount, TermDepositBook.Term term) {
+    String open(Player player, long amount, TermDepositBook.Term term, long cap) {
         if (!enabled() || !book.readable()) return "term.error.storage";
         if (amount < minimum()) return "term.error.minimum";
         if (book.of(player.getUniqueId()).size() >= maxPerPlayer()) return "term.error.capacity";
         UUID id = player.getUniqueId();
         synchronized (plugin.transactionLock()) {
             long before = plugin.balance(player);
+            long interest = new TermDepositBook.Deposit(0, id, amount, term.rateBasisPoints(), 0, 0).interest(cap);
+            if (interest > plugin.maxBalance() - amount) return "term.error.full";
             if (before < amount) return "term.error.insufficient";
             TransactionResult taken = wallet.take(id, amount);
             if (!taken.success()) return "term.error.insufficient";
             try {
-                book.open(id, amount, term.rateBasisPoints(), term.days() * TermDepositBook.DAY, System.currentTimeMillis(), maxPerPlayer(),
+                book.open(id, amount, term.rateBasisPoints(), term.days() * TermDepositBook.DAY, System.currentTimeMillis(), maxPerPlayer(), cap,
                         wallet.intent(id, before, taken.balance()));
             } catch (IOException failure) {
-                TransactionResult refund = wallet.give(id, amount);
-                if (!refund.success()) plugin.getLogger().severe("Term deposit of " + amount + " for " + id + " not saved and refund failed; manual balance review required.");
+                TransactionResult refund = wallet.refund(id, amount, taken.balance());
+                if (!refund.success()) plugin.owner().getLogger().severe("Term deposit of " + amount + " for " + id + " not saved and refund failed; manual balance review required.");
                 return "capacity".equals(failure.getMessage()) ? "term.error.capacity" : "term.error.storage";
             }
         }
@@ -77,18 +99,26 @@ final class TermDeposits {
      * or null. The deposit stays when the owner's balance cannot take the payout.
      */
     String close(UUID owner, TermDepositBook.Deposit deposit, boolean matured, boolean admin) {
-        long payout = deposit.amount() + (matured ? deposit.interest(interestCap()) : 0);
         synchronized (plugin.transactionLock()) {
-            if (book.get(deposit.id()).isEmpty()) return "term.error.unknown";
+            deposit = book.get(deposit.id()).orElse(null);
+            if (deposit == null || !admin && !deposit.owner().equals(owner)) return "term.error.unknown";
+            long interest = matured ? deposit.interest(interestCap()) : 0;
+            long outstanding = deposit.amount() + interest - deposit.paid();
             OfflinePlayer account = plugin.player(deposit.owner());
             long before = plugin.balance(account);
+            long room = Math.max(0L, plugin.maxBalance() - before);
+            long payout = matured && deposit.amount() + interest > plugin.maxBalance() ? Math.min(outstanding, room) : outstanding;
+            if (payout <= 0) return "term.error.full";
             TransactionResult given = wallet.give(deposit.owner(), payout);
             if (!given.success()) return "term.error.full";
-            try { book.close(owner, deposit.id(), admin, wallet.intent(deposit.owner(), before, given.balance())); }
-            catch (IOException failure) {
+            try {
+                var intent = wallet.intent(deposit.owner(), before, given.balance());
+                if (payout == outstanding) book.close(owner, deposit.id(), admin, intent);
+                else book.instalment(deposit, interest, payout, intent);
+            } catch (IOException failure) {
                 TransactionResult back = wallet.take(deposit.owner(), payout);
                 if (!back.success()) {
-                    plugin.getLogger().severe("Term deposit #" + deposit.id() + " paid but not removed, and taking it back failed; manual review required.");
+                    plugin.owner().getLogger().severe("Term deposit #" + deposit.id() + " paid but not removed, and taking it back failed; manual review required.");
                     throw new IllegalStateException("Term deposit payout requires manual review");
                 }
                 return "unknown".equals(failure.getMessage()) ? "term.error.unknown" : "term.error.storage";
@@ -100,14 +130,20 @@ final class TermDeposits {
 
     /** Timer: pays every matured deposit and tells the owner (chat when online, else the Core inbox). */
     void runDue() {
-        if (!book.readable() || !plugin.isEnabled()) return;
+        if (!book.readable() || !plugin.owner().isEnabled()) return;
         for (TermDepositBook.Deposit deposit : book.matured(System.currentTimeMillis())) {
             String error;
             try { error = close(deposit.owner(), deposit, true, true); }
-            catch (RuntimeException failure) { plugin.getLogger().severe("Term deposit #" + deposit.id() + ": " + failure); continue; }
+            catch (RuntimeException failure) { plugin.owner().getLogger().severe("Term deposit #" + deposit.id() + ": " + failure); continue; }
             long interest = deposit.interest(interestCap());
             Player online = plugin.player(deposit.owner()).getPlayer();
-            if (error == null) {
+            var updated = book.get(deposit.id());
+            if (error == null && (updated.isPresent() || deposit.paid() > 0)) {
+                if (updated.isEmpty()) blocked.remove(deposit.id());
+                long remaining = updated.map(d -> d.amount() + d.interest(interestCap()) - d.paid()).orElse(0L);
+                if (online != null) lang.send(online, "term.instalment", "id", deposit.id(), "remaining", remaining);
+                else inbox(deposit.owner(), "term.instalment", "id", deposit.id(), "remaining", remaining);
+            } else if (error == null) {
                 blocked.remove(deposit.id());
                 if (online != null) lang.send(online, "term.matured", "id", deposit.id(), "amount", plugin.formatPoints(online, deposit.amount()),
                         "interest", plugin.formatPoints(online, interest));
@@ -120,7 +156,7 @@ final class TermDeposits {
     }
 
     private void inbox(UUID player, String key, Object... placeholders) {
-        core.message().inbox().send(plugin, player, key, placeholders);
+        core.message().inbox().send(plugin.owner(), player, key, placeholders);
     }
 
     // ---- commands ----
@@ -175,8 +211,8 @@ final class TermDeposits {
         if (earlyWithdrawal()) for (var d : deposits)
             buttons.add(new DialogButton(lang.component(player, "term.button-early", "id", d.id()), (p, r) -> confirmEarly(p, d.id())));
         buttons.add(MenuButtons.back(core, plugin::openAccount));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "term.title"), body, List.of(), buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, lang.plain(player, "term.close"), 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "term.title"), body, List.of(), buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "term.close"), 2));
     }
 
     void openCreate(Player player, Component error) {
@@ -194,33 +230,46 @@ final class TermDeposits {
                     (p, r) -> {
                         Long amount = plugin.parsePoints(String.valueOf(r.getText("amount")).trim());
                         if (amount == null || amount <= 0) { openCreate(p, lang.component(p, "term.error.amount")); return; }
-                        long interest = new TermDepositBook.Deposit(0, p.getUniqueId(), amount, term.rateBasisPoints(), 0, 0).interest(interestCap());
-                        core.dialogs().confirm(plugin, p, lang.plain(p, "term.confirm-title"),
+                        long cap = interestCap();
+                        long interest = new TermDepositBook.Deposit(0, p.getUniqueId(), amount, term.rateBasisPoints(), 0, 0).interest(cap);
+                        core.dialogs().confirm(plugin.owner(), p, lang.plain(p, "term.confirm-title"),
                                 lang.plain(p, "term.confirm", "amount", plugin.formatPoints(p, amount), "days", term.days(),
                                         "interest", plugin.formatPoints(p, interest), "rate", TermDepositBook.percent(term.rateBasisPoints())),
                                 () -> {
-                                    String problem = open(p, amount, term);
+                                    String problem = open(p, amount, term, cap);
                                     if (problem != null) openCreate(p, lang.component(p, problem, "min", plugin.formatPoints(p, minimum()), "max", maxPerPlayer()));
                                     else openList(p, lang.component(p, "term.opened", "amount", plugin.formatPoints(p, amount), "days", term.days()));
-                                }, () -> openCreate(p, null), q -> q.isOnline() && plugin.isEnabled());
+                                }, () -> openCreate(p, null), q -> q.isOnline() && plugin.owner().isEnabled());
                     }));
         buttons.add(MenuButtons.back(core, p -> openList(p, null)));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "term.create-title"), body, inputs, buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, lang.plain(player, "term.close"), 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "term.create-title"), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "term.close"), 2));
     }
 
     private void confirmEarly(Player player, int id) {
         if (!earlyWithdrawal()) { lang.send(player, "term.error.early"); return; }
         var deposit = book.get(id).filter(d -> d.owner().equals(player.getUniqueId()));
         if (deposit.isEmpty()) { lang.send(player, "term.error.unknown"); return; }
-        core.dialogs().confirm(plugin, player, lang.plain(player, "term.early-title"),
+        if (deposit.get().paid() > 0) {
+            lang.send(player, "term.instalment", "id", id, "remaining",
+                    deposit.get().amount() + deposit.get().interest(interestCap()) - deposit.get().paid());
+            return;
+        }
+        core.dialogs().confirm(plugin.owner(), player, lang.plain(player, "term.early-title"),
                 lang.plain(player, "term.early-question", "id", id, "amount", plugin.formatPoints(player, deposit.get().amount()),
                         "interest", plugin.formatPoints(player, deposit.get().interest(interestCap()))),
                 () -> {
                     boolean matured = deposit.get().matures() <= System.currentTimeMillis();
                     String error = close(player.getUniqueId(), deposit.get(), matured, false);
+                    var remaining = book.get(id);
+                    if (error == null && remaining.isPresent()) {
+                        var d = remaining.get();
+                        openList(player, lang.component(player, "term.instalment", "id", id, "remaining",
+                                d.amount() + d.interest(interestCap()) - d.paid()));
+                        return;
+                    }
                     openList(player, error == null ? lang.component(player, "term.withdrawn", "id", id, "amount", plugin.formatPoints(player, deposit.get().amount()))
                             : lang.component(player, error));
-                }, () -> openList(player, null), p -> p.isOnline() && plugin.isEnabled());
+                }, () -> openList(player, null), p -> p.isOnline() && plugin.owner().isEnabled());
     }
 }

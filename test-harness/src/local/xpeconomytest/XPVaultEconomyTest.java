@@ -101,9 +101,13 @@ public final class XPVaultEconomyTest extends JavaPlugin {
                     });
             Plugin economyPlugin = require(Bukkit.getPluginManager().getPlugin("XPVaultEconomy"),
                     "XPVaultEconomy-Instanz fehlt");
-            Method handleJoin = economyPlugin.getClass().getDeclaredMethod("handleJoin", Player.class);
+            Object fullMode = org.bukkit.event.HandlerList.getRegisteredListeners(economyPlugin).stream()
+                    .map(org.bukkit.plugin.RegisteredListener::getListener)
+                    .filter(listener -> listener.getClass().getName().equals("local.xpeconomy.XPVaultEconomy"))
+                    .findFirst().orElseThrow();
+            Method handleJoin = fullMode.getClass().getDeclaredMethod("handleJoin", Player.class);
             handleJoin.setAccessible(true);
-            handleJoin.invoke(economyPlugin, simulatedJoin);
+            handleJoin.invoke(fullMode, simulatedJoin);
             check((long) legacy.getBalance(simulatedJoin) == 1259,
                     "Erstimport uebernimmt 1234 native XP plus 25 Offline-Einzahlung");
             check(reads.get() > 0 && writes.get() == 1 && assigned.get() == 1259,
@@ -111,7 +115,7 @@ public final class XPVaultEconomyTest extends JavaPlugin {
             core.overridePlayerHandler(new DefaultPlayerHandler() {
                 @Override public void setExperience(Player target, int amount) { assigned.set(amount + 1); }
             });
-            handleJoin.invoke(economyPlugin, simulatedJoin);
+            handleJoin.invoke(fullMode, simulatedJoin);
             check(assigned.get() == 1260, "Späterer Core-Handlerwechsel wird übernommen");
 
             core.debug().flush(java.time.Duration.ofSeconds(5));

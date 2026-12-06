@@ -4,6 +4,7 @@ import Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage;
 import Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages;
 import Vystorm.vystorm_core.compat.PlatformCompatInterface;
 import java.io.IOException;
+import Vystorm.vystorm_core.compat.dialog.*;
 import java.util.*;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -32,14 +33,15 @@ final class Cheques implements Listener {
     private final XPVaultEconomy economy;
     private final PlatformCompatInterface platform;
     private final ChequeLedger ledger;
-    private final NamespacedKey idKey, amountKey;
+    private final NamespacedKey idKey, amountKey, serverKey;
 
     Cheques(XPVaultEconomy economy, PlatformCompatInterface platform, ChequeLedger ledger) {
         this.platform = platform;
         this.economy = economy;
         this.ledger = ledger;
-        idKey = new NamespacedKey(economy, "cheque_id");
-        amountKey = new NamespacedKey(economy, "cheque_amount");
+        idKey = new NamespacedKey(economy.owner(), "cheque_id");
+        serverKey = new NamespacedKey(economy.owner(), "cheque_server");
+        amountKey = new NamespacedKey(economy.owner(), "cheque_amount");
     }
 
     /** Count argument: 1..64, null when invalid; a missing argument means one cheque. */
@@ -58,35 +60,67 @@ final class Cheques implements Listener {
 
     boolean command(CommandSender sender, String[] args) {
         if (!(sender instanceof Player player)) { economy.lang().send(sender, "common.players-only"); return true; }
-        if (args.length == 0 || args.length > 2) { economy.lang().send(player, "cheque.usage"); return true; }
+        if (args.length == 0) {
+            var inputs = List.of(DialogInput.text("amount", economy.lang().component(player, "qol.each")).maxLength(16).build(),
+                    DialogInput.text("count", economy.lang().component(player, "qol.count")).initial("1").maxLength(3).build());
+            var preview = new DialogButton(economy.lang().component(player, "qol.preview"), (p, r) ->
+                    economy.dispatch(p, "economy", new String[]{"cheque", r.getText("amount"), r.getText("count")}));
+            economy.showDialog(player, new DialogRequest(economy.lang().component(player, "qol.cheques"),
+                    List.of(DialogBody.plainMessage(economy.lang().component(player, "cheque.room", "count", freeSlots(player)))), inputs,
+                    List.of(preview), p -> p.isOnline() && economy.owner().isEnabled(), () -> {}));
+            return true;
+        }
+        if (args.length > 2) { economy.lang().send(player, "cheque.usage"); return true; }
         if (!ledger.readable()) { economy.lang().send(player, "cheque.unavailable"); return true; }
         Long amount = economy.parsePoints(args[0]);
         Integer count = parseCount(args);
         if (amount == null || amount <= 0 || count == null) { economy.lang().send(player, "cheque.usage"); return true; }
         long total = total(amount, count, economy.maxBalance());
         if (total < 0) { economy.lang().send(player, "cheque.usage"); return true; }
-        if (economy.balance(player) < total) {
-            economy.lang().send(player, "cheque.insufficient", "amount", economy.formatPoints(player, total));
+        int room = freeSlots(player);
+        if (count > room) {
+            var body = List.of(DialogBody.plainMessage(economy.lang().component(player, "cheque.room", "count", room)));
+            List<DialogButton> buttons = room == 0 ? List.of() : List.of(new DialogButton(
+                    economy.lang().component(player, "qol.cheque-preview", "count", room, "amount", amount, "total", amount * room),
+                    (p, r) -> economy.dispatch(p, "economy", new String[]{"cheque", amount.toString(), Integer.toString(room)})));
+            economy.showDialog(player, new DialogRequest(economy.lang().component(player, "qol.cheques"), body,
+                    List.of(), buttons, p -> p.isOnline() && economy.owner().isEnabled(), () -> {}));
             return true;
         }
-        if (freeSlots(player) < count) { economy.lang().send(player, "cheque.no-space", "count", count); return true; }
+        var summary = economy.lang().component(player, "qol.cheque-preview", "count", count, "amount", amount, "total", total);
+        var confirm = new DialogButton(economy.lang().component(player, "transfer.confirm"), (p, r) -> {
+            if (!p.hasPermission("xpeconomy.cheque")) { economy.lang().send(p, "common.no-permission"); return; }
+            if (!economy.on(Feature.CHEQUES)) { economy.lang().send(p, "feature-off"); return; }
+            issue(p, amount, count, total);
+        });
+        economy.showDialog(player, new DialogRequest(economy.lang().component(player, "qol.cheques"), List.of(DialogBody.plainMessage(summary)),
+                List.of(), List.of(confirm), p -> p.isOnline() && economy.owner().isEnabled(), () -> {}));
+        return true;
+    }
+
+    private void issue(Player player, long amount, int count, long total) {
+        if (economy.balance(player) < total) {
+            economy.lang().send(player, "cheque.insufficient", "amount", economy.formatPoints(player, total));
+            return;
+        }
+        if (freeSlots(player) < count) { economy.lang().send(player, "cheque.no-space", "count", count); return; }
         TransactionResult paid = economy.withdraw(player, total);
-        if (!paid.success()) { economy.lang().send(player, "cheque.insufficient", "amount", economy.formatPoints(player, total)); return true; }
+        if (!paid.success()) { economy.lang().send(player, "cheque.insufficient", "amount", economy.formatPoints(player, total)); return; }
         List<ChequeLedger.Cheque> issued;
         try { issued = ledger.issue(player.getUniqueId(), amount, count, System.currentTimeMillis()); }
         catch (IOException failure) {
-            economy.deposit(player, total);
+            if (!economy.undoDebit(player, total, paid.balance(), "credit").success())
+                economy.getLogger().severe("Cheque issue refund requires manual review for " + player.getUniqueId());
             economy.changed();
             economy.getLogger().severe("Could not record XP cheques; XP returned to " + player.getName() + ": " + failure);
             economy.lang().send(player, "cheque.unavailable");
-            return true;
+            return;
         }
         for (ChequeLedger.Cheque cheque : issued) player.getInventory().addItem(item(cheque, player.getName(), player));
         economy.changed();
         player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 1f, 1.2f);
         economy.lang().send(player, "cheque.issued", "count", count, "amount", economy.formatPoints(player, amount),
                 "total", economy.formatPoints(player, total));
-        return true;
     }
 
     private static int freeSlots(Player player) {
@@ -97,14 +131,18 @@ final class Cheques implements Listener {
 
     ItemStack item(ChequeLedger.Cheque cheque, String issuerName, CommandSender viewer) {
         ItemStack item = new ItemStack(Material.PAPER);
+        String server = economy.owner().getConfig().getString("cheques.server-label", "").strip();
+        String issuerServer = server.isEmpty() ? Bukkit.getMotd().lines().findFirst().orElse("Minecraft") : server;
         platform.editMeta(item, meta -> {
             platform.displayName(meta, Component.text(economy.lang().plain(viewer, "cheque.item-name", "amount",
                     economy.formatPoints(viewer, cheque.amount())), NamedTextColor.GOLD).decoration(TextDecoration.ITALIC, false));
             platform.lore(meta, List.of(
                     Component.text(economy.lang().plain(viewer, "cheque.item-issuer", "player", issuerName), NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false),
+                    Component.text(economy.lang().plain(viewer, "cheque.origin", "server", issuerServer), NamedTextColor.GRAY),
                     Component.text(economy.lang().plain(viewer, "cheque.item-hint"), NamedTextColor.YELLOW).decoration(TextDecoration.ITALIC, false)));
             meta.setEnchantmentGlintOverride(true);
             meta.setMaxStackSize(1);
+            meta.getPersistentDataContainer().set(serverKey, PersistentDataType.STRING, issuerServer);
             meta.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, cheque.id());
             meta.getPersistentDataContainer().set(amountKey, PersistentDataType.LONG, cheque.amount());
         });
@@ -121,7 +159,7 @@ final class Cheques implements Listener {
      * because the server delivers a right click into the air as cancelled.
      */
     void handleEvents(EventStages stages) {
-        stages.handle(economy, PlayerInteractEvent.class, EventStage.ACT, true, this::redeem);
+        stages.handle(economy.owner(), PlayerInteractEvent.class, EventStage.ACT, true, this::redeem);
     }
 
     /** Stage ACT, registered in {@link #handleEvents}. */
@@ -131,6 +169,10 @@ final class Cheques implements Listener {
         ItemStack hand = player.getInventory().getItemInMainHand();
         String id = chequeId(hand);
         if (id == null) return;
+        if (!player.isSneaking()) {
+            if (event.getAction() == Action.RIGHT_CLICK_AIR) economy.lang().send(player, "cheque.item-hint");
+            return;
+        }
         var block = event.getClickedBlock();
         if (!economy.flags().redeemCheque(player, block == null ? player.getLocation() : block.getLocation())) return;
         event.setCancelled(true);
@@ -142,6 +184,8 @@ final class Cheques implements Listener {
         if (cheque.isEmpty()) {
             player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_BASS, 1f, 0.6f);
             economy.lang().send(player, "cheque.invalid");
+            String origin = hand.getItemMeta().getPersistentDataContainer().get(serverKey, PersistentDataType.STRING);
+            if (origin != null) economy.lang().send(player, "cheque.origin", "server", origin);
             return;
         }
         TransactionResult result = economy.deposit(player, cheque.get().amount());

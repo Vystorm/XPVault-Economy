@@ -29,7 +29,7 @@ goal:
   notify-off-short: "关"
   reached: "<green>储蓄目标已达成：{label}（{target}）。"
 favorite:
-  usage: "<yellow>用法：/economy favorite [list|add <player>|remove <player>]。最多 20 个收款人。"
+  usage: "<yellow>用法：/economy favorite [list|add <player>|remove <player>|pay <player> <XP>]。最多 20 个收款人。"
   empty: "<gray>你没有已保存的收款人。使用 /economy favorite add <player> 添加。"
   header: "<gold>已保存的收款人："
   entry: "<yellow>{index}. {name}"
@@ -43,7 +43,7 @@ button:
   account: "账户"
   account-hover: "点击：打开你的经验账户"
   pay: "付款"
-  pay-hover: "点击：准备 /pay <player> <XP points>"
+  pay-hover: "点击：准备 /pay [player [XP points]]"
   pay-usage-hover: "点击：准备该命令"
   fix: "修正"
   fix-hover: "点击：重新准备该命令"
@@ -57,6 +57,9 @@ balance:
   console-usage: "<red>控制台：/economy balance <player>"
   line: "<gold>{player} 拥有 {amount}。"
 reward:
+  preview: "从空钱包开始持续领取奖励，1 小时后为 {hour}，8 小时后为 {eight}。"
+  status-full: "钱包已满，消耗经验后可继续获得奖励。"
+  status-area: "该区域已暂停在线奖励。"
   status-afk: "因不活跃，在线奖励已暂停。连续 {streak} 次保留；恢复活动后继续累积。"
   notification: "<green>在线奖励：+{xp} XP | 连续：{streak} | 下次发放：{next_xp} XP"
   status-disabled: "<gray>在线奖励：本服务器已禁用。"
@@ -76,7 +79,7 @@ top:
   page-hover: "点击：第 {page} 页"
   dialog-title: "经验排行榜 – 第 {page}/{pages} 页"
 pay:
-  usage: "<red>用法：/pay <player> <XP points> "
+  usage: "<red>用法：/pay [player [XP points]] "
   self: "你不能向自己支付经验。"
   bad-amount: "金额必须为正整数（例如 500、2.5k 或 1m）。"
   sent: "<green>已向 {player} 支付 {amount}。"
@@ -88,7 +91,10 @@ error:
   maximum-exceeded: "超出经验余额上限"
   out-of-range: "金额超出允许范围"
 admin:
-  reloaded: "<green>XPVaultEconomy 设置已重新加载（存储方式、同步间隔和余额上限需要重启）。"
+  migration-failed: "无法验证钱包备份，请检查服务器日志。"
+  migration-preview: "已存账户：{accounts}，共 {xp} XP。已验证备份：migration-backups/{backup}。"
+  migration-empty: "未找到本地钱包文件。"
+  reloaded: "<green>XPVaultEconomy 设置已重新加载（存储方式和余额上限需要重启）。"
   info: "<gold>XPVaultEconomy：{accounts} 个账户，存储方式 {storage}。"
   unknown-player: "<red>服务器尚不知晓此玩家。"
   bad-amount: "<red>金额必须为非负整数（例如 500、2.5k 或 1m）。"
@@ -164,6 +170,10 @@ transfer:
   confirm: "确认"
   done: "<green>已向 {player} 支付 {amount}。"
 settings:
+  first-join-grant-description: "玩家首次登录时额外加入已导入经验的点数。"
+  first-join-grant: "首次登录奖励"
+  cheque-server-description: "支票上显示的服务器名称，留空使用服务器描述。"
+  cheque-server: "签发服务器"
   banks-enabled: "经验银行"
   banks-enabled-description: "共享经验银行（/economy bank）；其中的经验死亡时不会丢失，也不计入 /baltop"
   banks-max: "每名玩家的银行数"
@@ -185,7 +195,7 @@ settings:
   afk: "多少秒后挂机暂停（0 = 禁用）"
   afk-description: "与重连宽限期无关；设置较长的超时或 0 以允许安静游玩。"
   section: "XP Economy"
-  section-description: "初始余额、货币、在线奖励和排行榜。存储方式、同步间隔和余额上限只能在 config.yml 中设置（需重启）。"
+  section-description: "初始余额、货币、在线奖励和排行榜。存储方式和余额上限只能在 config.yml 中设置（需重启）。"
   starting-balance: "初始余额"
   starting-balance-description: "在玩家首次加入前创建的账户的经验（玩家加入时会加上其真实经验）"
   currency-singular: "货币（单数）"
@@ -306,6 +316,12 @@ web:
       settings-game: "游戏内：/vsettings → Server → XP Economy"
 # Vystorm 客户端模组（原生 HUD、提示和面板）；未安装模组的玩家仍使用聊天、动作栏和对话框。
 client:
+  summary-paid: "在线奖励合计：{amount}。"
+  payment-popups: "使用弹窗通知收款"
+  notices: "在线奖励通知"
+  silent: "静默"
+  summary: "每 15 分钟汇总"
+  each: "每笔奖励"
   settings-title: "经验账户显示"
   settings-description: "Vystorm 客户端模组的原生显示（仅限安装模组时）。"
   hud: "在 HUD 中显示余额"
@@ -379,6 +395,14 @@ privacy:
   enabled: "你的账户现在已从公开排行榜和玩家余额查询中隐藏。"
   disabled: "你的账户可以再次公开显示。"
 requests:
+  inbox-full: "收件人已有 20 条待处理请求。"
+  resolved: "请求 {id} 已标记为 {result}。"
+  evidence: "{id}：{payer} → {payee}，{amount} XP。匹配的记录数：{rows}。"
+  queue: "待审核请求：{count}。"
+  review-title: "处理请求"
+  server-capacity: "服务器的待处理请求数量已达上限。"
+  retry: "你可以在请求过期前重试。"
+  join: "你有 {count} 条待处理请求，最近一条将在 {time} 后过期。输入 /economy requests 查看。"
   cancel: "[撤回]"
   cancelled: "请求已撤回，未转移任何经验值。"
   created: "已创建 {count} 个请求，总计 {amount}。尚未转移任何经验。"
@@ -422,7 +446,7 @@ history:
   scope: "最近记录的经济交易（本服务器最多 {max} 条）。不包括原版经验变化；在下次保存前崩溃可能会丢失最近的条目。"
   empty: "你的账户没有记录的交易。"
   row: "{time} · {cause}：{delta} XP → {balance} XP · ID {id}"
-  exported: "你最近保留的 100 条记录已保存到插件的 exports 文件夹，文件名为 {file}。请向管理员索取该文件。新的导出会替换之前的导出。"
+  exported: "快照已保存到 exports/{file}。请向管理员索取文件。"
   unavailable: "无法读取或保存交易记录。你的余额是单独管理的。"
   usage: "用法：/economy history 或 /economy history export。"
   cause:
@@ -440,17 +464,19 @@ config-editor:
   storage-yaml: "本地文件"
   storage-mysql: "MySQL（共享 Vystorm 数据库）"
 cheque:
-  usage: "<yellow>用法：/economy cheque <XP> [count]：签发经验支票（数量 1 到 64）。右键支票即可兑现。"
+  origin: "请在签发服务器 {server} 兑现。"
+  room: "你的背包还可容纳 {count} 张支票。"
+  usage: "/economy cheque [XP] [1–64]. 潜行并右键点击以兑现支票."
   insufficient: "<red>你需要 {amount} 才能这样做。"
   no-space: "<red>请先腾出 {count} 个物品栏空位。"
-  issued: "<green>已签发 {count} 张经验支票，每张 {amount}（共 {total}）。可以转交、出售或存入箱子；右键兑现一张。"
+  issued: "<green>{count} × {amount} ({total}). 潜行并右键点击以兑现支票."
   redeemed: "<green>已兑现一张 {amount} 的支票（签发人：{player}）。"
   invalid: "<red>此支票无效或已被兑现。"
   full: "<red>你的经验余额已满，无法兑现此支票。支票仍然有效。"
   unavailable: "<red>支票暂时不可用。管理员应检查服务器日志。"
   item-name: "经验支票 · {amount}"
   item-issuer: "签发人：{player}"
-  item-hint: "右键兑现"
+  item-hint: "潜行并右键点击以兑现支票"
   admin-info: "<gray>未兑现的经验支票：{count} 张，总计 {amount}。"
 playermenu:
   standing: "<aqua>向 {player} 定期付款"
@@ -527,6 +553,11 @@ bank:
     single-limit: "取款超过你的单次限额。"
     daily-limit: "取款超过你剩余的每日限额。"
 fund:
+  digest: "{title} 收到的捐款共计 {amount}。"
+  waiting: "等待付款"
+  refunding: "退款待领取"
+  refund-wait: "请腾出 {space} XP 的空间，以接收 {title} 的退款。"
+  awaiting: "等待付款。请为 {title} 腾出 {space} XP 的钱包空间。"
   title: "🎯 众筹目标"
   close: "关闭"
   intro: "一起筹集经验：达成目标后归发起人所有；期限先到则全部退还。"
@@ -567,6 +598,7 @@ fund:
     closed: "<red>该众筹已结束。"
     storage: "<red>众筹已锁定：文件无法读取或保存。请告知管理员。"
 term:
+  instalment: "定期存款 #{id} 已部分到账，剩余 {remaining} XP。"
   title: "🏦 定期存款"
   close: "关闭"
   intro: "把经验锁定一个固定期限，到期后连本带息返还——离线时也一样。提前取出只返还本金，没有利息。"
@@ -600,6 +632,10 @@ term:
     full: "<red>你的余额已达上限，支付需要等待。"
     early: "<red>本服务器已关闭提前取出。"
 standing:
+  missed-summary: "从 {first} 到 {last} 共有 {count} 笔定期付款失败，暂停了 {pauses} 项。输入 /economy standing 查看。"
+  edit-preview: "从 {date} 起，每 {interval} 向 {player} 支付 {amount} XP。"
+  edit: "编辑 #{id}"
+  cancel-preview: "取消给 {player} 的 {amount} XP 定期付款？下次付款时间为 {date}。"
   disabled: "<red>定期付款在本服务器上已关闭。"
   usage: "<yellow>用法：/economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]。间隔如 12h、1d 或 1w；次数 0 = 直到取消。"
   created: "<green>定期付款 #{id} 已保存：每 {interval} 向 {player} 支付 {amount}。首次付款现在执行。"
@@ -672,7 +708,7 @@ commands:
   pay:
     description: "用经验值向玩家付款"
     aliases: [经验转账]
-    usage: "玩家 经验值"
+    usage: "[玩家 [经验值]]"
   baltop:
     description: "所有账户的经验值排行榜"
     aliases: [经验排行]
@@ -750,7 +786,7 @@ commands:
         name: 支付
         aliases: []
         description: "用经验值向玩家付款"
-        usage: "玩家 经验值"
+        usage: "[玩家 [经验值]]"
       favorite:
         name: 收藏
         aliases: []
@@ -774,7 +810,7 @@ commands:
             name: 支付
             aliases: []
             description: "向常用收款人付款"
-            usage: "ID 经验值"
+            usage: "收款人 经验值"
       request:
         name: 请求
         aliases: []
@@ -823,7 +859,7 @@ commands:
         name: 支票
         aliases: []
         description: "从你的余额开具经验值支票"
-        usage: "经验值 [数量]"
+        usage: "[经验值 [数量]]"
       bank:
         name: 银行
         aliases: []
@@ -966,6 +1002,15 @@ commands:
             aliases: []
             description: "设置玩家的余额"
             usage: "玩家 经验值"
+          migration:
+            name: 迁移
+            aliases: []
+            description: 预览账户并验证迁移备份
+          review:
+            name: 审核
+            aliases: []
+            description: 审核中断的请求
+            usage: "[ID paid|unpaid]"
           history:
             name: 记录
             aliases: []
@@ -981,6 +1026,7 @@ commands:
             description: "重新加载配置和语言文件"
 
 statement:
+  earliest: "最早保留的交易记录时间为 {date}。"
   title: "经验账单"
   close: "关闭"
   scope: "仅统计保留的经济记录：日志在本服务器共保留 {max} 条记录。更早的记录和原版经验变动不包含在内；崩溃可能导致未保存的记录丢失。这些合计并非当前余额，也不是完整账单。"
@@ -991,11 +1037,12 @@ statement:
   days: "最近 {days} 天"
   export: "导出当前快照"
   back: "返回账户"
-  exported: "账单已保存为插件 exports 文件夹中的 {file}。请向管理员索取文件。将替换你此前导出的同一时间范围账单。"
+  exported: "快照已保存到 exports/{file}。请向管理员索取文件。"
   usage: "用法：/economy statement [1|7|30]、/economy statement summary [1|7|30] 或 /economy statement export [1|7|30]。默认 7 天。"
   summary-scope: "最近 {days} 天：仅包含保留的经济交易（全服日志上限 {max} 条）。可能缺少较早的交易和原版经验变化；这不是账户余额。"
 
 treasury:
+  allowance: "存款：{deposit}。取款：{withdraw}。每次最多 {single} XP，至 UTC 00:00 前还可提取 {remaining} XP。"
   title: "公款权限"
   intro: "设置银行成员的存入和取出权限。每日限额在 UTC 午夜重置；所有者和管理员保留完整权限。"
   single: "单次取出上限（XP）"
@@ -1017,6 +1064,7 @@ treasury:
 feature-off: "<red>此功能在本服务器上已关闭。"
 feature-needs: "<red>这需要 “{name}”（{switch}），但它已在本服务器上关闭。"
 switch-names:
+  bank-deposits: "银行存款与开户"
   online-rewards: "在线奖励"
   reward-notifications: "奖励通知"
   reward-status: "/money 下的奖励状态"
@@ -1041,6 +1089,7 @@ switch-names:
   web: "网页"
   tutorial: "教程"
 switches:
+  bank-deposits: "关闭后只允许取款。使用 /economy admin info 查看剩余存款。"
   online-rewards: "在线奖励：按在线时间发放经验"
   reward-notifications: "每次发放在线奖励时的消息"
   reward-status: "在 /money 中显示在线奖励状态"
@@ -1063,7 +1112,7 @@ switches:
   away-summary: "离线期间收到付款的汇总"
   player-menu: "玩家菜单中的条目"
   web: "经验账户网页"
-  tutorial: "主菜单中的教程（需要重启）"
+  tutorial: "主菜单中的教程"
 placeholder:
   balance: "玩家的经验余额（数字）"
   balance_formatted: "带分隔符和货币名称的经验余额"
@@ -1082,3 +1131,26 @@ rankings:
   balance:
     label: "最富有的玩家"
     description: "经验余额；隐藏余额的玩家不会列出"
+
+qol:
+  settings: "付款设置"
+  cheques: "签发支票"
+  each: "每张支票的经验值"
+  count: "支票数量"
+  preview: "预览"
+  cheque-preview: "签发 {count} 张面额为 {amount} 经验值的支票，共扣除 {total} 经验值？"
+  admin-preview: "{player} 的余额：从 {before} 变为 {after} 经验值"
+  split: "分摊账单"
+  total: "账单总额（经验值）"
+  players: "选择付款人"
+  remaining: "今日剩余额度：{amount}"
+  block-name: "玩家名称"
+  search: "搜索已屏蔽的玩家"
+  block: "屏蔽玩家"
+  unblock: "解除屏蔽 {player}"
+  refund: "取消“{title}”并向 {count} 位捐款人退还共 {amount}？"
+  keep: "保留目标"
+  cancel: "确认取消"
+  single: "单笔付款上限（经验值）"
+  save-limits: "保存付款限额"
+  payer-names: "付款人（用英文逗号分隔玩家名）"

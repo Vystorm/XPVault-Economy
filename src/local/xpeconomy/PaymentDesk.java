@@ -18,12 +18,14 @@ final class PaymentDesk {
         Request with(Status next) { return new Request(id, payer, payee, amount, purpose, created, expires, next); }
     }
     record Limit(long single, long daily, long day, long spent) {}
+    record Review(String actor, long time, boolean paid) {}
     record Reservation(UUID payer, long amount, long day) {}
     private static final class State {
         int schema = 1;
         Map<UUID, Request> requests = new LinkedHashMap<>();
         Map<UUID, Limit> limits = new HashMap<>();
         Map<UUID, Set<UUID>> blocked = new HashMap<>();
+        Map<UUID, Review> reviews = new HashMap<>();
         Map<UUID, Reservation> reservations = new HashMap<>();
     }
     private static final Gson GSON = new Gson();
@@ -68,8 +70,10 @@ final class PaymentDesk {
         files.write(file, bytes); state = next;
     }
     synchronized List<Request> requests(UUID player) {
+        long now = clock.millis();
         return state.requests.values().stream().filter(r -> r.payer.equals(player) || r.payee.equals(player))
-                .sorted(Comparator.comparingLong(Request::created).reversed()).limit(50).toList();
+                .sorted(Comparator.comparing((Request r) -> !(r.payer.equals(player) && r.status == Status.OPEN && now < r.expires))
+                        .thenComparing(Comparator.comparingLong(Request::created).reversed())).toList();
     }
     synchronized Optional<Request> incoming(UUID player, UUID id) {
         Request r = state.requests.get(id); return r != null && r.payer.equals(player) ? Optional.of(r) : Optional.empty();
@@ -89,29 +93,41 @@ final class PaymentDesk {
     }
     synchronized List<Request> split(UUID payee, Collection<UUID> rawPayers, long total, String purpose) throws IOException {
         requireReady();
-        List<UUID> payers = rawPayers.stream().distinct().sorted().toList();
-        if (payers.isEmpty() || payers.size() > 16 || payers.contains(payee) || total < payers.size() || total > Integer.MAX_VALUE)
-            throw new IOException("invalid");
+        var shares = shares(payee, rawPayers, total);
+        var payers = shares.keySet();
         if (purpose == null || purpose.isBlank() || purpose.length() > 80 || purpose.chars().anyMatch(Character::isISOControl)) throw new IOException("purpose");
         long now = clock.millis(); State next = copy();
         next.requests.values().removeIf(r -> r.expires < now - 604_800_000L && r.status != Status.PROCESSING);
-        if (next.requests.size() + payers.size() > 512) throw new IOException("capacity");
+        long active = next.requests.values().stream().filter(r -> r.status == Status.PROCESSING
+                || r.status == Status.OPEN && now < r.expires).count();
+        if (active + payers.size() > 512) throw new IOException("server-capacity");
         long recent = next.requests.values().stream().filter(r -> r.payee.equals(payee) && now - r.created < 60_000L).count();
         if (recent + payers.size() > 16) throw new IOException("rate");
         for (UUID payer : payers) {
             if (next.blocked.getOrDefault(payer, Set.of()).contains(payee)) throw new IOException("blocked");
             if (next.requests.values().stream().filter(r -> r.payer.equals(payer) && r.status == Status.OPEN && now < r.expires).count() >= 20)
-                throw new IOException("capacity");
+                throw new IOException("inbox-full");
         }
         List<Request> result = new ArrayList<>();
-        long base = total / payers.size(), extra = total % payers.size();
-        for (int i = 0; i < payers.size(); i++) {
-            Request r = new Request(UUID.randomUUID(), payers.get(i), payee, base + (i < extra ? 1 : 0), purpose,
+        for (var share : shares.entrySet()) {
+            Request r = new Request(UUID.randomUUID(), share.getKey(), payee, share.getValue(), purpose,
                     now, now + 86_400_000L, Status.OPEN);
             next.requests.put(r.id, r); result.add(r);
         }
         save(next); return List.copyOf(result);
     }
+    static Map<UUID, Long> shares(UUID payee, Collection<UUID> rawPayers, long total) throws IOException {
+        var payers = rawPayers.stream().distinct().sorted().toList();
+        if (payers.isEmpty() || payers.size() > 16 || payers.contains(payee) || total < payers.size() || total > Integer.MAX_VALUE)
+            throw new IOException("invalid");
+        Map<UUID, Long> result = new LinkedHashMap<>();
+        for (int i = 0; i < payers.size(); i++)
+            result.put(payers.get(i), total / payers.size() + (i < total % payers.size() ? 1 : 0));
+        return result;
+    }
+
+    synchronized Set<UUID> blocked(UUID payer) { return Set.copyOf(state.blocked.getOrDefault(payer, Set.of())); }
+
     synchronized Request claim(UUID payer, UUID id) throws IOException {
         requireReady(); Request r = state.requests.get(id);
         if (r == null || !r.payer.equals(payer) || r.status != Status.OPEN || clock.millis() >= r.expires) throw new IOException("not-open");
@@ -121,7 +137,11 @@ final class PaymentDesk {
     synchronized void finish(UUID id, boolean paid) throws IOException {
         requireReady(); Request r = state.requests.get(id);
         if (r == null || r.status != Status.PROCESSING) throw new IOException("not-open");
-        State next = copy(); next.requests.put(id, r.with(paid ? Status.PAID : Status.FAILED)); save(next);
+        State next = copy();
+        Status unpaid = clock.millis() < r.expires ? Status.OPEN : Status.FAILED;
+        next.requests.put(id, r.with(paid ? Status.PAID : unpaid));
+        settle(next, id, paid);
+        save(next);
     }
     synchronized void decline(UUID payer, UUID id) throws IOException {
         requireReady(); Request r = state.requests.get(id);
@@ -157,24 +177,49 @@ final class PaymentDesk {
      * switch is turned back on.
      */
     synchronized UUID reserve(UUID payer, long amount, boolean enforceLimits) throws IOException {
-        requireReady(); Limit limit = limit(payer);
+        return reserve(payer, amount, enforceLimits, UUID.randomUUID());
+    }
+    synchronized UUID reserve(UUID payer, long amount, boolean enforceLimits, UUID id) throws IOException {
+        requireReady();
+        Limit limit = limit(payer);
+        if (state.reservations.containsKey(id)) throw new IOException("reserved");
         if (amount < 1 || amount > Integer.MAX_VALUE) throw new IOException("invalid");
         if (enforceLimits && limit.single > 0 && amount > limit.single) throw new IOException("single");
         if (enforceLimits && limit.daily > 0 && amount > limit.daily - limit.spent) throw new IOException("daily");
         if (Long.MAX_VALUE - limit.spent < amount) throw new IOException("daily");
         if (state.reservations.size() >= 512) throw new IOException("capacity");
-        UUID id = UUID.randomUUID(); State next = copy();
+        State next = copy();
         next.limits.put(payer, new Limit(limit.single, limit.daily, limit.day, limit.spent + amount));
         next.reservations.put(id, new Reservation(payer, amount, limit.day)); save(next); return id;
     }
     synchronized void settle(UUID id, boolean paid) throws IOException {
         requireReady(); Reservation r = state.reservations.get(id); if (r == null) return;
-        State next = copy(); next.reservations.remove(id);
+        State next = copy();
+        settle(next, id, paid);
+        save(next);
+    }
+    private void settle(State next, UUID id, boolean paid) {
+        Reservation r = next.reservations.remove(id);
+        if (r == null) return;
         if (!paid) {
             Limit old = next.limits.get(r.payer);
             if (old != null && old.day == r.day)
                 next.limits.put(r.payer, new Limit(old.single, old.daily, old.day, Math.max(0, old.spent - r.amount)));
         }
+    }
+
+    synchronized List<Request> processing() {
+        return state.requests.values().stream().filter(r -> r.status == Status.PROCESSING).toList();
+    }
+
+    synchronized void resolve(UUID id, boolean paid, String actor) throws IOException {
+        requireReady();
+        var request = state.requests.get(id);
+        if (request == null || request.status != Status.PROCESSING) throw new IOException("not-open");
+        State next = copy();
+        settle(next, id, paid);
+        next.requests.put(id, request.with(paid ? Status.PAID : Status.FAILED));
+        next.reviews.put(id, new Review(actor, clock.millis(), paid));
         save(next);
     }
 }

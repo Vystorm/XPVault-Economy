@@ -32,10 +32,10 @@ final class AccountMenu {
     }
 
     void register() {
-        core.gui().registerMenu(plugin, MENU_KEY, lang.ref("menu.title"), Material.EXPERIENCE_BOTTLE,
+        core.gui().registerMenu(plugin.owner(), MENU_KEY, lang.ref("menu.title"), Material.EXPERIENCE_BOTTLE,
                 player -> player.hasPermission("xpeconomy.balance") && XPVaultEconomy.enabled(plugin, Feature.ACCOUNT_MENU), this::open,
                 MenuCategory.ECONOMY.group(), lang.ref("menu.description"));
-        core.gui().menuRequiredPermission(plugin, MENU_KEY, "xpeconomy.balance");
+        core.gui().menuRequiredPermission(plugin.owner(), MENU_KEY, "xpeconomy.balance");
     }
 
     void open(Player player) {
@@ -60,6 +60,12 @@ final class AccountMenu {
         if (player.hasPermission("xpeconomy.pay") && XPVaultEconomy.enabled(plugin, Feature.PAYMENTS))
             buttons.add(new DialogButton(lang.component(player, "account.transfer"), lang.component(player, "account.transfer-hover"),
                     (p, response) -> openTransfer(p, "", "", null)));
+        if (player.hasPermission("xpeconomy.pay") && XPVaultEconomy.enabled(plugin, Feature.REQUESTS))
+            buttons.add(new DialogButton(lang.component(player, "client.panel-more-requests"), (p, r) -> plugin.dispatch(p, "economy", new String[]{"requests"})));
+        if (player.hasPermission("xpeconomy.pay") && (XPVaultEconomy.enabled(plugin, Feature.LIMITS) || XPVaultEconomy.enabled(plugin, Feature.REQUESTS)))
+            buttons.add(new DialogButton(lang.component(player, "qol.settings"), (p, r) -> plugin.openPaymentSettings(p)));
+        if (player.hasPermission("xpeconomy.cheque") && XPVaultEconomy.enabled(plugin, Feature.CHEQUES))
+            buttons.add(new DialogButton(lang.component(player, "qol.cheques"), (p, r) -> plugin.dispatch(p, "economy", new String[]{"cheque"})));
         if (requestFormOffered(player))
             buttons.add(new DialogButton(lang.component(player, "account.request"), lang.component(player, "account.request-hover"),
                     (p, response) -> openRequestForm(p, null, "", "", "", null)));
@@ -87,8 +93,8 @@ final class AccountMenu {
         if (player.hasPermission("xpeconomy.admin")) buttons.add(MenuButtons.settings(core, SETTINGS_KEY));
         buttons.add(MenuButtons.category(core, MenuCategory.ECONOMY));
         buttons.add(MenuButtons.home(core));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "menu.title"), body, List.of(), buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "menu.title"), body, List.of(), buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
     }
 
     private boolean requestFormOffered(Player player) {
@@ -136,8 +142,8 @@ final class AccountMenu {
                             String.valueOf(response.getText("amount")).trim(), String.valueOf(response.getText("purpose")).trim(),
                             (back, id, name, points, text) -> openRequestForm(back, id, name, points, text, null))));
         buttons.add(MenuButtons.back(core, this::open));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "client.panel-request"), body, inputs, buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "client.panel-request"), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
     }
 
     /** Where the request dialog goes on after a pick (or Back from the picker). */
@@ -158,7 +164,7 @@ final class AccountMenu {
             return;
         }
         plugin.requestLeaderboard(ranking -> {
-            if (!player.isOnline() || !plugin.isEnabled()) return;
+            if (!player.isOnline() || !plugin.owner().isEnabled()) return;
             if (ranking == null) {
                 open(player, lang.component(player, "top.unavailable"));
                 return;
@@ -186,9 +192,9 @@ final class AccountMenu {
                 buttons.add(new DialogButton(lang.component(player, "top.next"), (p, response) -> openLeaderboard(p, page.page() + 1)));
             buttons.add(new DialogButton(lang.component(player, "account.refresh"), (p, response) -> openLeaderboard(p, page.page())));
             buttons.add(MenuButtons.back(core, this::open));
-            core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "top.dialog-title",
+            core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "top.dialog-title",
                     "page", page.page(), "pages", page.pages()), body, List.of(), buttons,
-                    p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+                    p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
         });
     }
 
@@ -220,7 +226,7 @@ final class AccountMenu {
         for (PersonalEconomyPrefs.Payee favorite : plugin.favorites(player)) {
             buttons.add(new DialogButton(lang.component(player, "favorite.choose", "name", favorite.name()),
                     lang.component(player, "favorite.choose-hover"),
-                    (p, response) -> openTransfer(p, favorite.name(), "", null, favorite.uuid())));
+                    (p, response) -> openTransfer(p, favorite.name(), response.getText("amount"), null, favorite.uuid())));
         }
         buttons.add(new DialogButton(lang.component(player, "transfer.continue"), (p, response) -> {
                     String name = String.valueOf(response.getText("target")).trim();
@@ -238,8 +244,8 @@ final class AccountMenu {
                     else confirmTransfer(p, recipient, points, confirmedFavorite);
                 }));
         buttons.add(MenuButtons.back(core, this::open));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "transfer.title"), body, inputs, buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "transfer.title"), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
     }
 
     void confirmTransfer(Player player, OfflinePlayer target, long amount) {
@@ -275,7 +281,7 @@ final class AccountMenu {
                     else open(p, lang.component(p, "transfer.done", "amount", plugin.formatPoints(p, amount), "player", name));
                 }),
                 MenuButtons.back(core, p -> openTransfer(p, name, Long.toString(amount), null, favoriteUuid)));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "transfer.confirm-title"), body,
-                List.of(), buttons, p -> p.isOnline() && plugin.isEnabled(), () -> {}, DialogRequest.DEFAULT_CANCEL, 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "transfer.confirm-title"), body,
+                List.of(), buttons, p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, DialogRequest.DEFAULT_CANCEL, 2));
     }
 }

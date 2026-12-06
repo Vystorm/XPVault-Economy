@@ -16,7 +16,7 @@ final class EconomyMenuEntries {
     private EconomyMenuEntries() {}
 
     static void register(PlayerMenuInterface menu, XPVaultEconomy plugin, Lang lang) {
-        menu.register(plugin, PlayerMenuEntry.builder("pay")
+        menu.register(plugin.owner(), PlayerMenuEntry.builder("pay")
                 .priority(20)
                 .visibleWhen((viewer, target) -> on(plugin, Feature.PAYMENTS) && canPay(viewer, target, plugin))
                 .icon((viewer, target) -> lang.lore(lang.name(new ItemStack(Material.EXPERIENCE_BOTTLE), viewer,
@@ -27,7 +27,7 @@ final class EconomyMenuEntries {
                     return PlayerMenu.Result.CLOSE;
                 })
                 .build());
-        menu.register(plugin, PlayerMenuEntry.builder("request")
+        menu.register(plugin.owner(), PlayerMenuEntry.builder("request")
                 .priority(25)
                 .visibleWhen((viewer, target) -> on(plugin, Feature.REQUESTS) && on(plugin, Feature.PAYMENTS) && canPay(viewer, target, plugin))
                 .icon((viewer, target) -> lang.lore(lang.name(new ItemStack(Material.WRITABLE_BOOK), viewer,
@@ -38,7 +38,7 @@ final class EconomyMenuEntries {
                     return PlayerMenu.Result.CLOSE;
                 })
                 .build());
-        menu.register(plugin, PlayerMenuEntry.builder("standing")
+        menu.register(plugin.owner(), PlayerMenuEntry.builder("standing")
                 .priority(30)
                 .visibleWhen((viewer, target) -> on(plugin, Feature.STANDING_ORDERS) && viewer.hasPermission("xpeconomy.standing") && plugin.standingOrdersEnabled()
                         && !viewer.getUniqueId().equals(target.getUniqueId()) && plugin.hasAccount(target.getUniqueId()))
@@ -50,7 +50,7 @@ final class EconomyMenuEntries {
                     return PlayerMenu.Result.CLOSE;
                 })
                 .build());
-        menu.register(plugin, PlayerMenuEntry.builder("bank-member")
+        menu.register(plugin.owner(), PlayerMenuEntry.builder("bank-member")
                 .priority(35)
                 .visibleWhen((viewer, target) -> on(plugin, Feature.BANKS) && plugin.canAddBankMember(viewer, target))
                 .icon((viewer, target) -> lang.lore(lang.name(new ItemStack(Material.ENDER_CHEST), viewer,
@@ -61,7 +61,7 @@ final class EconomyMenuEntries {
                     return PlayerMenu.Result.CLOSE;
                 })
                 .build());
-        menu.register(plugin, PlayerMenuEntry.builder("admin-history")
+        menu.register(plugin.owner(), PlayerMenuEntry.builder("admin-history")
                 .priority(900)
                 .visibleWhen((viewer, target) -> on(plugin, Feature.PLAYER_MENU) && viewer.hasPermission("xpeconomy.admin")
                         && plugin.hasAccount(target.getUniqueId()))

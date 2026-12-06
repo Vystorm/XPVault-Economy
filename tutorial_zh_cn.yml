@@ -1,0 +1,25 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: '钱包和银行'
+    text: |
+      钱包余额与经验条同步。死亡时可能损失钱包中的经验。启用银行时，输入 /economy bank deposit Savings 100 可将 100 点经验存入你名为 Savings 的银行，死亡时不会损失这笔存款。
+      首次登录时已有的经验会计入账户。使用 /economy 打开账户菜单。
+  - title: '查询余额'
+    text: |
+      输入 /money 或 /bal 查看余额。有权限时可用 /money <玩家名> 查询其他玩家的余额。
+  - title: '转账'
+    permission: xpeconomy.pay
+    text: |
+      在账户菜单中选择发送经验，输入收款人和金额，核对后确认。也可以使用 /pay Alex 250 向 Alex 支付 250 点经验。
+  - title: '在线奖励'
+    text: |
+      服务器可以为在线玩家发放经验。输入 /money 查看连续奖励次数和下次发放时间。
+  - title: '经验排行榜'
+    permission: xpeconomy.top
+    text: |
+      使用 /baltop 查看排行榜。使用 /baltop 2 查看第二页。
+  - title: '管理经济系统'
+    permission: xpeconomy.admin
+    text: |
+      使用 /economy admin info 查看账户数量和存储方式。用 /economy admin reload 重新加载配置和语言文件。

@@ -27,7 +27,7 @@ goal:
   notify-off-short: disattivato
   reached: '<green>Obiettivo di risparmio raggiunto: {label} ({target}).'
 favorite:
-  usage: <yellow>Uso /economy favorite [list|add <player>|remove <player>]. Fino a 20 Retribuzioni.
+  usage: <yellow>Uso /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Fino a 20 Retribuzioni.
   empty: <gray>Non hai soldi salvati. Aggiungere uno con /economy favorite add <player>.
   header: '<gold>Pagamenti risparmiati:'
   entry: <yellow>{index}. {name}
@@ -42,7 +42,7 @@ button:
   account: Account
   account-hover: 'Clicca: apri il tuo account XP'
   pay: Paga
-  pay-hover: 'Cliccare: preparare /pay <player> <XP points>'
+  pay-hover: 'Cliccare: preparare /pay [player [XP points]]'
   pay-usage-hover: 'Fare clic su: preparare il comando'
   fix: Fisso
   fix-hover: 'Fare clic su: preparare nuovamente il comando'
@@ -56,6 +56,9 @@ balance:
   console-usage: '<red>Console: /economy balance <player>'
   line: <gold>{player} ha {amount}.
 reward:
+  preview: "Con saldo iniziale zero e senza pause: {hour} dopo un’ora, {eight} dopo otto ore."
+  status-full: "Portafoglio pieno. Spendi XP per riprendere il bonus."
+  status-area: "Bonus sospeso in questa zona."
   status-afk: Bonus online sospeso a causa di inattività. Streak {streak} è tenuto; l'attività riprende l'abuso.
   notification: '<green>Bonus online: +{xp} XP | Streak: {streak} | Successivo versamento: {next_xp} XP'
   status-disabled: '<gray>Bonus online: disabilitato su questo server.'
@@ -75,7 +78,7 @@ top:
   page-hover: Clicca sulla pagina {page}
   dialog-title: XP leaderboard – pagina {page}/{pages}
 pay:
-  usage: '<red>Utilizzo: /pay <player> <XP points> '
+  usage: '<red>Utilizzo: /pay [player [XP points]] '
   self: Non puoi pagare XP a te stesso.
   bad-amount: L'importo deve essere un numero intero positivo (e.g. 500, 2.5k o 1m).
   sent: <green>Pagato {amount} a {player}.
@@ -87,7 +90,10 @@ error:
   maximum-exceeded: Bilancio massimo XP superato
   out-of-range: Importo al di fuori della gamma consentita
 admin:
-  reloaded: <green>XPVaultEconomy impostazioni ricaricate (tempra, intervalli di sincronizzazione e il limite di bilanciamento
+  migration-failed: "Backup non verificato. Controlla il registro."
+  migration-preview: "Conti salvati: {accounts}, totale {xp} XP. Backup verificato: migration-backups/{backup}."
+  migration-empty: "Nessun file di conti locale trovato."
+  reloaded: <green>XPVaultEconomy impostazioni ricaricate (tempra e il limite di bilanciamento
     hanno bisogno di un riavvio).
   info: '<gold>XPVaultEconomy: {accounts} account, storage {storage}.'
   unknown-player: <red>Questo giocatore non è ancora noto al server.
@@ -166,6 +172,10 @@ transfer:
   confirm: Conferma
   done: <green>Pagato {amount} a {player}.
 settings:
+  first-join-grant-description: "XP aggiunti all’esperienza importata al primo accesso."
+  first-join-grant: "Bonus al primo accesso"
+  cheque-server-description: "Nome sui nuovi assegni. Vuoto: messaggio del server."
+  cheque-server: "Server emittente"
   banks-enabled: XP banche
   banks-enabled-description: Condividi XP banche (/economy bank); XP dentro è sicuro dalla morte e non dentro /baltop
   banks-max: Banche per giocatore
@@ -187,7 +197,7 @@ settings:
   afk: AFK pausa dopo secondi (0 = disabilitato)
   afk-description: Indipendente da riconnettere la grazia; permettere un gioco tranquillo con un timeout generoso o 0.
   section: XP Economia
-  section-description: Bilancio di partenza, valuta, bonus online e classifica. Archiviazione, intervalli di sincronizzazione
+  section-description: Bilancio di partenza, valuta, bonus online e classifica. Archiviazione
     e il limite di equilibrio solo in config.yml (restart).
   starting-balance: Bilancio iniziale
   starting-balance-description: XP per i conti creati prima della prima adesione del giocatore (il vero XP del giocatore viene
@@ -310,6 +320,12 @@ web:
       settings-open: Impostazioni aperte
       settings-game: 'In gioco: /vsettings → Server → XP Economia'
 client:
+  summary-paid: "Bonus online totali: {amount}."
+  payment-popups: "Mostra i pagamenti ricevuti come notifica"
+  notices: "Notifiche bonus online"
+  silent: "Silenzioso"
+  summary: "Riepilogo ogni 15 minuti"
+  each: "Ogni pagamento"
   settings-title: XP visualizzazione account
   settings-description: Espositori nativi della mod client Vystorm (solo con mod).
   hud: Equilibrio nel HUD
@@ -384,6 +400,14 @@ privacy:
   enabled: Il tuo account è ora nascosto alle classifiche pubbliche e alle domande di saldo del giocatore.
   disabled: Il tuo account può essere visualizzato di nuovo pubblicamente.
 requests:
+  inbox-full: "Il destinatario ha già 20 richieste aperte."
+  resolved: "Richiesta {id} segnata come {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Registrazioni corrispondenti: {rows}."
+  queue: "Richieste da verificare: {count}."
+  review-title: "Risolvi richiesta"
+  server-capacity: "Il server ha raggiunto il limite di richieste attive."
+  retry: "Puoi riprovare prima della scadenza."
+  join: "Hai {count} richieste aperte. La prima scade tra {time}. Usa /economy requests."
   cancel: '[Cancel]'
   cancelled: Richiesta annullata. No XP si è mosso.
   created: Creato {count} richieste per un totale di {amount}. No XP si è mosso.
@@ -434,8 +458,7 @@ history:
     recenti possono essere perse in un crash prima del prossimo salvataggio.
   empty: Nessuna prenotazione registrata per il tuo account.
   row: '{time} · {cause}: {delta} XP → {balance} XP · ID {id}'
-  exported: Le ultime 100 voci conservate vengono salvate nella cartella delle esportazioni del plugin come {file}. Chiedi
-    a un amministratore del file. Una nuova esportazione sostituisce la tua precedente esportazione.
+  exported: "Copia salvata in exports/{file}. Chiedi il file a un amministratore."
   unavailable: La cronologia delle prenotazioni non poteva essere letta o salvata. Il tuo saldo è gestito separatamente.
   usage: Uso /economy history o /economy history export.
   cause:
@@ -451,12 +474,12 @@ config-editor:
   storage-yaml: File locale
   storage-mysql: MySQL (condivisione Vystorm database)
 cheque:
-  usage: '<yellow>Uso /economy cheque <XP> [count]: problemi XP assegni (count 1 to 64). Fare clic con il pulsante destro
-    del mouse su un assegno per riscattarlo.'
+  origin: "Riscuoti sul server emittente: {server}"
+  room: "Nel tuo inventario c’è spazio per {count} assegni."
+  usage: "/economy cheque [XP] [1–64]. Accovacciati e fai clic destro per riscuotere."
   insufficient: <red>Hai bisogno di {amount} per questo.
   no-space: <red>Gratis {count} slot inventario prima.
-  issued: <green>Emesso {count} XP assegni di {amount} ciascuno ({total} in totale). Consegnarli, venderli o conservarli in
-    baule; fare clic con il pulsante destro del mouse redime uno.
+  issued: "<green>{count} × {amount} ({total}). Accovacciati e fai clic destro per riscuotere."
   redeemed: <green>Riscattato un assegno per {amount} (emesso da {player}).
   invalid: <red>Questo assegno è invalido o è già stato riscattato.
   full: <red>Il tuo saldo XP è troppo pieno per questo assegno. Resta valido.
@@ -464,7 +487,7 @@ cheque:
     del server.
   item-name: XP assegno · {amount}
   item-issuer: Fascicolo {player}
-  item-hint: Fare clic con il pulsante destro del mouse
+  item-hint: "Accovacciati e fai clic destro per riscuotere"
   admin-info: '<gray>Eccezionale XP assegni: {count} del valore di {amount} in totale.'
 playermenu:
   standing: <aqua>In piedi per {player}
@@ -543,6 +566,11 @@ bank:
     single-limit: "Il prelievo supera il limite per operazione."
     daily-limit: "Il prelievo supera il limite giornaliero rimanente."
 fund:
+  digest: "{title} ha ricevuto {amount} in donazioni."
+  waiting: "Pagamento in attesa"
+  refunding: "Rimborsi in attesa"
+  refund-wait: "Libera {space} XP per il rimborso di {title}."
+  awaiting: "Pagamento in attesa. Libera {space} XP per {title}."
   title: "🎯 Obiettivi di donazione"
   close: "Chiudi"
   intro: "Raccogliete XP insieme: se l’obiettivo viene raggiunto va al creatore; se la scadenza arriva prima, tutti riavranno i propri XP."
@@ -583,6 +611,7 @@ fund:
     closed: "<red>Questo obiettivo è terminato."
     storage: "<red>Gli obiettivi sono bloccati: il file non è leggibile o salvabile. Avvisa un admin."
 term:
+  instalment: "Pagamento parziale del deposito n. {id}. Restano {remaining} XP."
   title: "🏦 Depositi vincolati"
   close: "Chiudi"
   intro: "Vincola XP per una durata fissa e riavila con gli interessi alla fine – anche offline. Un ritiro anticipato restituisce gli XP senza interessi."
@@ -616,6 +645,10 @@ term:
     full: "<red>Il tuo saldo è al massimo; il pagamento deve attendere."
     early: "<red>Il ritiro anticipato è disattivato su questo server."
 standing:
+  missed-summary: "Pagamenti saltati: {count} (da {first} a {last}). Ordini sospesi: {pauses}. Vedi /economy standing."
+  edit-preview: "Paga {amount} XP a {player} dal {date}, ogni {interval}."
+  edit: "Modifica n. {id}"
+  cancel-preview: "Annullare il pagamento di {amount} XP a {player}? Prossima scadenza: {date}."
   disabled: <red>Gli ordini in piedi sono spenti su questo server.
   usage: <yellow>Uso /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Intervallo
     come 12h, 1d o 1w; piste 0 = fino alla cancellazione.
@@ -687,7 +720,7 @@ commands:
   pay:
     description: Pagare un giocatore con XP punti
     aliases: []
-    usage: PLAYER XP
+    usage: "[PLAYER [XP]]"
   baltop:
     description: XP leaderboard di tutti i conti
     aliases: []
@@ -765,7 +798,7 @@ commands:
         name: pay
         aliases: []
         description: Pagare un giocatore con XP punti
-        usage: PLAYER XP
+        usage: "[PLAYER [XP]]"
       favorite:
         name: favorite
         aliases: []
@@ -789,7 +822,7 @@ commands:
             name: pay
             aliases: []
             description: Pagare un paye preferito
-            usage: ID XP
+            usage: "BENEFICIARIO XP"
       request:
         name: request
         aliases: []
@@ -838,7 +871,7 @@ commands:
         name: cheque
         aliases: []
         description: Scrivere XP assegni dal vostro equilibrio
-        usage: XP [COUNT]
+        usage: "[XP [COUNT]]"
       bank:
         name: bank
         aliases: []
@@ -981,6 +1014,15 @@ commands:
             aliases: []
             description: Impostare l'equilibrio di un giocatore
             usage: PLAYER XP
+          migration:
+            name: migration
+            aliases: []
+            description: Verifica conti e backup
+          review:
+            name: review
+            aliases: []
+            description: Verifica richieste interrotte
+            usage: "[ID paid|unpaid]"
           history:
             name: history
             aliases: []
@@ -995,6 +1037,7 @@ commands:
             aliases: []
             description: Ricarica file di configurazione e lingua
 statement:
+  earliest: "Prima registrazione conservata: {date}."
   title: XP dichiarazione
   close: Chiudi
   scope: 'Solo le prenotazioni economiche conservate: la rivista mantiene {max} voci su questo server. Le voci più vecchie
@@ -1007,14 +1050,14 @@ statement:
   days: Ultimi {days} giorni
   export: Esportare questa snapshot
   back: Ritorno al conto
-  exported: Dichiarazione salvata come {file} nella cartella delle esportazioni del plugin. Chiedi a un amministratore del
-    file. Sostituisci la tua dichiarazione precedente per questo periodo.
+  exported: "Copia salvata in exports/{file}. Chiedi il file a un amministratore."
   usage: 'Uso /economy statement [1|7|30], /economy statement summary [1|7|30] o /economy statement export [1|7|30]. Predefinito:
     7 giorni.'
   summary-scope: 'Ultimi {days} giorni: prenotazioni economiche conservate solo (rivista del server: {max} voci). Le prenotazioni
     più vecchie e la vaniglia XP cambiamenti possono essere assenti; questo non è il vostro equilibrio.'
 
 treasury:
+  allowance: "Deposito: {deposit}. Prelievo: {withdraw}. {single} XP per prelievo, restano {remaining} XP fino alle 00:00 UTC."
   title: "Permessi della tesoreria"
   intro: "Imposta depositi e prelievi dei membri. Limiti giornalieri azzerati a mezzanotte UTC; proprietari e amministratori mantengono accesso completo."
   single: "Massimo per prelievo (XP)"
@@ -1036,6 +1079,7 @@ treasury:
 feature-off: "<red>Questa funzione è disattivata su questo server."
 feature-needs: "<red>Questo richiede «{name}» ({switch}), che è disattivato su questo server."
 switch-names:
+  bank-deposits: "Depositi e nuove banche"
   online-rewards: "Bonus online"
   reward-notifications: "Avvisi del bonus"
   reward-status: "Stato del bonus sotto /money"
@@ -1060,6 +1104,7 @@ switch-names:
   web: "Pagina web"
   tutorial: "Tutorial"
 switches:
+  bank-deposits: "Disattiva per consentire solo prelievi. Saldo totale: /economy admin info."
   online-rewards: "Bonus online: XP per il tempo trascorso online"
   reward-notifications: "Un messaggio a ogni pagamento del bonus"
   reward-status: "Stato del bonus online sotto /money"
@@ -1082,7 +1127,7 @@ switches:
   away-summary: "Riepilogo dei pagamenti ricevuti offline"
   player-menu: "Voci nel menu giocatore"
   web: "Pagina web Conto XP"
-  tutorial: "Tutorial nel menu principale (serve un riavvio)"
+  tutorial: "Tutorial nel menu principale"
 placeholder:
   balance: "Saldo XP del giocatore (numero)"
   balance_formatted: "Saldo XP con separatori e nome della valuta"
@@ -1101,3 +1146,26 @@ rankings:
   balance:
     label: "Giocatori più ricchi"
     description: "Saldo XP; i giocatori che nascondono il saldo non compaiono"
+
+qol:
+  settings: "Impostazioni pagamenti"
+  cheques: "Emetti assegni"
+  each: "XP per assegno"
+  count: "Numero di assegni"
+  preview: "Anteprima"
+  cheque-preview: "{count} × {amount} XP. Addebitare {total} XP?"
+  admin-preview: "Saldo di {player}: {before} XP → {after} XP"
+  split: "Dividi conto"
+  total: "Totale del conto (XP)"
+  players: "Seleziona pagatori"
+  remaining: "Disponibile oggi: {amount}"
+  block-name: "Nome giocatore"
+  search: "Cerca giocatori bloccati"
+  block: "Blocca giocatore"
+  unblock: "Sblocca {player}"
+  refund: "Annullare «{title}» e rimborsare {amount} a {count} donatori?"
+  keep: "Mantieni obiettivo"
+  cancel: "Conferma annullamento"
+  single: "Massimo per pagamento (XP)"
+  save-limits: "Salva limiti"
+  payer-names: "Pagatori (nomi separati da virgole)"

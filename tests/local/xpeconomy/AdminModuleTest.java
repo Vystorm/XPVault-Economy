@@ -30,7 +30,7 @@ class AdminModuleTest {
                 assertEquals(route.permission().equals("xpeconomy.balance") ? "xpeconomy.balance.others" : route.permission(),
                         action.permission(), "dashboard permission matches the command check: " + action.id());
             }
-            assertEquals(Set.of("give", "take", "set", "reload").contains(action.id()), action.mutating(), action.id());
+            assertEquals(action.id().equals("reload"), action.mutating(), "balance commands open their own confirmation: " + action.id());
             for (String language : new String[]{"en", "de"})
                 assertTrue(lang.has("admin.dashboard." + action.id()) && !lang.raw(language, "admin.dashboard." + action.id()).isBlank(),
                         "label for " + action.id() + " in " + language);

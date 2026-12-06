@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class MySqlBalanceWriterTest {
     @Test void emptySnapshotDoesNotOpenTransaction() throws Exception {
         Jdbc jdbc = new Jdbc();
-        MySqlBalanceWriter.save(jdbc.connection(), "balances", List.of());
+        MySqlBalanceWriter.save(jdbc.connection(), "balances", List.of(), Map.of());
         assertTrue(jdbc.calls.isEmpty());
     }
 
@@ -18,18 +18,20 @@ class MySqlBalanceWriterTest {
         UUID first = UUID.randomUUID(), second = UUID.randomUUID();
         MySqlBalanceWriter.save(jdbc.connection(), "balances", List.of(
                 new StoredAccount(first, "O'Name", 2_000_000_000L, true),
-                new StoredAccount(second, null, 0, false)));
-        assertEquals(List.of("transaction", "prepare", "execute", "close", "commit"), jdbc.calls);
-        assertEquals(List.of(first.toString(), "O'Name", 2_000_000_000L, true,
-                second.toString(), "", 0L, false), jdbc.parameters.getFirst());
-        assertFalse(jdbc.sql.getFirst().contains("O'Name"));
-        assertTrue(jdbc.sql.getFirst().contains("ON DUPLICATE KEY UPDATE"));
+                new StoredAccount(second, null, 0, false)), Map.of(first, new StoredAccount(first, "old", 4, false)));
+        assertEquals(List.of("transaction", "prepare", "execute", "close", "prepare", "execute", "close", "commit"), jdbc.calls);
+        assertEquals(List.of("O'Name", 2_000_000_000L, true, first.toString(), "old", 4L, false), jdbc.parameters.getFirst());
+        assertEquals(List.of("", 0L, false, second.toString()), jdbc.parameters.getLast());
+        assertTrue(jdbc.sql.getFirst().contains("AND balance=?"));
+        assertTrue(jdbc.sql.getLast().startsWith("INSERT"));
+
     }
 
     @Test void largeSnapshotUsesBoundedStatementsInsideOneTransaction() throws Exception {
         Jdbc jdbc = new Jdbc();
-        MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(401));
-        assertEquals(List.of(800, 800, 4), jdbc.parameters.stream().map(List::size).toList());
+        MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(401), Map.of());
+        assertEquals(401, jdbc.parameters.size());
+        assertTrue(jdbc.parameters.stream().allMatch(row -> row.size() == 4));
         assertEquals(1, Collections.frequency(jdbc.calls, "commit"));
         assertEquals("commit", jdbc.calls.getLast());
     }
@@ -38,7 +40,7 @@ class MySqlBalanceWriterTest {
         Jdbc jdbc = new Jdbc();
         jdbc.failExecute = 2;
         SQLException thrown = assertThrows(SQLException.class,
-                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(201)));
+                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(201), Map.of()));
         assertSame(jdbc.failure, thrown);
         assertEquals(List.of("transaction", "prepare", "execute", "close", "prepare", "execute", "close", "rollback"), jdbc.calls);
     }
@@ -49,7 +51,7 @@ class MySqlBalanceWriterTest {
         jdbc.failClose = true;
         jdbc.failRollback = true;
         SQLException thrown = assertThrows(SQLException.class,
-                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(1)));
+                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(1), Map.of()));
         assertSame(jdbc.failure, thrown);
         assertEquals("08S01", thrown.getSQLState());
         assertEquals(2, thrown.getSuppressed().length);
@@ -60,17 +62,25 @@ class MySqlBalanceWriterTest {
         Jdbc jdbc = new Jdbc();
         jdbc.failCommit = true;
         assertSame(jdbc.failure, assertThrows(SQLException.class,
-                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(1))));
+                () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(1), Map.of())));
         assertEquals("rollback", jdbc.calls.getLast());
         Jdbc retry = new Jdbc();
-        MySqlBalanceWriter.save(retry.connection(), "balances", accounts(1));
+        MySqlBalanceWriter.save(retry.connection(), "balances", accounts(1), Map.of());
         assertEquals("commit", retry.calls.getLast());
+    }
+
+    @Test void concurrentChangeRollsBackOtherRows() {
+        Jdbc jdbc = new Jdbc();
+        jdbc.conflictAt = 2;
+        assertThrows(SQLException.class, () -> MySqlBalanceWriter.save(jdbc.connection(), "balances", accounts(2), Map.of()));
+        assertEquals("rollback", jdbc.calls.getLast());
+        assertFalse(jdbc.calls.contains("commit"));
     }
 
     @Test void invalidIdentifierCannotEnterSql() {
         Jdbc jdbc = new Jdbc();
         assertThrows(IllegalArgumentException.class,
-                () -> MySqlBalanceWriter.save(jdbc.connection(), "bad`table", accounts(1)));
+                () -> MySqlBalanceWriter.save(jdbc.connection(), "bad`table", accounts(1), Map.of()));
         assertTrue(jdbc.calls.isEmpty());
     }
 
@@ -83,7 +93,7 @@ class MySqlBalanceWriterTest {
         final List<String> calls = new ArrayList<>(), sql = new ArrayList<>();
         final List<List<Object>> parameters = new ArrayList<>();
         final SQLException failure = new SQLException("Communications link failure", "08S01", 0);
-        int failExecute, executions;
+        int failExecute, executions, conflictAt;
         boolean failClose, failRollback, failCommit;
 
         Connection connection() {
@@ -109,7 +119,7 @@ class MySqlBalanceWriterTest {
                                 assertEquals(bound.size() + 1, args[0]); bound.add(args[1]); return null;
                             }
                             case "executeUpdate" -> {
-                                calls.add("execute"); if (++executions == failExecute) throw failure; return 1;
+                                calls.add("execute"); if (++executions == failExecute) throw failure; return executions == conflictAt ? 0 : 1;
                             }
                             case "close" -> { calls.add("close"); if (failClose) throw new SQLException("statement closed"); return null; }
                             default -> throw new AssertionError("Unexpected JDBC call: " + method.getName());

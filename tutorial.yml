@@ -3,7 +3,7 @@ permission: xpeconomy.balance
 pages:
   - title: 'XP als Guthaben'
     text: |
-      XPVaultEconomy macht echte Minecraft-XP-Punkte zum Vault-Guthaben: 1 Guthaben entspricht 1 XP-Punkt. Das Guthaben eines online Spielers wird jede Sekunde mit seiner Erfahrungsanzeige abgeglichen und bleibt dauerhaft gespeichert.
+      Dein Guthaben folgt der Erfahrungsleiste. Beim Tod kannst du XP verlieren. Mit /economy bank deposit Savings 100 legst du 100 XP in deiner Bank namens Savings ab. Dort sind sie beim Tod geschützt.
 
       1. Sammle oder verliere XP wie gewohnt.
       2. Öffne dein Konto im Vystorm-Menü: /vmenu → Wirtschaft → XP-Konto (oder /economy). Im Chat: /money, /bal oder /economy balance.

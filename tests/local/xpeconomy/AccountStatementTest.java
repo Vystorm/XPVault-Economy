@@ -31,6 +31,13 @@ class AccountStatementTest {
         assertEquals(List.of("pay", "credit"), List.copyOf(statement.byCause().keySet()));
     }
 
+    @Test void includesSavingsAndFundBookings() {
+        var statement = AccountStatement.create(owner, 1, now, List.of(
+                row(owner, now, "term", 50, 0), row(owner, now, "fund", 0, 100)));
+        assertEquals(new AccountStatement.Totals(1, 0, 50), statement.byCause().get("term"));
+        assertEquals(new AccountStatement.Totals(1, 100, 0), statement.byCause().get("fund"));
+    }
+
     @Test void sumsBothDirectionsPerCauseAndUsesLongTotals() {
         List<TransactionHistory.Booking> rows = new ArrayList<>();
         for (int i = 0; i < 10; i++) rows.add(row(owner, now, "bank", 0, Integer.MAX_VALUE));
@@ -58,7 +65,7 @@ class AccountStatementTest {
         assertTrue(csv.contains("pay,150,150,0,150"));
         assertEquals(150, csv.lines().filter(line -> line.contains(",pay,")).count());
         assertFalse(csv.contains(",credit,"));
-        assertEquals(file, statement.export(AtomicFilesInterface.DEFAULT, dir.resolve("exports")));
+        assertNotEquals(file, statement.export(AtomicFilesInterface.DEFAULT, dir.resolve("exports")));
         assertEquals(csv, Files.readString(file));
     }
 

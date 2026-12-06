@@ -38,9 +38,9 @@ final class Banks {
 
     BankLedger ledger() { return ledger; }
 
-    boolean enabled() { return plugin.getConfig().getBoolean("banks.enabled", true); }
-    int maxOwned() { return Math.max(0, Math.min(100, plugin.getConfig().getInt("banks.max-per-player", 3))); }
-    int maxMembers() { return Math.max(0, Math.min(BankLedger.MAX_MEMBERS, plugin.getConfig().getInt("banks.max-members", 10))); }
+    boolean enabled() { return plugin.owner().getConfig().getBoolean("banks.enabled", true); }
+    int maxOwned() { return Math.max(0, Math.min(100, plugin.owner().getConfig().getInt("banks.max-per-player", 3))); }
+    int maxMembers() { return Math.max(0, Math.min(BankLedger.MAX_MEMBERS, plugin.owner().getConfig().getInt("banks.max-members", 10))); }
 
     boolean command(CommandSender sender, String[] args) {
         if (!enabled()) { lang.send(sender, "feature-off"); return true; }
@@ -65,7 +65,7 @@ final class Banks {
         switch (action) {
             case "policy" -> {
                 if (args.length != 7) { lang.send(player, "treasury.usage"); return true; }
-                policy(player, args[1], args[2], args[3], args[4], args[5], args[6]);
+                policy(player, args[1], plugin.resolveKnownPlayer(args[2]), args[3], args[4], args[5], args[6]);
             }
             case "history" -> {
                 if (args.length < 2 || args.length > 3) { lang.send(player, "treasury.usage"); return true; }
@@ -88,10 +88,7 @@ final class Banks {
             case "add", "remove", "hinzufügen", "entfernen" -> {
                 if (args.length != 3) { lang.send(player, "bank.usage"); return true; }
                 boolean add = action.equals("add") || action.equals("hinzufügen");
-                OfflinePlayer target = plugin.resolveKnownPlayer(args[2]);
-                String error = target == null || !plugin.hasAccount(target.getUniqueId()) ? "account" : members(player, args[1], target, add);
-                if (error == null) lang.send(player, add ? "bank.member-added" : "bank.member-removed", "player", plugin.displayName(target), "bank", displayName(args[1]));
-                else sendError(player, error);
+                member(player, args[1], args[2], add);
             }
             case "delete", "löschen" -> {
                 if (args.length != 2) { lang.send(player, "bank.usage"); return true; }
@@ -105,15 +102,17 @@ final class Banks {
     // ---- actions (all re-check rights; dialogs and commands share them) ----
 
     String create(Player player, String name) {
+        if (!plugin.on(Feature.BANK_DEPOSITS)) return "deposit-denied";
         if (!BankLedger.validName(name)) return "name";
         try { ledger.create(name, player.getUniqueId(), System.currentTimeMillis(), maxOwned()); return null; }
         catch (IOException failure) { return failure.getMessage() != null && failure.getMessage().equals("capacity") ? "owned" : BankTransfers.code(failure); }
     }
 
     String deposit(Player player, String bank, long amount) {
+        if (!plugin.on(Feature.BANK_DEPOSITS)) return "deposit-denied";
         synchronized (plugin.transactionLock()) {
             String error = BankTransfers.deposit(ledger, plugin.bankWallet(), player.getUniqueId(), bank, amount,
-                    System.currentTimeMillis(), plugin.maxBalance(), plugin.getLogger()::severe);
+                    System.currentTimeMillis(), plugin.maxBalance(), plugin.owner().getLogger()::severe);
             if (error == null) plugin.changed();
             return error;
         }
@@ -122,20 +121,18 @@ final class Banks {
     String withdraw(Player player, String bank, long amount) {
         synchronized (plugin.transactionLock()) {
             String error = BankTransfers.withdraw(ledger, plugin.bankWallet(), player.getUniqueId(), bank, amount,
-                    System.currentTimeMillis(), plugin.maxBalance(), player.hasPermission("xpeconomy.admin"), plugin.getLogger()::severe);
+                    System.currentTimeMillis(), plugin.maxBalance(), player.hasPermission("xpeconomy.admin"), plugin.owner().getLogger()::severe);
             if (error == null) plugin.changed();
             return error;
         }
     }
 
-    private String members(Player player, String bank, OfflinePlayer target, boolean add) {
+    private String removeMember(Player player, String bank, OfflinePlayer target) {
         var current = ledger.get(bank);
         if (current.isEmpty()) return "unknown";
         if (!current.get().owner().equals(player.getUniqueId()) && !player.hasPermission("xpeconomy.admin")) return "not-owner";
-        if (add && target.getUniqueId().equals(current.get().owner())) return "member";
         try {
-            if (add) ledger.addMember(bank, target.getUniqueId(), maxMembers());
-            else ledger.removeMember(bank, target.getUniqueId());
+            ledger.removeMember(bank, target.getUniqueId(), player.getUniqueId(), System.currentTimeMillis());
             return null;
         } catch (IOException failure) { return BankTransfers.code(failure); }
     }
@@ -145,7 +142,7 @@ final class Banks {
         if (current.isEmpty()) return "unknown";
         if (!admin && !(sender instanceof Player p && current.get().owner().equals(p.getUniqueId()))) return "not-owner";
         synchronized (plugin.transactionLock()) {
-            String error = BankTransfers.close(ledger, plugin.bankWallet(), bank, plugin.getLogger()::severe);
+            String error = BankTransfers.close(ledger, plugin.bankWallet(), bank, plugin.owner().getLogger()::severe);
             if (error == null) plugin.changed();
             return error;
         }
@@ -158,10 +155,10 @@ final class Banks {
         if (!admin && !current.get().owner().equals(player.getUniqueId())) { sendError(player, "not-owner"); return; }
         String name = current.get().name();
         String ownerName = plugin.displayName(plugin.player(current.get().owner()));
-        core.dialogs().confirm(plugin, player, lang.plain(player, "bank.close-title", "bank", name),
+        core.dialogs().confirm(plugin.owner(), player, lang.plain(player, "bank.close-title", "bank", name),
                 lang.plain(player, "bank.close-question", "bank", name, "amount", plugin.formatPoints(player, current.get().balance()), "player", ownerName),
                 () -> report(player, close(player, name, player.hasPermission("xpeconomy.admin")), "bank.closed", name),
-                () -> {}, p -> p.isOnline() && plugin.isEnabled());
+                () -> {}, p -> p.isOnline() && plugin.owner().isEnabled());
     }
 
     // ---- chat output ----
@@ -220,42 +217,75 @@ final class Banks {
 
     // ---- dialogs ----
 
-    void policy(Player player, String bank, String member, String deposit, String withdraw, String single, String daily) {
+    void policy(Player player, String bank, OfflinePlayer target, String deposit, String withdraw, String single, String daily) {
         if (!enabled() || !player.hasPermission("xpeconomy.bank")) { lang.send(player, "common.no-permission"); return; }
         if (!(deposit.equalsIgnoreCase("on") || deposit.equalsIgnoreCase("off"))
                 || !(withdraw.equalsIgnoreCase("on") || withdraw.equalsIgnoreCase("off"))) { lang.send(player, "treasury.usage"); return; }
         try {
             long perMove = Long.parseLong(single), perDay = Long.parseLong(daily);
-            OfflinePlayer target = plugin.resolveKnownPlayer(member);
             if (target == null) { sendError(player, "account"); return; }
             synchronized (plugin.transactionLock()) {
                 ledger.allowance(bank, player.getUniqueId(), target.getUniqueId(), new BankLedger.Allowance(
                         deposit.equalsIgnoreCase("on"), withdraw.equalsIgnoreCase("on"), perMove, perDay),
                         System.currentTimeMillis(), player.hasPermission("xpeconomy.admin"));
             }
-            lang.send(player, "treasury.saved", "bank", bank, "player", member);
+            lang.send(player, "treasury.saved", "bank", bank, "player", plugin.displayName(target));
         } catch (NumberFormatException invalid) { lang.send(player, "treasury.usage"); }
         catch (IOException failure) { sendError(player, BankTransfers.code(failure)); }
     }
 
     void history(Player player, String name, int requested) {
-        var bank = ledger.get(name);
+        boolean closed = name.endsWith("@closed");
+        if (closed) name = name.substring(0, name.length() - "@closed".length());
+        var bank = closed ? Optional.<BankLedger.Bank>empty() : ledger.get(name);
+        if (bank.isEmpty() && enabled() && player.hasPermission("xpeconomy.admin") && player.hasPermission("xpeconomy.bank")) {
+            try {
+                var archives = ledger.archived(name);
+                if (!archives.isEmpty()) {
+                    var all = archives.stream().flatMap(b -> b.log().stream()).sorted(Comparator.comparingLong(BankLedger.Entry::time).reversed()).toList();
+                    showHistory(player, name + "@closed", requested, all);
+                    return;
+                }
+            } catch (IOException failure) { sendError(player, "storage"); return; }
+        }
         if (!enabled() || !player.hasPermission("xpeconomy.bank") || bank.isEmpty()
                 || !bank.get().member(player.getUniqueId()) && !player.hasPermission("xpeconomy.admin")) { sendError(player, "not-member"); return; }
         List<BankLedger.Entry> entries = new ArrayList<>(bank.get().log()); Collections.reverse(entries);
-        int pages = Math.max(1, (entries.size() + 9) / 10), page = Math.clamp(requested, 1, pages);
-        lang.send(player, "treasury.history", "bank", name, "page", page, "pages", pages);
-        for (BankLedger.Entry row : entries.subList((page - 1) * 10, Math.min(page * 10, entries.size()))) {
-            String kind = row.kind().startsWith("policy:") ? lang.plain(player, "treasury.policy-change") : row.kind();
-            lang.send(player, "treasury.entry", "time", TIME.format(Instant.ofEpochMilli(row.time())),
+        showHistory(player, name, requested, entries);
+    }
+
+    private void showHistory(Player player, String name, int requested, List<BankLedger.Entry> entries) {
+        var page = new MenuPage(requested, entries.size(), 10);
+        var title = lang.component(player, "treasury.history", "bank", name, "page", page.number(), "pages", page.pages());
+        List<DialogBody> body = new ArrayList<>();
+        for (BankLedger.Entry row : page.rows(entries)) {
+            String[] detail = row.kind().split(":");
+            String kind = switch (detail[0]) {
+                case "deposit" -> lang.plain(player, "bank.dialog-deposit");
+                case "withdraw" -> lang.plain(player, "bank.dialog-withdraw");
+                case "add" -> lang.plain(player, "bank.dialog-add");
+                case "remove" -> lang.plain(player, "bank.dialog-remove");
+                case "policy" -> lang.plain(player, "treasury.policy-change");
+                case "api" -> lang.plain(player, row.delta() > 0 ? "history.cause.credit" : "history.cause.debit");
+                default -> row.kind();
+            };
+            body.add(DialogBody.plainMessage(lang.component(player, "treasury.entry", "time", TIME.format(Instant.ofEpochMilli(row.time())),
                     "player", row.actor() == null ? "Vault" : plugin.displayName(plugin.player(row.actor())),
-                    "kind", kind, "delta", row.delta(), "balance", row.balance());
-            if (row.kind().startsWith("policy:")) {
-                String[] detail = row.kind().split(":");
-                if (detail.length == 6) lang.send(player, "treasury.policy-detail", "player", detail[1], "deposit", lang.plain(player, Boolean.parseBoolean(detail[2]) ? "treasury.yes" : "treasury.no"),
-                        "withdraw", lang.plain(player, Boolean.parseBoolean(detail[3]) ? "treasury.yes" : "treasury.no"), "single", detail[4], "daily", detail[5]);
+                    "kind", kind, "delta", row.delta(), "balance", row.balance())));
+            if (detail.length > 1) {
+                String memberName = detail[1];
+                try { memberName = plugin.displayName(plugin.player(UUID.fromString(detail[1]))) + " (" + detail[1] + ")"; }
+                catch (IllegalArgumentException ignored) { }
+                if (detail.length == 2) body.add(DialogBody.plainMessage(Component.text(memberName)));
+                if (detail.length == 6) body.add(DialogBody.plainMessage(lang.component(player, "treasury.policy-detail", "player", memberName, "deposit", lang.plain(player, Boolean.parseBoolean(detail[2]) ? "treasury.yes" : "treasury.no"),
+                        "withdraw", lang.plain(player, Boolean.parseBoolean(detail[3]) ? "treasury.yes" : "treasury.no"), "single", detail[4], "daily", detail[5])));
             }
         }
+        List<DialogButton> buttons = new ArrayList<>();
+        page.navigate(buttons, lang, player, n -> history(player, name, n));
+        buttons.add(MenuButtons.back(core, p -> openBank(p, name, null)));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(title, body, List.of(), buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}));
     }
 
     private void policyMenu(Player p, String name) {
@@ -263,21 +293,38 @@ final class Banks {
         if (bank.isEmpty() || !bank.get().owner().equals(p.getUniqueId()) && !p.hasPermission("xpeconomy.admin")) { sendError(p, "not-owner"); return; }
         List<DialogBody> body = new ArrayList<>();
         body.add(DialogBody.plainMessage(lang.component(p, "treasury.intro")));
-        for (UUID member : bank.get().members()) {
-            var rule = bank.get().allowance(member);
-            body.add(DialogBody.plainMessage(lang.component(p, "treasury.policy-detail", "player", plugin.displayName(plugin.player(member)),
-                    "deposit", lang.plain(p, rule.deposit() ? "treasury.yes" : "treasury.no"), "withdraw", lang.plain(p, rule.withdraw() ? "treasury.yes" : "treasury.no"), "single", rule.single(), "daily", rule.daily())));
-        }
-        List<DialogInput> inputs = List.of(DialogInput.text("player", lang.component(p, "bank.dialog-member")).maxLength(16).build(),
-                DialogInput.bool("deposit", lang.component(p, "bank.dialog-deposit")).initial(true).build(),
-                DialogInput.bool("withdraw", lang.component(p, "bank.dialog-withdraw")).initial(true).build(),
-                DialogInput.text("single", lang.component(p, "treasury.single")).initial("100").maxLength(10).build(),
-                DialogInput.text("daily", lang.component(p, "treasury.daily")).initial("1000").maxLength(10).build());
-        core.dialogs().open(plugin, p, new DialogRequest(lang.component(p, "treasury.title"), body, inputs,
+        List<DialogButton> buttons = new ArrayList<>();
+        for (UUID member : bank.get().members())
+            buttons.add(new DialogButton(Component.text(plugin.displayName(plugin.player(member))), (v, r) -> editPolicy(v, name, member, false)));
+        buttons.add(MenuButtons.back(core, v -> openBank(v, name, null)));
+        core.dialogs().open(plugin.owner(), p, new DialogRequest(lang.component(p, "treasury.title"), body, List.of(), buttons,
+                v -> v.isOnline() && plugin.owner().isEnabled(), () -> {}));
+    }
+
+    private void editPolicy(Player p, String name, UUID member, boolean invite) {
+        var bank = ledger.get(name).orElse(null);
+        if (bank == null || (invite ? bank.member(member) : !bank.members().contains(member)) || !(bank.owner().equals(p.getUniqueId()) || p.hasPermission("xpeconomy.admin"))) { openBank(p, name, null); return; }
+        var rule = invite ? new BankLedger.Allowance(true, false, Integer.MAX_VALUE, Integer.MAX_VALUE) : bank.allowance(member);
+        var body = List.of(DialogBody.plainMessage(Component.text(plugin.displayName(plugin.player(member)))));
+        List<DialogInput> inputs = List.of(
+                DialogInput.bool("deposit", lang.component(p, "bank.dialog-deposit")).initial(rule.deposit()).build(),
+                DialogInput.bool("withdraw", lang.component(p, "bank.dialog-withdraw")).initial(rule.withdraw()).build(),
+                DialogInput.text("single", lang.component(p, "treasury.single")).initial(Long.toString(rule.single())).maxLength(10).build(),
+                DialogInput.text("daily", lang.component(p, "treasury.daily")).initial(Long.toString(rule.daily())).maxLength(10).build());
+        core.dialogs().open(plugin.owner(), p, new DialogRequest(lang.component(p, "treasury.title"), body, inputs,
                 List.of(new DialogButton(lang.component(p, "treasury.save"), (v, r) -> {
-                    policy(v, name, r.getText("player"), Boolean.TRUE.equals(r.getBoolean("deposit")) ? "on" : "off",
+                    if (invite) {
+                        if (!enabled() || !v.hasPermission("xpeconomy.bank")) { lang.send(v, "common.no-permission"); return; }
+                        try {
+                            var rights = new BankLedger.Allowance(Boolean.TRUE.equals(r.getBoolean("deposit")), Boolean.TRUE.equals(r.getBoolean("withdraw")),
+                                    Long.parseLong(r.getText("single")), Long.parseLong(r.getText("daily")));
+                            ledger.invite(name, v.getUniqueId(), member, maxMembers(), rights, v.hasPermission("xpeconomy.admin"), System.currentTimeMillis());
+                        } catch (NumberFormatException invalid) { lang.send(v, "treasury.usage"); return; }
+                        catch (IOException failure) { sendError(v, BankTransfers.code(failure)); return; }
+                    } else policy(v, name, plugin.player(member), Boolean.TRUE.equals(r.getBoolean("deposit")) ? "on" : "off",
                             Boolean.TRUE.equals(r.getBoolean("withdraw")) ? "on" : "off", r.getText("single"), r.getText("daily"));
-                })), v -> v.isOnline() && plugin.isEnabled(), () -> {}));
+                    openBank(v, name, null);
+                }), MenuButtons.back(core, v -> openBank(v, name, null))), v -> v.isOnline() && plugin.owner().isEnabled(), () -> {}));
     }
 
     /** Your banks as buttons, plus "create bank". */
@@ -293,7 +340,7 @@ final class Banks {
             buttons.add(new DialogButton(lang.component(player, "bank.dialog-bank", "bank", bank.name(), "amount", plugin.formatPoints(player, bank.balance())),
                     (p, response) -> openBank(p, bank.name(), null)));
         List<DialogInput> inputs = new ArrayList<>();
-        if (ledger.ownedBy(player.getUniqueId()) < maxOwned()) {
+        if (plugin.on(Feature.BANK_DEPOSITS) && ledger.ownedBy(player.getUniqueId()) < maxOwned()) {
             inputs.add(DialogInput.text("name", lang.component(player, "bank.dialog-name")).maxLength(16).build());
             buttons.add(new DialogButton(lang.component(player, "bank.dialog-create"), (p, response) -> {
                 String name = String.valueOf(response.getText("name")).trim();
@@ -303,8 +350,8 @@ final class Banks {
             }));
         }
         buttons.add(MenuButtons.back(core, plugin::openAccount));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "bank.dialog-title"), body, inputs, buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "bank.dialog-title"), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
     }
 
     /** One bank: balance, members, log, amount field with deposit/withdraw; owners also manage members and close it. */
@@ -323,10 +370,19 @@ final class Banks {
         body.add(DialogBody.plainMessage(lang.component(player, "bank.dialog-yours", "amount", plugin.formatPoints(player, plugin.balance(player)))));
         List<DialogInput> inputs = new ArrayList<>(List.of(DialogInput.text("amount", lang.component(player, "transfer.amount",
                 "currency", plugin.currencyName(lang.language(player), false))).maxLength(16).build()));
+        if (!owner) {
+            var rule = bank.allowance(player.getUniqueId());
+            long remaining = Math.max(0, rule.daily() - bank.spent(player.getUniqueId(), System.currentTimeMillis()));
+            body.add(DialogBody.plainMessage(lang.component(player, "treasury.allowance", "single", rule.single(),
+                    "remaining", remaining, "deposit", lang.plain(player, rule.deposit() ? "treasury.yes" : "treasury.no"),
+                    "withdraw", lang.plain(player, rule.withdraw() ? "treasury.yes" : "treasury.no"))));
+        }
         if (owner) inputs.add(DialogInput.text("player", lang.component(player, "bank.dialog-member")).maxLength(16).build());
         List<DialogButton> buttons = new ArrayList<>();
-        buttons.add(new DialogButton(lang.component(player, "bank.dialog-deposit"), (p, response) -> money(p, bank.name(), response.getText("amount"), true)));
-        buttons.add(new DialogButton(lang.component(player, "bank.dialog-withdraw"), (p, response) -> money(p, bank.name(), response.getText("amount"), false)));
+        if (plugin.on(Feature.BANK_DEPOSITS) && bank.member(player.getUniqueId()) && (bank.owner().equals(player.getUniqueId()) || bank.allowance(player.getUniqueId()).deposit()))
+            buttons.add(new DialogButton(lang.component(player, "bank.dialog-deposit"), (p, response) -> money(p, bank.name(), response.getText("amount"), true)));
+        if (owner || bank.maySpend(player.getUniqueId(), 1, System.currentTimeMillis()) == null)
+            buttons.add(new DialogButton(lang.component(player, "bank.dialog-withdraw"), (p, response) -> money(p, bank.name(), response.getText("amount"), false)));
         buttons.add(new DialogButton(lang.component(player, "treasury.history-button"), (p, response) -> history(p, bank.name(), 1)));
         if (owner) {
             buttons.add(new DialogButton(lang.component(player, "treasury.title"), (p, response) -> policyMenu(p, bank.name())));
@@ -336,8 +392,8 @@ final class Banks {
         }
         buttons.add(new DialogButton(lang.component(player, "account.refresh"), (p, response) -> openBank(p, bank.name(), null)));
         buttons.add(MenuButtons.back(core, p -> openList(p, null)));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "bank.dialog-bank-title", "bank", bank.name()), body, inputs, buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}, "Schließen", 2));
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "bank.dialog-bank-title", "bank", bank.name()), body, inputs, buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}, lang.plain(player, "statement.close"), 2));
     }
 
     private void money(Player player, String bank, String text, boolean in) {
@@ -350,7 +406,11 @@ final class Banks {
 
     private void member(Player player, String bank, String name, boolean add) {
         OfflinePlayer target = plugin.resolveKnownPlayer(name == null ? "" : name.trim());
-        String error = target == null || !plugin.hasAccount(target.getUniqueId()) ? "account" : members(player, bank, target, add);
+        if (target != null && plugin.hasAccount(target.getUniqueId()) && add) {
+            editPolicy(player, bank, target.getUniqueId(), true);
+            return;
+        }
+        String error = target == null || !plugin.hasAccount(target.getUniqueId()) ? "account" : removeMember(player, bank, target);
         openBank(player, bank, error != null ? errorComponent(player, error)
                 : lang.component(player, add ? "bank.member-added" : "bank.member-removed", "player", plugin.displayName(target), "bank", displayName(bank)));
     }
@@ -362,9 +422,9 @@ final class Banks {
             buttons.add(new DialogButton(lang.component(player, "bank.dialog-bank", "bank", bank.name(), "amount", plugin.formatPoints(player, bank.balance())),
                     (p, response) -> member(p, bank.name(), target.getName(), true)));
         if (buttons.isEmpty()) { sendError(player, "unknown"); return; }
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "bank.dialog-add-title", "player", target.getName()),
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "bank.dialog-add-title", "player", target.getName()),
                 List.of(DialogBody.plainMessage(lang.component(player, "bank.dialog-add-intro", "player", target.getName()))), List.of(), buttons,
-                p -> p.isOnline() && plugin.isEnabled(), () -> {}));
+                p -> p.isOnline() && plugin.owner().isEnabled(), () -> {}));
     }
 
     /** Banks the player owns that {@code target} is not part of yet. */

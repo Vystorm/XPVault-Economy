@@ -3,7 +3,7 @@ permission: xpeconomy.balance
 pages:
   - title: 'XP as money'
     text: |
-      XPVaultEconomy turns real Minecraft XP points into Vault money: 1 unit of money is 1 XP point. While you are online, your balance is synchronised with your experience bar every second and saved permanently.
+      Wallet XP follows your experience bar. Dying can cost wallet XP. When banks are available, /economy bank deposit Savings 100 moves 100 XP into your bank named Savings, where death cannot take it.
 
       1. Collect or lose XP as usual.
       2. Open your account in the Vystorm menu: /vmenu → Economy → XP Account (or /economy). In chat: /money, /bal or /economy balance.

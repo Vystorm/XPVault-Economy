@@ -226,12 +226,12 @@ class ClientFeaturesTest {
 
     @Test void moreButtonsNeedTheFeatureAndItsPermission() {
         Set<String> all = Set.of("xpeconomy.balance", "xpeconomy.pay", "xpeconomy.top", "xpeconomy.bank",
-                "xpeconomy.fund", "xpeconomy.standing", "xpeconomy.term");
+                "xpeconomy.fund", "xpeconomy.standing", "xpeconomy.term", "xpeconomy.cheque");
         assertEquals(List.of(AccountPanel.More.values()), AccountPanel.more(all::contains, feature -> true));
         assertEquals(List.of(AccountPanel.More.STATEMENT), AccountPanel.more(Set.of("xpeconomy.balance")::contains, feature -> true));
-        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.STATEMENT),
+        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.SETTINGS, AccountPanel.More.STATEMENT),
                 AccountPanel.more(Set.of("xpeconomy.balance", "xpeconomy.pay")::contains, feature -> true));
-        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.FUNDS,
+        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.SETTINGS, AccountPanel.More.CHEQUES, AccountPanel.More.FUNDS,
                         AccountPanel.More.STATEMENT, AccountPanel.More.LEADERBOARD),
                 AccountPanel.more(all::contains, feature -> feature != AccountPanel.More.BANKS
                         && feature != AccountPanel.More.STANDING && feature != AccountPanel.More.TERM),

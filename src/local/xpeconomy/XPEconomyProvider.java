@@ -9,9 +9,9 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 final class XPEconomyProvider implements Economy {
-    private final XPVaultEconomy plugin;
+    private final EconomyAccounts plugin;
 
-    XPEconomyProvider(XPVaultEconomy plugin) {
+    XPEconomyProvider(EconomyAccounts plugin) {
         this.plugin = plugin;
     }
 
@@ -213,6 +213,7 @@ final class XPEconomyProvider implements Economy {
         BankLedger ledger = plugin.vaultBanks();
         if (ledger == null) return unsupportedBank();
         try {
+            if (!plugin.bankDepositsEnabled()) return bankFailure("bank.error.deposit-denied", 0);
             ledger.create(name, player.getUniqueId(), System.currentTimeMillis(), Integer.MAX_VALUE);
             return new EconomyResponse(0.0, 0.0, EconomyResponse.ResponseType.SUCCESS, "");
         } catch (java.io.IOException failure) {
@@ -269,6 +270,7 @@ final class XPEconomyProvider implements Economy {
                 long balance = ledger.get(name).map(BankLedger.Bank::balance).orElse(0L);
                 Long points = validateAmount(amount);
                 if (points == null) return bankFailure("vault.bank-amount", balance);
+                if (deposit && !plugin.bankDepositsEnabled()) return bankFailure("bank.error.deposit-denied", balance);
                 if (points == 0) return new EconomyResponse(0.0, balance, EconomyResponse.ResponseType.SUCCESS, "");
                 try {
                     ledger.change(name, deposit ? points : -points, null, "api", System.currentTimeMillis(), plugin.maxBalance());

@@ -70,7 +70,9 @@ class EconomyTabTest {
         assertEquals(List.of("on", "off"), tab(ALL, "privacy", ""));
         assertEquals(List.of("list", "accept", "decline", "cancel"), tab(ALL, "requests", ""));
         assertEquals(List.of("pay"), tab(ALL, "favorite", "p"));
-        assertEquals(List.of("Steve"), tab(ALL, "favorit", "PAY", "st"));
+        for (String action : List.of("pay", "remove"))
+            assertEquals(List.of("Offline"), EconomyTab.complete(sender(ALL), new String[]{"favorit", action, "off"},
+                    true, null, () -> List.of("OffDuty"), List::of, List::of, List::of, List::of, () -> List.of("Offline")));
         assertEquals(List.of("10", "100", "1000"), tab(ALL, "favorite", "pay", "Steve", "1"));
     }
 

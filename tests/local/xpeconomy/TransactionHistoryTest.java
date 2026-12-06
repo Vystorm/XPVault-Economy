@@ -8,6 +8,19 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 class TransactionHistoryTest {
     @TempDir Path dir;
+    @Test void moderatorAndReasonSurviveRestart() throws Exception {
+        Path path = dir.resolve("moderation.json");
+        var history = new TransactionHistory(path, AtomicFilesInterface.DEFAULT);
+        UUID account = UUID.randomUUID();
+        history.adjustment(account, "Alex", "take", "Duplicate refund", 100, 70);
+        history.flush();
+        var row = new TransactionHistory(path, AtomicFilesInterface.DEFAULT).recent(account, 1).getFirst();
+        assertEquals("Alex", row.actor());
+        assertEquals("take", row.action());
+        assertEquals("Duplicate refund", row.reason());
+        assertEquals(-30, row.after() - row.before());
+    }
+
     @Test void givenBookings_whenReloadedAndExported_thenOnlyOwnRowsAndStablePaymentIds() throws Exception {
         Path file = dir.resolve("journal.json"); UUID a = UUID.randomUUID(), b = UUID.randomUUID(), id = UUID.randomUUID();
         TransactionHistory history = new TransactionHistory(file, AtomicFilesInterface.DEFAULT);

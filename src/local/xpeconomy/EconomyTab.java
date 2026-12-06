@@ -29,6 +29,12 @@ final class EconomyTab {
     static List<String> complete(CommandSender sender, String[] args, boolean web, String localized, Supplier<List<String>> online,
                                  Supplier<List<String>> openRequests, Supplier<List<String>> banks, Supplier<List<String>> orders,
                                  Supplier<List<String>> outgoingRequests) {
+        return complete(sender, args, web, localized, online, openRequests, banks, orders, outgoingRequests, List::of);
+    }
+
+    static List<String> complete(CommandSender sender, String[] args, boolean web, String localized, Supplier<List<String>> online,
+                                 Supplier<List<String>> openRequests, Supplier<List<String>> banks, Supplier<List<String>> orders,
+                                 Supplier<List<String>> outgoingRequests, Supplier<List<String>> favorites) {
         if (args.length <= 1) {
             List<String> options = new java.util.ArrayList<>();
             if (sender.hasPermission("xpeconomy.balance") && localized != null) {
@@ -60,8 +66,9 @@ final class EconomyTab {
             }
             case "favorite", "favorit" -> {
                 if (nested.length == 1) return starts(List.of("list", "add", "remove", "pay"), last);
-                if (nested.length == 2 && (nested[0].equalsIgnoreCase("add") || nested[0].equalsIgnoreCase("remove")
-                        || nested[0].equalsIgnoreCase("pay"))) return starts(online.get(), last);
+                if (nested.length == 2 && nested[0].equalsIgnoreCase("add")) return starts(online.get(), last);
+                if (nested.length == 2 && (nested[0].equalsIgnoreCase("remove") || nested[0].equalsIgnoreCase("pay")))
+                    return starts(favorites.get(), last);
                 if (nested.length == 3 && nested[0].equalsIgnoreCase("pay")) return starts(List.of("10", "100", "1000"), last);
                 return List.of();
             }
@@ -95,10 +102,14 @@ final class EconomyTab {
                 if (nested.length == 1) return starts(List.of("100", "500", "1000"), last);
                 return nested.length == 2 ? starts(List.of("1", "5", "10"), last) : List.of();
             }
+            case "fund", "spende" -> { return nested.length == 1 ? starts(List.of("list", "create", "cancel"), last) : List.of(); }
+            case "term", "festgeld" -> { return nested.length == 1 ? starts(List.of("list", "open", "withdraw"), last) : List.of(); }
             case "bank", "kasse" -> {
-                if (nested.length == 1) return starts(List.of("list", "info", "create", "deposit", "withdraw", "add", "remove", "delete"), last);
+                if (nested.length == 1) return starts(List.of("list", "info", "create", "deposit", "withdraw", "add", "remove", "delete", "policy", "history"), last);
                 String sub = nested[0].toLowerCase(Locale.ROOT);
-                if (nested.length == 2 && List.of("info", "deposit", "withdraw", "add", "remove", "delete").contains(sub)) return starts(banks.get(), last);
+                if (nested.length == 2 && List.of("info", "deposit", "withdraw", "add", "remove", "delete", "policy", "history").contains(sub)) return starts(banks.get(), last);
+                if (sub.equals("policy") && (nested.length == 4 || nested.length == 5)) return starts(List.of("on", "off"), last);
+                if (sub.equals("policy") && (nested.length == 6 || nested.length == 7)) return starts(List.of("100", "1000"), last);
                 if (nested.length == 3 && (sub.equals("deposit") || sub.equals("withdraw"))) return starts(List.of("100", "1000", "10k"), last);
                 if (nested.length == 3 && (sub.equals("add") || sub.equals("remove"))) return starts(online.get(), last);
                 return List.of();

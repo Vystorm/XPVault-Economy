@@ -133,7 +133,7 @@ class EconomyCommandsTest {
                 economy.suggest(player(Locale.GERMANY, "xpeconomy.balance", "xpeconomy.pay"), "economy", new String[]{""}));
         assertEquals(List.of("列表", "信息", "创建", "存入", "取出", "添加", "移除", "规则", "记录", "删除"),
                 economy.suggest(player(Locale.SIMPLIFIED_CHINESE, "xpeconomy.balance", "xpeconomy.bank"), "经验经济", new String[]{"银行", ""}));
-        assertEquals(List.of("give", "take", "set", "history", "info", "reload"),
+        assertEquals(List.of("give", "take", "set", "history", "review", "migration", "info", "reload"),
                 economy.suggest(player(Locale.US, ALL), "economy", new String[]{"admin", ""}));
         assertEquals(List.of("an", "aus"), economy.suggest(player(Locale.GERMANY, ALL), "economy", new String[]{"privatsphäre", ""}));
         assertEquals(List.of(), economy.suggest(player(Locale.US), "economy", new String[]{""}), "without xpeconomy.balance nothing");

@@ -32,6 +32,7 @@ enum Feature {
     CHEQUES("cheques.enabled"),
     /** Older key that keeps its name. */
     BANKS("banks.enabled"),
+    BANK_DEPOSITS("banks.accept-deposits"),
     /** Older key that keeps its name. */
     STANDING_ORDERS("standing-orders.enabled"),
     /** Older key that keeps its name. */
@@ -46,7 +47,6 @@ enum Feature {
     AWAY_SUMMARY("economy.away-summary"),
     PLAYER_MENU("player-menu.enabled"),
     WEB("web.enabled"),
-    /** Read once when the plugin starts. */
     TUTORIAL("tutorial.enabled");
 
     final String path;
@@ -58,9 +58,6 @@ enum Feature {
 
     /** Language key of the readable name in {@code /vadmin features} and in "This needs ..." (1.26.1). */
     String label() { return "switch-names." + name().toLowerCase(Locale.ROOT).replace('_', '-'); }
-
-    /** Applies only after a server restart. */
-    boolean needsRestart() { return this == TUTORIAL; }
 
     /** The switch another feature needs, or null. */
     Feature needs() {

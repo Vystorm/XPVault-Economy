@@ -21,6 +21,7 @@ final class EconomyConfigEditor {
     }
 
     static final List<Entry> ENTRIES = List.of(
+            range("economy.first-join-grant", "first-join-grant", 0, 10_000, 1),
             range("economy.starting-balance", "starting-balance", 0, 10_000, 1),
             label("economy.currency-singular", "currency-singular"),
             label("economy.currency-plural", "currency-plural"),
@@ -39,6 +40,7 @@ final class EconomyConfigEditor {
             range("top.page-size", "top-page-size", 1, 50, 1),
             range("top.cache-seconds", "top-cache", 0, 3_600, 1),
             range("history.max-entries", "history-max", TransactionHistory.MIN_CAPACITY, TransactionHistory.MAX_CAPACITY, 100),
+            label("cheques.server-label", "cheque-server"),
             label("banks.enabled", "banks-enabled"),
             range("banks.max-per-player", "banks-max", 0, 100, 1),
             range("banks.max-members", "banks-members", 0, 50, 1),
@@ -64,7 +66,7 @@ final class EconomyConfigEditor {
         storage.put("yaml", lang.ref("config-editor.storage-yaml"));
         storage.put("mysql", lang.ref("config-editor.storage-mysql"));
         config.choices(plugin, "storage.type", storage);
-        for (String path : List.of("storage", "sync", "economy.maximum-balance"))
+        for (String path : List.of("storage", "economy.maximum-balance"))
             config.activation(plugin, path, SettingPolicy.Activation.RESTART);
     }
 
@@ -73,7 +75,6 @@ final class EconomyConfigEditor {
         for (Feature feature : Feature.values()) {
             // A null label would also drop the label set by register(): every switch gets its own name (1.26.1).
             config.feature(plugin, feature.path, lang.ref(feature.label()), lang.ref(feature.description()));
-            if (feature.needsRestart()) config.activation(plugin, feature.path, SettingPolicy.Activation.RESTART);
         }
     }
 }

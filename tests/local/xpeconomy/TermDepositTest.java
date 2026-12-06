@@ -50,6 +50,25 @@ class TermDepositTest {
         assertEquals(500, loaded.total());
     }
 
+    @Test void instalmentSurvivesRestartWithRemainingInterestFixed() throws IOException {
+        Path path = folder.resolve("partial.json");
+        var book = new TermDepositBook(path, AtomicFilesInterface.DEFAULT);
+        var deposit = book.open(A, 1000, 500, TermDepositBook.DAY, 0, 3, 35, null);
+        book.instalment(deposit, 35, 900, intent(A, 0, 900));
+        var restarted = new TermDepositBook(path, AtomicFilesInterface.DEFAULT);
+        var remaining = restarted.get(deposit.id()).orElseThrow();
+        assertEquals(135, remaining.amount() + remaining.interest(1) - remaining.paid());
+        assertEquals(1, restarted.pending().size());
+        assertThrows(IOException.class, () -> restarted.instalment(deposit, 35, 1, null));
+    }
+
+    @Test void agreedInterestSurvivesReloadAndNewCap() throws IOException {
+        Path file = folder.resolve("agreed.json");
+        var book = new TermDepositBook(file, AtomicFilesInterface.DEFAULT);
+        var deposit = book.open(A, 1000, 500, TermDepositBook.DAY, 0, 3, 35, null);
+        assertEquals(35, new TermDepositBook(file, AtomicFilesInterface.DEFAULT).get(deposit.id()).orElseThrow().interest(1));
+    }
+
     @Test
     void givenMaturity_whenListing_thenOnlyEndedDepositsAreDue() throws IOException {
         TermDepositBook book = new TermDepositBook(folder.resolve("term.json"), AtomicFilesInterface.DEFAULT);

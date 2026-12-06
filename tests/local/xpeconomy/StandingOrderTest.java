@@ -25,6 +25,41 @@ class StandingOrderTest {
 
     private static final java.util.function.Consumer<String> QUIET = message -> {};
 
+    @Test void downtimeAdvancesDatesWithoutConsumingPayments(@TempDir Path folder) throws Exception {
+        Path path = folder.resolve("orders.json");
+        var book = new StandingOrderBook(path, AtomicFilesInterface.DEFAULT);
+        var order = book.create(PAYER, PAYEE, 100, HOUR, 2, HOUR, 0, 3);
+        book.skipDowntime(3 * HOUR);
+        var after = new StandingOrderBook(path, AtomicFilesInterface.DEFAULT).get(order.id()).orElseThrow();
+        assertEquals(4 * HOUR, after.nextDue());
+        assertEquals(2, after.runsLeft());
+    }
+
+    @Test void editRetainsNextPaymentAndRejectsStaleConfirmation(@TempDir Path folder) throws Exception {
+        var book = new StandingOrderBook(folder.resolve("edit.json"), AtomicFilesInterface.DEFAULT);
+        var order = book.create(PAYER, PAYEE, 100, HOUR, 2, HOUR, 0, 3);
+        UUID recipient = UUID.randomUUID();
+        var edited = book.edit(order, PAYER, recipient, 200, DAY);
+        assertEquals(HOUR, edited.nextDue());
+        assertEquals(2, edited.runsLeft());
+        assertTrue(book.due(0).isEmpty());
+        assertThrows(IOException.class, () -> book.edit(order, PAYER, PAYEE, 1, HOUR));
+        assertEquals(recipient, book.due(HOUR).getFirst().payee());
+    }
+
+    @Test void offlineFailureSurvivesALaterSuccessfulRun(@TempDir Path folder) throws Exception {
+        Path path = folder.resolve("missed.json");
+        var book = new StandingOrderBook(path, AtomicFilesInterface.DEFAULT);
+        book.create(PAYER, PAYEE, 100, HOUR, 2, HOUR, 0, 3);
+        book.runDue(HOUR, o -> "standing.error.insufficient", 3, QUIET, id -> true);
+        book.runDue(2 * HOUR, o -> null, 3, QUIET);
+        var restarted = new StandingOrderBook(path, AtomicFilesInterface.DEFAULT);
+        var notice = restarted.missed(PAYER);
+        assertEquals(new StandingOrderBook.Missed(1, HOUR, HOUR, 0), notice);
+        restarted.acknowledgeNotice(PAYER, notice);
+        assertNull(new StandingOrderBook(path, AtomicFilesInterface.DEFAULT).missed(PAYER));
+    }
+
     @Test void intervalsAndRunsParse() {
         assertEquals(DAY, StandingOrderBook.parseInterval("1d", HOUR));
         assertEquals(DAY, StandingOrderBook.parseInterval("1T", HOUR), "German 't' for Tag");
@@ -76,11 +111,12 @@ class StandingOrderTest {
         assertTrue(second.paused());
         assertEquals("standing.error.insufficient", second.order().lastError());
         assertTrue(book.runDue(10 * HOUR, o -> null, 2, QUIET).isEmpty(), "paused orders do not run");
-        book.pause(PAYER, order.id(), false, false);
+        book.pause(PAYER, order.id(), false, false, 10 * HOUR);
         var resumed = book.get(order.id()).orElseThrow();
         assertEquals(0, resumed.failures());
         assertNull(resumed.lastError());
-        assertEquals(1, book.runDue(10 * HOUR, o -> null, 2, QUIET).size(), "a passed date runs right after resuming");
+        assertTrue(book.runDue(10 * HOUR, o -> null, 2, QUIET).isEmpty());
+        assertEquals(11 * HOUR, resumed.nextDue());
     }
 
     @Test void aFailedClaimNeverPays(@TempDir Path dir) throws Exception {

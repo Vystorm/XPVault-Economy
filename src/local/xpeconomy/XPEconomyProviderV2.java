@@ -14,9 +14,9 @@ import java.util.UUID;
 
 final class XPEconomyProviderV2 implements net.milkbowl.vault2.economy.Economy {
     private static final String CURRENCY = "xp";
-    private final XPVaultEconomy plugin;
+    private final EconomyAccounts plugin;
 
-    XPEconomyProviderV2(XPVaultEconomy plugin) {
+    XPEconomyProviderV2(EconomyAccounts plugin) {
         this.plugin = plugin;
     }
 

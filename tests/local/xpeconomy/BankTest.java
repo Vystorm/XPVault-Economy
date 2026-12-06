@@ -61,7 +61,7 @@ class BankTest {
         Path file = dir.resolve("data/banks.json");
         BankLedger ledger = new BankLedger(file, AtomicFilesInterface.DEFAULT);
         ledger.create("Guild", OWNER, 1, 3);
-        ledger.addMember("Guild", MEMBER, 10);
+        ledger.invite("Guild", OWNER, MEMBER, 10, BankLedger.Allowance.LEGACY, false, 1);
         FakeWallet wallet = new FakeWallet();
         wallet.balances.put(OWNER, 500L);
         wallet.balances.put(MEMBER, 100L);
@@ -77,9 +77,10 @@ class BankTest {
         var bank = reloaded.get("Guild").orElseThrow();
         assertEquals(50, bank.balance());
         assertEquals(List.of(MEMBER), bank.members());
-        assertEquals(2, bank.log().size());
-        assertEquals(-250, bank.log().get(1).delta());
-        assertEquals(MEMBER, bank.log().get(1).actor());
+        assertEquals(3, bank.log().size());
+        assertTrue(bank.log().getFirst().kind().startsWith("add:"));
+        assertEquals(-250, bank.log().getLast().delta());
+        assertEquals(MEMBER, bank.log().getLast().actor());
     }
 
     @Test void strangersCannotUseABankButAdminsMayWithdraw(@TempDir Path dir) throws Exception {
@@ -159,7 +160,7 @@ class BankTest {
     @Test void closingPaysTheOwnerOrKeepsTheBank(@TempDir Path dir) throws Exception {
         BankLedger ledger = new BankLedger(dir.resolve("b.json"), AtomicFilesInterface.DEFAULT);
         ledger.create("Guild", OWNER, 1, 3);
-        ledger.addMember("Guild", MEMBER, 10);
+        ledger.invite("Guild", OWNER, MEMBER, 10, BankLedger.Allowance.LEGACY, false, 1);
         FakeWallet wallet = new FakeWallet();
         wallet.balances.put(MEMBER, 300L);
         assertNull(BankTransfers.deposit(ledger, wallet, MEMBER, "Guild", 300, 1, MAX, NO_LOG));
@@ -253,13 +254,26 @@ class BankTest {
     @Test void membersAreManagedAndBounded(@TempDir Path dir) throws Exception {
         BankLedger ledger = new BankLedger(dir.resolve("b.json"), AtomicFilesInterface.DEFAULT);
         ledger.create("Guild", OWNER, 1, 3);
-        ledger.addMember("Guild", MEMBER, 1);
-        assertEquals("member", assertThrows(IOException.class, () -> ledger.addMember("Guild", MEMBER, 1)).getMessage());
-        assertEquals("member", assertThrows(IOException.class, () -> ledger.addMember("Guild", OWNER, 5)).getMessage());
-        assertEquals("members", assertThrows(IOException.class, () -> ledger.addMember("Guild", STRANGER, 1)).getMessage());
+        ledger.invite("Guild", OWNER, MEMBER, 1, BankLedger.Allowance.LEGACY, false, 1);
+        assertEquals("member", assertThrows(IOException.class, () -> ledger.invite("Guild", OWNER, MEMBER, 1, BankLedger.Allowance.LEGACY, false, 1)).getMessage());
+        assertEquals("member", assertThrows(IOException.class, () -> ledger.invite("Guild", OWNER, OWNER, 5, BankLedger.Allowance.LEGACY, false, 1)).getMessage());
+        assertEquals("members", assertThrows(IOException.class, () -> ledger.invite("Guild", OWNER, STRANGER, 1, BankLedger.Allowance.LEGACY, false, 1)).getMessage());
         ledger.removeMember("Guild", MEMBER);
         assertEquals("member", assertThrows(IOException.class, () -> ledger.removeMember("Guild", MEMBER)).getMessage());
         assertEquals(List.of(), ledger.get("Guild").orElseThrow().members());
+    }
+
+    @Test void archivedBankIsAvailableAfterNameReuse(@TempDir Path dir) throws Exception {
+        var path = dir.resolve("banks.json");
+        var ledger = new BankLedger(path, AtomicFilesInterface.DEFAULT);
+        ledger.create("Guild", OWNER, 1, 3);
+        ledger.invite("Guild", OWNER, MEMBER, 1, BankLedger.Allowance.LEGACY, false, 2);
+        ledger.remove("Guild");
+        ledger.create("Guild", STRANGER, 5, 3);
+        var archived = new BankLedger(path, AtomicFilesInterface.DEFAULT).archived("Guild");
+        assertEquals(1, archived.size());
+        assertEquals(OWNER, archived.getFirst().log().getFirst().actor());
+        assertEquals(STRANGER, ledger.get("Guild").orElseThrow().owner());
     }
 
     @Test void logKeepsTheLatestEntries(@TempDir Path dir) throws Exception {

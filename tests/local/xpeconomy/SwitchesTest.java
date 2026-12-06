@@ -53,12 +53,17 @@ class SwitchesTest {
         field(plugin, "onlineRewards", states);
         field(plugin, "revision", new java.util.concurrent.atomic.AtomicLong());
         field(plugin, "onlineRewardIntervalMillis", 60_000L);
+        field(plugin, "maximumBalance", 100L);
+        doReturn(0L).when(plugin).balance(player);
 
         Class<?>[] signature = {Player.class, long.class};
         call(plugin, "processOnlineReward", signature, player, 121_000L);
         assertEquals(new OnlineRewardState(id, "Tester", 3, 0.25, 500, 121_000), states.get(id));
         call(plugin, "processOnlineReward", signature, player, 122_000L);
         assertEquals(new OnlineRewardState(id, "Tester", 3, 0.25, 1500, 122_000), states.get(id));
+        doReturn(100L).when(plugin).balance(player);
+        call(plugin, "processOnlineReward", signature, player, 200_000L);
+        assertEquals(new OnlineRewardState(id, "Tester", 3, 0.25, 1500, 200_000L), states.get(id));
         verify(plugin, never()).deposit(eq(player), anyLong());
     }
 
@@ -152,8 +157,6 @@ class SwitchesTest {
         assertFalse(noBonus.on(Feature.REWARD_NOTIFICATIONS));
         assertFalse(noBonus.on(Feature.AFK_PAUSE));
         assertTrue(noBonus.on(Feature.PAYMENTS));
-        assertTrue(Feature.TUTORIAL.needsRestart());
-        assertEquals(1, Arrays.stream(Feature.values()).filter(Feature::needsRestart).count(), "only tutorial.enabled needs a restart");
     }
 
     @Test void givenAfkPauseOff_whenTimeoutRead_thenNoPauseWhateverTheSeconds() {

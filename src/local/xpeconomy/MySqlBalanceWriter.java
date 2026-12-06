@@ -4,40 +4,38 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.Collection;
+import java.util.Map;
+import java.util.UUID;
 
 /** Writes a complete snapshot atomically without Connector/J's executeBatch cleanup path. */
 final class MySqlBalanceWriter {
-    private static final int ROWS_PER_STATEMENT = 200;
-
     private MySqlBalanceWriter() { }
 
-    // The caller owns a fresh connection and closes it after this operation.
-    static void save(Connection connection, String table, Collection<StoredAccount> accounts) throws SQLException {
-        if (accounts.isEmpty()) return;
+    static void save(Connection connection, String table, Collection<StoredAccount> dirty,
+                     Map<UUID, StoredAccount> baseline) throws SQLException {
+        if (dirty.isEmpty()) return;
         if (!table.matches("[A-Za-z0-9_]+")) throw new IllegalArgumentException("Invalid balance table");
         connection.setAutoCommit(false);
         try {
-            var iterator = accounts.iterator();
-            int remaining = accounts.size();
-            while (remaining > 0) {
-                int count = Math.min(remaining, ROWS_PER_STATEMENT);
-                String sql = "INSERT INTO `" + table
-                        + "` (`uuid`, `player_name`, `balance`, `initialized`) VALUES "
-                        + "(?, ?, ?, ?), ".repeat(count - 1) + "(?, ?, ?, ?) "
-                        + "ON DUPLICATE KEY UPDATE `player_name`=VALUES(`player_name`), "
-                        + "`balance`=VALUES(`balance`), `initialized`=VALUES(`initialized`)";
+            for (StoredAccount account : dirty) {
+                StoredAccount previous = baseline.get(account.uuid());
+                String sql = previous == null
+                        ? "INSERT INTO `" + table + "` (player_name,balance,initialized,uuid) VALUES (?,?,?,?)"
+                        : "UPDATE `" + table + "` SET player_name=?,balance=?,initialized=? WHERE uuid=?"
+                                + " AND BINARY player_name=? AND balance=? AND initialized=?";
                 try (PreparedStatement statement = connection.prepareStatement(sql)) {
-                    for (int row = 0; row < count; row++) {
-                        StoredAccount account = iterator.next();
-                        int index = row * 4;
-                        statement.setString(index + 1, account.uuid().toString());
-                        statement.setString(index + 2, account.name() == null ? "" : account.name());
-                        statement.setLong(index + 3, account.balance());
-                        statement.setBoolean(index + 4, account.initialized());
+                    statement.setString(1, account.name() == null ? "" : account.name());
+                    statement.setLong(2, account.balance());
+                    statement.setBoolean(3, account.initialized());
+                    statement.setString(4, account.uuid().toString());
+                    if (previous != null) {
+                        statement.setString(5, previous.name());
+                        statement.setLong(6, previous.balance());
+                        statement.setBoolean(7, previous.initialized());
                     }
-                    statement.executeUpdate();
+                    if (statement.executeUpdate() != 1)
+                        throw new SQLException("Balance conflict for " + account.uuid() + "; transaction rolled back.");
                 }
-                remaining -= count;
             }
             connection.commit();
         } catch (SQLException | RuntimeException failure) {

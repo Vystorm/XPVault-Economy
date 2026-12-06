@@ -34,7 +34,10 @@ final class StandingOrderBook {
     interface Payment { String pay(Order order); }
     interface Writer { void write(Path file, byte[] bytes) throws IOException; }
 
+    record Missed(long count, long firstDue, long lastDue, long pauses) {}
+
     private static final class State {
+        Map<UUID, Missed> missed = new HashMap<>();
         int schema = 1;
         int nextId = 1;
         List<Order> orders = new ArrayList<>();
@@ -73,6 +76,8 @@ final class StandingOrderBook {
             }
             if (loaded.pending == null) loaded.pending = new ArrayList<>();
             if (loaded.pending.size() > PendingBookings.MAX || loaded.pending.stream().anyMatch(i -> i == null || !i.valid())) throw new IOException("pending");
+            if (loaded.missed == null || loaded.missed.values().stream().anyMatch(m -> m == null || m.count() < 1
+                    || m.pauses() < 0 || m.pauses() > m.count() || m.firstDue() > m.lastDue())) throw new IOException("notices");
             loaded.pending = new ArrayList<>(loaded.pending);
             loaded.orders = new ArrayList<>(loaded.orders);
             state = loaded;
@@ -140,6 +145,14 @@ final class StandingOrderBook {
         return order;
     }
 
+    synchronized Order edit(Order expected, UUID payer, UUID payee, long amount, long interval) throws IOException {
+        Order current = owned(payer, expected.id(), false);
+        if (!current.equals(expected) || payer.equals(payee) || amount <= 0 || amount > Integer.MAX_VALUE
+                || interval < MINUTE || interval > MAX_INTERVAL) throw new IOException("invalid");
+        return replace(new Order(current.id(), payer, payee, amount, interval, current.runsLeft(), current.nextDue(),
+                current.paused(), current.failures(), current.lastError(), current.created()));
+    }
+
     /** Removes an order of {@code payer} (any payer when {@code admin}). */
     synchronized Order cancel(UUID payer, int id, boolean admin) throws IOException {
         Order order = owned(payer, id, admin);
@@ -149,10 +162,20 @@ final class StandingOrderBook {
         return order;
     }
 
-    /** Pauses or resumes; resuming clears the failure count, a date that passed meanwhile runs at the next check. */
-    synchronized Order pause(UUID payer, int id, boolean paused, boolean admin) throws IOException {
+    /** Pauses or resumes; resuming clears the failure count, a missed date advances without a debit. */
+    synchronized Order pause(UUID payer, int id, boolean paused, boolean admin, long now) throws IOException {
         Order order = owned(payer, id, admin);
-        return replace(order.next(order.nextDue(), order.runsLeft(), paused, paused ? order.failures() : 0, paused ? order.lastError() : null));
+        long next = !paused && order.nextDue() <= now ? following(order.nextDue(), order.intervalMillis(), now) : order.nextDue();
+        return replace(order.next(next, order.runsLeft(), paused, paused ? order.failures() : 0, paused ? order.lastError() : null));
+    }
+
+    synchronized void skipDowntime(long now) throws IOException {
+        requireReady();
+        if (due(now).isEmpty()) return;
+        State next = copy();
+        next.orders.replaceAll(o -> !o.paused() && o.nextDue() <= now
+                ? o.next(following(o.nextDue(), o.intervalMillis(), now), o.runsLeft(), false, o.failures(), o.lastError()) : o);
+        save(next);
     }
 
     /** Advances a due order to its next date on disk before its payment runs. */
@@ -166,6 +189,10 @@ final class StandingOrderBook {
 
     /** Records the payment result: paid runs count down (the last one removes the order), failures may pause it. */
     synchronized Outcome settle(int id, String error, int pauseAfter) throws IOException {
+        return settle(id, error, pauseAfter, false, 0);
+    }
+
+    private synchronized Outcome settle(int id, String error, int pauseAfter, boolean offline, long due) throws IOException {
         requireReady();
         Order order = get(id).orElseThrow(() -> new IOException("unknown"));
         if (error == null) {
@@ -180,7 +207,16 @@ final class StandingOrderBook {
         }
         int failures = order.failures() + 1;
         boolean pause = pauseAfter > 0 && failures >= pauseAfter;
-        return new Outcome(replace(order.next(order.nextDue(), order.runsLeft(), pause, failures, error)), error, false, pause);
+        Order updated = order.next(order.nextDue(), order.runsLeft(), pause, failures, error);
+        State next = copy();
+        next.orders.replaceAll(o -> o.id() == id ? updated : o);
+        if (offline) {
+            var old = next.missed.get(order.payer());
+            next.missed.put(order.payer(), old == null ? new Missed(1, due, due, pause ? 1 : 0)
+                    : new Missed(old.count() + 1, Math.min(old.firstDue(), due), Math.max(old.lastDue(), due), old.pauses() + (pause ? 1 : 0)));
+        }
+        save(next);
+        return new Outcome(updated, error, false, pause);
     }
 
     /**
@@ -188,6 +224,11 @@ final class StandingOrderBook {
      * paid. When the settle cannot be saved after a payment, the claim already prevents a second payment.
      */
     List<Outcome> runDue(long now, Payment payment, int pauseAfter, java.util.function.Consumer<String> log) {
+        return runDue(now, payment, pauseAfter, log, id -> false);
+    }
+
+    List<Outcome> runDue(long now, Payment payment, int pauseAfter, java.util.function.Consumer<String> log,
+                         java.util.function.Predicate<UUID> offline) {
         List<Outcome> outcomes = new ArrayList<>();
         for (Order due : due(now)) {
             Order claimed;
@@ -195,7 +236,7 @@ final class StandingOrderBook {
             catch (IOException failure) { log.accept("Standing order #" + due.id() + " not run, its next date could not be saved: " + failure.getMessage()); continue; }
             stage(List.of());
             String error = payment.pay(claimed);
-            try { outcomes.add(settle(claimed.id(), error, pauseAfter)); }
+            try { outcomes.add(settle(claimed.id(), error, pauseAfter, error != null && offline.test(claimed.payer()), due.nextDue())); }
             catch (IOException failure) {
                 log.accept("Standing order #" + claimed.id() + " " + (error == null ? "paid" : "failed (" + error + ")")
                         + " but its result could not be saved: " + failure.getMessage());
@@ -203,6 +244,15 @@ final class StandingOrderBook {
             } finally { stage(List.of()); }
         }
         return outcomes;
+    }
+
+    synchronized Missed missed(UUID payer) { return state.missed.get(payer); }
+
+    synchronized void acknowledgeNotice(UUID payer, Missed notice) throws IOException {
+        if (!notice.equals(state.missed.get(payer))) return;
+        State next = copy();
+        next.missed.remove(payer);
+        save(next);
     }
 
     private Order owned(UUID payer, int id, boolean admin) throws IOException {
@@ -225,6 +275,7 @@ final class StandingOrderBook {
         State next = new State();
         next.nextId = state.nextId;
         next.orders = new ArrayList<>(state.orders);
+        next.missed = new HashMap<>(state.missed);
         next.pending = new ArrayList<>(state.pending);
         return next;
     }

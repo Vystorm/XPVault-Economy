@@ -110,5 +110,12 @@ class LanguageFilesTest {
         YamlConfiguration de = new YamlConfiguration(); de.loadFromString(read("tutorial.yml"));
         YamlConfiguration en = new YamlConfiguration(); en.loadFromString(read("tutorial_en.yml"));
         assertEquals(de.getList("pages").size(), en.getList("pages").size());
+        for (String code : java.util.List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn")) {
+            YamlConfiguration guide = new YamlConfiguration();
+            guide.loadFromString(read(code.equals("de") ? "tutorial.yml" : "tutorial_" + code + ".yml"));
+            var pages = guide.getMapList("pages");
+            assertEquals(6, pages.size(), code);
+            assertTrue(pages.getFirst().get("text").toString().contains("/economy bank deposit"), code);
+        }
     }
 }

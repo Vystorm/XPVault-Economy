@@ -53,7 +53,7 @@ final class YamlCheck {
     /**
      * The first step of start AND reload: reads {@code config.yml} unless it has a YAML error. A broken file is left
      * untouched and reported (SEVERE, once per call); on a reload nothing is read, so the last good settings stay
-     * active; at start Bukkit's defaults from the jar are used. Returns the problem, or null when the file was read.
+     * active; at start the caller stops before opening storage. Returns the problem, or null when the file was read.
      */
     static String readConfig(JavaPlugin plugin, boolean reload) {
         File file = new File(plugin.getDataFolder(), "config.yml");
@@ -63,8 +63,8 @@ final class YamlCheck {
             return null;
         }
         plugin.getLogger().severe("config.yml has a YAML error at " + problem + ". The file was not changed; "
-                + (reload ? "the last good settings stay active." : "the plugin runs with its default settings.")
-                + " Fix the file and reload.");
+                + (reload ? "the last good settings stay active." : "startup stopped.")
+                + (reload ? " Fix the file and reload." : " Fix the file and restart."));
         return problem;
     }
 

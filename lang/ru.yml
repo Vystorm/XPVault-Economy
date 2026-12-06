@@ -27,7 +27,7 @@ goal:
   notify-off-short: выключено
   reached: '<green>Достигнута цель экономии: {label} ({target}).'
 favorite:
-  usage: <yellow>Использовать /economy favorite [list|add <player>|remove <player>]. вплоть до 20 получатели.
+  usage: <yellow>Использовать /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. вплоть до 20 получатели.
   empty: <gray>У вас нет спасенных получателей. Добавить один с /economy favorite add <player>.
   header: '<gold>Спасенные получатели:'
   entry: <yellow>{index}. {name}
@@ -42,7 +42,7 @@ button:
   account: Счет
   account-hover: 'Нажмите: Откройте свой аккаунт XP'
   pay: Платить
-  pay-hover: 'Click: Подготовить /pay <player> <XP points>'
+  pay-hover: 'Click: Подготовить /pay [player [XP points]]'
   pay-usage-hover: 'Click: Подготовить команду'
   fix: исправлять
   fix-hover: 'Click: Подготовьте команду еще раз'
@@ -56,6 +56,9 @@ balance:
   console-usage: '<red>Консоль: /economy balance <player>'
   line: <gold>{player} имеет номер {amount}.
 reward:
+  preview: "С нулевым балансом без перерывов: {hour} через час, {eight} через восемь часов."
+  status-full: "Кошелёк полон. Потратьте XP для возобновления бонуса."
+  status-area: "В этой зоне бонус приостановлен."
   status-afk: Онлайн-бонус остановился из-за бездействия. Участок {streak} сохраняется, деятельность возобновляется.
   notification: '<green>Онлайн бонус: +{xp} XP | Стрик: {streak} | Следующая выплата: {next_xp} XP'
   status-disabled: '<gray>Онлайн бонус: отключен на этом сервере.'
@@ -76,7 +79,7 @@ top:
   page-hover: 'Клик: страница {page}'
   dialog-title: XP таблица лидеров - страница {page}/{pages}
 pay:
-  usage: '<red>использование: /pay <player> <XP points> '
+  usage: '<red>использование: /pay [player [XP points]] '
   self: Вы не можете заплатить XP.
   bad-amount: Сумма должна быть положительным целым числом (e.g). 500, 2.5k или 1m.
   sent: <green>Выплачено от {amount} до {player}.
@@ -88,7 +91,10 @@ error:
   maximum-exceeded: Максимальный баланс XP превышен
   out-of-range: Количество вне разрешенного диапазона
 admin:
-  reloaded: <green>Перезагрузка настроек XPVaultEconomy (хранение, интервалы синхронизации и лимит баланса требуют перезагрузки).
+  migration-failed: "Не удалось проверить копию. См. журнал сервера."
+  migration-preview: "Счетов: {accounts}, всего {xp} XP. Проверенная копия: migration-backups/{backup}."
+  migration-empty: "Локальный файл счетов не найден."
+  reloaded: <green>Перезагрузка настроек XPVaultEconomy (хранение и лимит баланса требуют перезагрузки).
   info: '<gold>XPVaultEconomy: {accounts} счета, хранилище {storage}.'
   unknown-player: <red>Этот плеер пока не известен серверу.
   bad-amount: <red>Сумма должна быть неотрицательным целым числом (e.g). 500, 2.5k или 1m.
@@ -166,6 +172,10 @@ transfer:
   confirm: Подтвердить
   done: <green>Выплачено от {amount} до {player}.
 settings:
+  first-join-grant-description: "XP, добавляемые к опыту при первом входе."
+  first-join-grant: "Бонус первого входа"
+  cheque-server-description: "Название на чеках. По умолчанию используется описание сервера."
+  cheque-server: "Сервер выпуска"
   banks-enabled: XP банков
   banks-enabled-description: общий XP банки (/economy bank); XP Внутри безопасно от смерти, а не внутри /baltop
   banks-max: Банки на одного игрока
@@ -188,7 +198,7 @@ settings:
   afk: AFK пауз после секунд (0 = отключены)
   afk-description: Независимо от изящества воссоединения, позвольте спокойно играть с щедрым тайм-аутом или 0.
   section: Экономика XP
-  section-description: Стартовый баланс, валюта, онлайн-бонус и таблица лидеров. Хранение, интервалы синхронизации и лимит
+  section-description: Стартовый баланс, валюта, онлайн-бонус и таблица лидеров. Хранение и лимит
     баланса только в config.yml (перезапуск).
   starting-balance: Начало баланса
   starting-balance-description: XP для учетных записей, созданных до первого присоединения игрока (реальный XP игрока добавляется
@@ -311,6 +321,12 @@ web:
       settings-open: Открытые настройки
       settings-game: 'В игре: /vsettings → сервер → XP Экономика'
 client:
+  summary-paid: "Сумма онлайн-бонусов: {amount}."
+  payment-popups: "Всплывающее уведомление о переводах"
+  notices: "Уведомления об онлайн-бонусах"
+  silent: "Без уведомлений"
+  summary: "Сводка за 15 минут"
+  each: "Каждая выплата"
   settings-title: Дисплей XP аккаунтов
   settings-description: Нативные дисплеи клиентского мода Vystorm (только с модом).
   hud: Баланс в HUD
@@ -385,6 +401,14 @@ privacy:
   enabled: Ваша учетная запись теперь скрыта от публичных рейтингов и запросов баланса игроков.
   disabled: Ваша учетная запись может снова отображаться публично.
 requests:
+  inbox-full: "У получателя уже 20 открытых запросов."
+  resolved: "Запрос {id} отмечен как {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Записей в журнале: {rows}."
+  queue: "Запросов на проверку: {count}."
+  review-title: "Разрешить запрос"
+  server-capacity: "Достигнут лимит активных запросов на сервере."
+  retry: "Запрос можно повторить до истечения срока."
+  join: "Открытых запросов: {count}. Ближайший истекает через {time}. См. /economy requests."
   cancel: '[Cancel]'
   cancelled: Запрос отменен. XP человек не переехали.
   created: Создано {count} запросов на общую сумму {amount}. XP еще не переехали.
@@ -432,8 +456,7 @@ history:
     записи могут быть потеряны при аварии до следующего сохранения.
   empty: Никаких записей для вашего аккаунта.
   row: '{time} · {cause}: {delta} XP → {balance} XP · ID {id}'
-  exported: Последние 100 сохраненных записей хранятся в экспортной папке плагина как {file}. Попросите администратора для
-    файла. Новый экспорт заменяет предыдущий.
+  exported: "Снимок сохранён в exports/{file}. Запросите файл у администратора."
   unavailable: История бронирования не может быть прочитана или сохранена. Баланс управляется отдельно.
   usage: Использовать /economy history или /economy history export.
   cause:
@@ -449,19 +472,19 @@ config-editor:
   storage-yaml: Локальный файл
   storage-mysql: MySQL (общая база данных Vystorm)
 cheque:
-  usage: '<yellow>Использовать /economy cheque <XP> [count]: вопросы XP чеки (count 1 to 64). Нажмите правой кнопкой мыши
-    чек, чтобы выкупить его.'
+  origin: "Обналичить на сервере выпуска: {server}"
+  room: "В инвентаре есть место для чеков: {count}."
+  usage: "/economy cheque [XP] [1–64]. Чтобы обналичить чек, присядьте и нажмите правую кнопку мыши."
   insufficient: <red>Для этого нужно {amount}.
   no-space: <red>Бесплатные {count} слотов.
-  issued: <green>Выдано {count} XP чеков по {amount} (всего {total}). Передайте их, продайте или храните в сундуках; щелкните
-    правой кнопкой мыши.
+  issued: "<green>{count} × {amount} ({total}). Чтобы обналичить чек, присядьте и нажмите правую кнопку мыши."
   redeemed: <green>Выкуплен чек на {amount} (выдан {player}).
   invalid: <red>Этот чек недействителен или уже выкуплен.
   full: <red>Ваш баланс XP слишком велик для этого чека. Оно остается в силе.
   unavailable: <red>Чеки сейчас недоступны. Администратор должен проверить журнал сервера.
   item-name: XP чеков · {amount}
   item-issuer: Выпущено {player}
-  item-hint: Правый клик для выкупа
+  item-hint: "Чтобы обналичить чек, присядьте и нажмите правую кнопку мыши"
   admin-info: '<gray>Выдающийся XP чеков: {count} общей стоимостью {amount}.'
 playermenu:
   standing: <aqua>Постоянный заказ {player}
@@ -540,6 +563,11 @@ bank:
     single-limit: "Снятие превышает разовый лимит."
     daily-limit: "Снятие превышает оставшийся суточный лимит."
 fund:
+  digest: "Пожертвования для {title}: {amount}."
+  waiting: "Ожидает выплаты"
+  refunding: "Ожидается возврат"
+  refund-wait: "Освободите {space} XP для возврата из {title}."
+  awaiting: "Выплата ожидает. Освободите {space} XP для {title}."
   title: "🎯 Сборы"
   close: "Закрыть"
   intro: "Собирайте XP вместе: если цель достигнута, её получает создатель; если срок истёк раньше, каждому вернут XP."
@@ -580,6 +608,7 @@ fund:
     closed: "<red>Этот сбор завершён."
     storage: "<red>Сборы заблокированы: файл не удалось прочитать или сохранить. Сообщите администратору."
 term:
+  instalment: "Частичная выплата вклада №{id}. Остаток: {remaining} XP."
   title: "🏦 Срочные вклады"
   close: "Закрыть"
   intro: "Отложите XP на фиксированный срок и получите его с процентами в конце – даже офлайн. При досрочном снятии XP возвращается без процентов."
@@ -613,6 +642,10 @@ term:
     full: "<red>Ваш баланс на максимуме; выплата подождёт."
     early: "<red>Досрочное снятие на этом сервере отключено."
 standing:
+  missed-summary: "Пропущено платежей: {count} (с {first} по {last}). Приостановлено поручений: {pauses}. См. /economy standing."
+  edit-preview: "Платить {player} по {amount} XP с {date} каждые {interval}."
+  edit: "Изменить №{id}"
+  cancel-preview: "Отменить платёж {amount} XP игроку {player}? Следующая дата: {date}."
   disabled: <red>Постоянные заказы отключаются на этом сервере.
   usage: <yellow>Использовать /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID].
     Интервал 12h, 1d или 1w; 0 = до отмены.
@@ -683,7 +716,7 @@ commands:
   pay:
     description: Оплатить игроку XP очков
     aliases: []
-    usage: PLAYER XP
+    usage: "[PLAYER [XP]]"
   baltop:
     description: XP таблицы лидеров всех учетных записей
     aliases: []
@@ -761,7 +794,7 @@ commands:
         name: pay
         aliases: []
         description: Оплатить игроку XP очков
-        usage: PLAYER XP
+        usage: "[PLAYER [XP]]"
       favorite:
         name: favorite
         aliases: []
@@ -785,7 +818,7 @@ commands:
             name: pay
             aliases: []
             description: Платите любимому плательщику
-            usage: ID XP
+            usage: "ПОЛУЧАТЕЛЬ XP"
       request:
         name: request
         aliases: []
@@ -834,7 +867,7 @@ commands:
         name: cheque
         aliases: []
         description: Напишите XP чеков с баланса
-        usage: XP [COUNT]
+        usage: "[XP [COUNT]]"
       bank:
         name: bank
         aliases: []
@@ -977,6 +1010,15 @@ commands:
             aliases: []
             description: Установить баланс игрока
             usage: PLAYER XP
+          migration:
+            name: migration
+            aliases: []
+            description: Проверить счета и резервные копии
+          review:
+            name: review
+            aliases: []
+            description: Проверить прерванные запросы
+            usage: "[ID paid|unpaid]"
           history:
             name: history
             aliases: []
@@ -991,6 +1033,7 @@ commands:
             aliases: []
             description: Перезагрузка конфигурационных и языковых файлов
 statement:
+  earliest: "Самая ранняя сохранённая запись: {date}."
   title: Заявление XP
   close: Закрыть
   scope: 'Только сохраненные экономичные бронирования: журнал хранит {max} записей на этом сервере. Старые записи и изменения
@@ -1003,14 +1046,14 @@ statement:
   days: Последние {days} дней
   export: Экспортировать этот снимок
   back: Назад к аккаунту
-  exported: Заявление сохранено как {file} в экспортной папке плагина. Попросите администратора для файла. Замените предыдущее
-    заявление на этот период.
+  exported: "Снимок сохранён в exports/{file}. Запросите файл у администратора."
   usage: 'Использовать /economy statement [1|7|30], /economy statement summary [1|7|30] или /economy statement export [1|7|30].
     по умолчанию: 7 дни.'
   summary-scope: 'Последние {days} дней: только сохраненное экономичное бронирование (серверный журнал: {max} записей). Старые
     бронирования и изменения ванили XP могут отсутствовать; это не ваш баланс.'
 
 treasury:
+  allowance: "Пополнение: {deposit}. Снятие: {withdraw}. За раз {single} XP, до 00:00 UTC осталось {remaining} XP."
   title: "Права казны"
   intro: "Настройте внесение и снятие средств участников банка. Суточный лимит обновляется в полночь UTC; владельцы и администраторы имеют полный доступ."
   single: "Максимум за снятие (XP)"
@@ -1032,6 +1075,7 @@ treasury:
 feature-off: "<red>Эта функция выключена на этом сервере."
 feature-needs: "<red>Для этого нужна функция «{name}» ({switch}), а она отключена на этом сервере."
 switch-names:
+  bank-deposits: "Пополнения и новые банки"
   online-rewards: "Бонус за онлайн"
   reward-notifications: "Сообщения о бонусе"
   reward-status: "Статус бонуса в /money"
@@ -1056,6 +1100,7 @@ switch-names:
   web: "Веб-страница"
   tutorial: "Обучение"
 switches:
+  bank-deposits: "Отключите для режима снятия. Остаток средств: /economy admin info."
   online-rewards: "Бонус за онлайн: опыт за время в игре"
   reward-notifications: "Сообщение при каждой выплате бонуса"
   reward-status: "Состояние бонуса за онлайн в /money"
@@ -1078,7 +1123,7 @@ switches:
   away-summary: "Сводка платежей, полученных вне игры"
   player-menu: "Пункты в меню игрока"
   web: "Веб-страница счёта опыта"
-  tutorial: "Обучение в главном меню (нужен перезапуск)"
+  tutorial: "Обучение в главном меню"
 placeholder:
   balance: "Баланс опыта игрока (число)"
   balance_formatted: "Баланс опыта с разделителями и названием валюты"
@@ -1097,3 +1142,26 @@ rankings:
   balance:
     label: "Самые богатые игроки"
     description: "Баланс опыта; игроки, скрывшие баланс, не показываются"
+
+qol:
+  settings: "Настройки платежей"
+  cheques: "Выписать чеки"
+  each: "Опыт на чек"
+  count: "Количество чеков"
+  preview: "Предпросмотр"
+  cheque-preview: "{count} × {amount} опыта. Списать {total} опыта?"
+  admin-preview: "Баланс {player}: {before} → {after} опыта"
+  split: "Разделить счёт"
+  total: "Сумма счёта (опыт)"
+  players: "Выбрать плательщиков"
+  remaining: "Доступно сегодня: {amount}"
+  block-name: "Имя игрока"
+  search: "Поиск заблокированных игроков"
+  block: "Заблокировать игрока"
+  unblock: "Разблокировать {player}"
+  refund: "Отменить «{title}» и вернуть {amount} жертвователям ({count})?"
+  keep: "Сохранить цель"
+  cancel: "Подтвердить отмену"
+  single: "Лимит одного платежа (опыт)"
+  save-limits: "Сохранить лимиты"
+  payer-names: "Плательщики (имена через запятую)"

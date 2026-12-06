@@ -9,7 +9,12 @@ import Vystorm.vystorm_core.picker.PickedPlayer;
 import Vystorm.vystorm_core.picker.PlayerPick;
 import org.bukkit.entity.Player;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 /**
  * Everything that names a type of Vystorm Core 0.71.0 (player picker, pick return). Only reached after
@@ -32,10 +37,23 @@ final class EconomyPicks {
                               AccountMenu.RequestReturn back) {
         PickedPlayer[] chosen = new PickedPlayer[1];
         PlayerPick pick = pick(plugin, lang, (session, picked) -> chosen[0] = picked);
-        core.gui().pickers().players(plugin, player, pick, PickReturn.to(p -> {
+        core.gui().pickers().players(plugin.owner(), player, pick, PickReturn.to(p -> {
             if (chosen[0] == null) back.open(p, null, name, amount, purpose);
             else back.open(p, chosen[0].id(), chosen[0].name(), amount, purpose);
         }));
+    }
+
+    static void split(API core, XPVaultEconomy plugin, Player player, List<UUID> selected,
+                      Consumer<List<UUID>> back) {
+        var result = new ArrayList<>(selected);
+        var pick = PlayerPick.builder(plugin.lang().ref("qol.players")).includeSelf(false).multiple(16)
+                .preselected(Set.copyOf(selected)).filter((v, candidate) -> plugin.hasAccount(candidate.id()))
+                .onPick((v, picks) -> {
+                    result.clear();
+                    picks.chosen().forEach(p -> result.add(p.id()));
+                    return Result.ok();
+                }).build();
+        core.gui().pickers().players(plugin.owner(), player, pick, PickReturn.to(p -> back.accept(result)));
     }
 
     private static PlayerPick pick(XPVaultEconomy plugin, Lang lang, BiConsumer<Vystorm.vystorm_core.panel.PanelSession, PickedPlayer> chosen) {

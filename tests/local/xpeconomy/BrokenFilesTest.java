@@ -32,7 +32,8 @@ class BrokenFilesTest {
     final List<LogRecord> logged = new ArrayList<>();
 
     XPVaultEconomy plugin(Lang lang) throws Exception {
-        XPVaultEconomy plugin = mock(XPVaultEconomy.class, CALLS_REAL_METHODS);
+        var owner = mock(org.bukkit.plugin.java.JavaPlugin.class);
+        XPVaultEconomy plugin = new XPVaultEconomy(owner);
         Logger logger = Logger.getAnonymousLogger();
         logger.setUseParentHandlers(false);
         logger.addHandler(new Handler() {
@@ -40,11 +41,11 @@ class BrokenFilesTest {
             @Override public void flush() { }
             @Override public void close() { }
         });
-        doReturn(folder.toFile()).when(plugin).getDataFolder();
-        doReturn(logger).when(plugin).getLogger();
-        doReturn(new YamlConfiguration()).when(plugin).getConfig();
-        doNothing().when(plugin).reloadConfig();
-        doNothing().when(plugin).saveConfig();
+        doReturn(folder.toFile()).when(owner).getDataFolder();
+        doReturn(logger).when(owner).getLogger();
+        doReturn(new YamlConfiguration()).when(owner).getConfig();
+        doNothing().when(owner).reloadConfig();
+        doNothing().when(owner).saveConfig();
         Field field = XPVaultEconomy.class.getDeclaredField("lang");
         field.setAccessible(true);
         field.set(plugin, lang);
@@ -63,11 +64,12 @@ class BrokenFilesTest {
         command.invoke(plugin, admin, new String[]{"reload"});
         verify(lang).send(eq(admin), eq("config-error"), eq("problem"), argThat(p -> p.toString().startsWith("line 4, column ")));
         verify(lang, never()).send(admin, "admin.reloaded");
-        verify(plugin, never()).reloadConfig();
+        verify(plugin.owner(), never()).reloadConfig();
         assertArrayEquals(before, Files.readAllBytes(file));
         assertEquals(1, logged.stream().filter(r -> r.getLevel() == Level.SEVERE).count());
-        // start: the same check, Bukkit then serves the jar defaults; nothing is written
-        assertNotNull(YamlCheck.readConfig(plugin, false));
+        // Startup gets the same diagnostic before any storage is opened.
+        assertNotNull(YamlCheck.readConfig(plugin.owner(), false));
+        assertTrue(logged.getLast().getMessage().contains("startup stopped"));
         assertArrayEquals(before, Files.readAllBytes(file));
         for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn"))
             assertTrue(YamlConfiguration.loadConfiguration(new File("lang/" + code + ".yml")).getString("config-error", "").contains("{problem}"), code);
@@ -77,8 +79,8 @@ class BrokenFilesTest {
         Path file = folder.resolve("config.yml");
         Files.writeString(file, BROKEN, StandardCharsets.UTF_8);
         XPVaultEconomy plugin = plugin(mock(Lang.class));
-        assertFalse(YamlCheck.saveConfig(plugin));
-        verify(plugin, never()).saveConfig();
+        assertFalse(YamlCheck.saveConfig(plugin.owner()));
+        verify(plugin.owner(), never()).saveConfig();
         assertEquals(BROKEN, Files.readString(file, StandardCharsets.UTF_8));
     }
 

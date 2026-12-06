@@ -94,6 +94,8 @@ final class AccountPanel {
     enum More {
         TRANSFER("more-transfer", "account.transfer", "xpeconomy.pay"),
         REQUESTS("more-requests", "client.panel-more-requests", "xpeconomy.pay"),
+        SETTINGS("payment-settings", "qol.settings", "xpeconomy.pay"),
+        CHEQUES("issue-cheques", "qol.cheques", "xpeconomy.cheque"),
         BANKS("more-banks", "account.banks", "xpeconomy.bank"),
         FUNDS("more-funds", "account.fund", "xpeconomy.fund"),
         STANDING("more-standing", "account.standing", "xpeconomy.standing"),
@@ -371,6 +373,8 @@ final class AccountPanel {
                     Ui.text(ctx.text("client.panel-reward-next", "next_xp", XPVaultEconomy.formatReward(language, reward.nextXp()),
                             "streak", reward.streak())),
                     Ui.timer(reward.remainingSeconds() * 1000L, reward.intervalSeconds() * 1000L).id("reward-timer").bar());
+            case "area" -> section.children(Ui.text(ctx.text("reward.status-area")));
+            case "full" -> section.children(Ui.text(ctx.text("reward.status-full")));
             case "afk" -> section.children(Ui.text(ctx.text("reward.status-afk", "streak", reward.streak())));
             case "disabled" -> section.children(Ui.text(ctx.text("reward.status-disabled")));
             default -> section.children(Ui.text(ctx.text("reward.status-none")));

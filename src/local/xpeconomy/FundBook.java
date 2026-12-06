@@ -18,10 +18,13 @@ final class FundBook {
     static final int CAPACITY = 2_000;
     static final long DAY = 24L * 60 * 60 * 1000;
 
-    record Fund(int id, UUID owner, String title, long target, long deadline, Map<String, Long> donations) {
+    record Fund(int id, UUID owner, String title, long target, long deadline, Map<String, Long> donations, boolean cancelling, boolean payoutNotified) {
+        Fund(int id, UUID owner, String title, long target, long deadline, Map<String, Long> donations) {
+            this(id, owner, title, target, deadline, donations, false, false);
+        }
         long raised() { return donations.values().stream().mapToLong(Long::longValue).sum(); }
         long missing() { return Math.max(0, target - raised()); }
-        Fund with(Map<String, Long> next) { return new Fund(id, owner, title, target, deadline, next); }
+        Fund with(Map<String, Long> next) { return new Fund(id, owner, title, target, deadline, next, cancelling, payoutNotified); }
     }
 
     interface Writer { void write(Path file, byte[] bytes) throws IOException; }
@@ -88,7 +91,7 @@ final class FundBook {
     synchronized Fund donate(int id, UUID donor, long amount, long now, PendingBookings.Intent intent) throws IOException {
         requireReady();
         Fund fund = get(id).orElseThrow(() -> new IOException("unknown"));
-        if (fund.deadline() <= now) throw new IOException("closed");
+        if (fund.cancelling() || fund.deadline() <= now) throw new IOException("closed");
         if (amount <= 0 || amount > fund.missing()) throw new IOException("invalid");
         Map<String, Long> donations = new LinkedHashMap<>(fund.donations());
         donations.merge(donor.toString(), amount, Long::sum);
@@ -97,6 +100,39 @@ final class FundBook {
         next.funds.replaceAll(f -> f.id() == id ? updated : f);
         save(next, intent == null ? List.of() : List.of(intent));
         return updated;
+    }
+
+    synchronized void payoutNotified(int id) throws IOException {
+        requireReady();
+        var fund = get(id).orElseThrow(() -> new IOException("unknown"));
+        if (fund.payoutNotified()) return;
+        State next = copy();
+        var updated = new Fund(id, fund.owner(), fund.title(), fund.target(), fund.deadline(),
+                fund.donations(), fund.cancelling(), true);
+        next.funds.replaceAll(f -> f.id() == id ? updated : f);
+        save(next, List.of());
+    }
+
+    synchronized Fund cancel(int id) throws IOException {
+        requireReady();
+        Fund fund = get(id).orElseThrow(() -> new IOException("unknown"));
+        if (fund.cancelling()) return fund;
+        Fund updated = new Fund(id, fund.owner(), fund.title(), fund.target(), fund.deadline(), fund.donations(), true, fund.payoutNotified());
+        State next = copy();
+        next.funds.replaceAll(f -> f.id() == id ? updated : f);
+        save(next, List.of());
+        return updated;
+    }
+
+    synchronized void refund(int id, UUID donor, PendingBookings.Intent intent) throws IOException {
+        requireReady();
+        Fund fund = get(id).orElseThrow(() -> new IOException("unknown"));
+        var remaining = new LinkedHashMap<>(fund.donations());
+        if (remaining.remove(donor.toString()) == null) throw new IOException("unknown");
+        State next = copy();
+        if (remaining.isEmpty()) next.funds.removeIf(f -> f.id() == id);
+        else next.funds.replaceAll(f -> f.id() == id ? f.with(remaining) : f);
+        save(next, List.of(intent));
     }
 
     /** Removes a fund after its payout or refunds reached the balances ({@code intents}); one write. */

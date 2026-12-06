@@ -16,6 +16,30 @@ class FundBookTest {
     private static final UUID OWNER = UUID.randomUUID(), A = UUID.randomUUID(), B = UUID.randomUUID();
     @TempDir Path folder;
 
+    @Test void waitingPayoutNoticeSurvivesRestart() throws IOException {
+        Path path = folder.resolve("waiting.json");
+        var book = new FundBook(path, AtomicFilesInterface.DEFAULT);
+        var fund = book.open(OWNER, "Bridge", 100, 1000, 3);
+        book.donate(fund.id(), A, 100, 1, null);
+        book.payoutNotified(fund.id());
+        assertTrue(new FundBook(path, AtomicFilesInterface.DEFAULT).get(fund.id()).orElseThrow().payoutNotified());
+    }
+
+    @Test void cancelledFundRetainsOnlyUnpaidDonorsAcrossRestart() throws IOException {
+        Path file = folder.resolve("refund.json");
+        var book = new FundBook(file, AtomicFilesInterface.DEFAULT);
+        var fund = book.open(OWNER, "School", 100, 1000, 3);
+        book.donate(fund.id(), A, 20, 1, null);
+        book.donate(fund.id(), B, 30, 1, null);
+        book.cancel(fund.id());
+        book.refund(fund.id(), B, new PendingBookings.Intent(B, 0, 30, 2, 1));
+        var restarted = new FundBook(file, AtomicFilesInterface.DEFAULT);
+        assertTrue(restarted.get(fund.id()).orElseThrow().cancelling());
+        assertEquals(java.util.Map.of(A.toString(), 20L), restarted.get(fund.id()).orElseThrow().donations());
+        assertThrows(IOException.class, () -> restarted.donate(fund.id(), B, 1, 2, null));
+        assertEquals(1, restarted.pending().size());
+    }
+
     @Test
     void givenFund_whenDonated_thenRaisedAndMissingFollow() throws IOException {
         FundBook book = new FundBook(folder.resolve("funds.json"), AtomicFilesInterface.DEFAULT);

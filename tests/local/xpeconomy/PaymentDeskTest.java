@@ -13,6 +13,33 @@ import org.junit.jupiter.api.io.TempDir;
 class PaymentDeskTest {
     @TempDir Path dir;
     private final Clock clock = Clock.fixed(Instant.parse("2026-10-13T12:00:00Z"), ZoneOffset.UTC);
+    @Test void reviewReleasesTheMatchingReservationAndSurvivesRestart() throws Exception {
+        Path path = dir.resolve("review.json");
+        var desk = new PaymentDesk(path, clock, AtomicFilesInterface.DEFAULT);
+        var row = desk.split(UUID.randomUUID(), List.of(UUID.randomUUID()), 7, "Lunch").getFirst();
+        desk.claim(row.payer(), row.id());
+        desk.reserve(row.payer(), 7, true, row.id());
+        assertEquals(1, desk.processing().size());
+        desk.resolve(row.id(), false, "Moderator");
+        var restarted = new PaymentDesk(path, clock, AtomicFilesInterface.DEFAULT);
+        assertTrue(restarted.processing().isEmpty());
+        assertEquals(0, restarted.limit(row.payer()).spent());
+        assertTrue(Files.readString(path).contains("Moderator"));
+        assertThrows(IOException.class, () -> restarted.resolve(row.id(), true, "Other"));
+    }
+
+    @Test void incomingRequestRemainsVisibleBeyondFiftyFinishedRequests() throws Exception {
+        PaymentDesk desk = new PaymentDesk(dir.resolve("inbox.json"), clock, AtomicFilesInterface.DEFAULT);
+        UUID payer = UUID.randomUUID();
+        for (int i = 0; i < 55; i++) {
+            var row = desk.split(UUID.randomUUID(), List.of(payer), 1, "done").getFirst();
+            desk.decline(payer, row.id());
+        }
+        var open = desk.split(UUID.randomUUID(), List.of(payer), 1, "open").getFirst();
+        assertEquals(56, desk.requests(payer).size());
+        assertEquals(open, desk.requests(payer).getFirst());
+    }
+
     @Test void givenSplit_whenClaimedAndReloaded_thenExactTotalAndNoReplay() throws Exception {
         Path file = dir.resolve("requests.json");
         PaymentDesk desk = new PaymentDesk(file, clock, AtomicFilesInterface.DEFAULT);
@@ -98,6 +125,10 @@ class PaymentDeskTest {
             desk.claim(row.payer(), row.id());
             assertThrows(IOException.class, () -> desk.cancel(row.payee(), row.id()));
             desk.finish(row.id(), paid);
+            if (!paid) {
+                assertEquals(List.of(row.id()), desk.openIncoming(row.payer()));
+                desk.cancel(row.payee(), row.id());
+            }
             assertThrows(IOException.class, () -> desk.cancel(row.payee(), row.id()));
             assertTrue(desk.openOutgoing(row.payee()).isEmpty());
         }

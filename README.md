@@ -2,7 +2,7 @@
 
 XPVaultEconomy turns Minecraft experience into your server's money. One XP point is one coin. When a shop plugin charges 500 through Vault, those 500 points come straight off the player's experience bar, and paying someone moves real XP from one bar to the other. Players also earn a small bonus for staying online.
 
-Player guide: in game under `/vmenu tutorials` (English and German), or [TUTORIAL.md](TUTORIAL.md) (German).
+Player guide: in game under `/vmenu tutorials` (English, German, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese), or [TUTORIAL.md](TUTORIAL.md) (German).
 
 ## Features
 
@@ -10,13 +10,13 @@ Player guide: in game under `/vmenu tutorials` (English and German), or [TUTORIA
 - **Nothing lost on first join.** The XP a player already has becomes their starting balance.
 - **Online bonus.** By default 2 XP after the first minute, growing 2 % with every further minute. Short disconnects don't break the streak (30 minutes grace). An optional AFK pause stops the bonus for idle players.
 - **Paying each other.** `/pay`, clickable chat buttons (pay, reply, page through) and a confirm step that shows the level you'll end up at. Up to 20 favourite payees can be saved.
-- **Requests and splitting.** Ask someone for XP with a reason (also from the account menu: More → Request XP), or split a bill across up to 16 players. Each payer confirms their own share; open requests expire after 24 hours. Creators can cancel their own open requests, including individual split shares, using the chat button or `/economy requests cancel <id>`. Players can block requests from a specific person.
+- **Requests and splitting.** Ask someone for XP with a reason (also from the account menu: More → Request XP), or split a bill across up to 16 players. Each payer confirms their own share; open requests expire after 24 hours. Creators can cancel their own open requests, including individual split shares, using the inbox button or `/economy requests cancel <id>`. Players can block requests from a specific person.
 - **Player menu.** Sneak + right-click a player with an empty hand: pay them, request XP from them, set up a standing order to them, add them to your XP bank, or (admins) see their booking history, without typing a command.
 - **Personal limits.** Players can cap single payments and their daily total.
 - **History and privacy.** `/economy history` shows the last ten bookings and can export up to 100 to CSV. `/economy privacy on` hides your balance from the leaderboard and other players.
 - **Personal statements.** `/economy statement` opens a period selector with incoming XP, outgoing XP and net change over the last 1, 7 or 30 days, grouped by booking type. Export the displayed snapshot, including its bookings, to CSV. Uses the retained journal (2,000 entries across the server by default, `history.max-entries` up to 20,000), so this is a partial activity summary, not a complete balance reconciliation.
 - **Savings goal.** Set a target like `/economy goal set 10000 Equipment` and watch the progress. Nothing is reserved.
-- **XP cheques.** `/economy cheque 500 3` turns XP into three tradeable paper cheques of 500 each. Right-click redeems one; each cheque works exactly once, so copies are worthless.
+- **XP cheques.** `/economy cheque 500 3` turns XP into three tradeable paper cheques of 500 each. Sneak-right-click redeems one; each cheque works exactly once, so copies are worthless.
 - **XP banks.** Shared XP pots for a team, a town or a couple: `/economy bank` opens a dialog to create a bank, add members and deposit or withdraw. XP in a bank is safe when you die and stays off the leaderboard. Every booking is logged, and no XP is ever doubled or lost, even when the disk is full. Optionally available to other plugins through the Vault bank API.
 - **Standing orders.** Pay rent, wages or a subscription automatically: `/economy standing add Steve 500 1d` pays Steve 500 XP every day, even while you are offline. Your personal limits apply, failed runs are reported, and an order pauses after repeated failures. It never pays twice for the same date.
 - **Term deposits.** Lock XP for 1, 7 or 30 days with `/economy term` and get it back with interest (1 %, 5 %, 15 % by default), also while offline. Early withdrawal returns the XP without interest.
@@ -35,21 +35,21 @@ The optional client mod has separate version requirements. On servers without na
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server). See [compatibility checks](COMPATIBILITY.md).
-- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.65.0 or newer** (placeholders), also required for portable dialogs and automatic chat fallback.
+- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.65.0 or newer** enables the full economy, including placeholders, portable dialogs, and automatic chat fallback.
 - VaultUnlocked (registers as `Vault`). XPVaultEconomy serves both the legacy Vault economy API and Vault 2.
 
-Drop the jar into `plugins/` and start the server. An older Core is refused at startup with a console message.
+Drop the jar into `plugins/` alongside VaultUnlocked and start the server. Without Core 0.65.0 or newer, Lite mode lets Vault shops read, add, and spend whole XP points on an online player's XP bar. The console and joining operators receive a Lite mode notice. Install Core to enable offline accounts, commands, menus, settings, and rewards.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
 | `/money [player]`, `/bal` | Show your balance (another player's needs `xpeconomy.balance.others`) |
-| `/pay <player> <XP>` | Pay a player |
+| `/pay [player [XP]]` | Open the transfer form or preview a payment |
 | `/baltop [page]`, `/moneytop`, `/xptop` | Leaderboard |
 | `/economy` | Open the XP Account menu (`/economy web` for the web page) |
 | `/economy goal show\|set <XP> [label]\|clear\|notify on\|off` | Savings goal |
-| `/economy favorite list\|add\|remove <player>` | Saved payees |
+| `/economy favorite [list\|add <player>\|remove <payee>\|pay <payee> <XP>]` | Save payees or preview a payment to a saved player |
 | `/economy request <player> <XP> <reason>` | Ask a player for XP |
 | `/economy split <total> <player,player,…> <reason>` | Split a total across several players |
 | `/economy requests [list\|accept\|decline\|cancel <id>]` | Your requests; cancel your own open requests. Tab suggests incoming IDs for accept/decline and outgoing IDs for cancel |
@@ -60,12 +60,14 @@ Drop the jar into `plugins/` and start the server. An older Core is refused at s
 | `/economy statement summary [1\|7\|30]` | Private chat summary of retained incoming/outgoing XP and booking types; no dialog or file, default 7 days |
 | `/economy statement export [1\|7\|30]` | Export totals, booking-type breakdown and all retained personal bookings in that period |
 | `/economy privacy on\|off` | Hide your balance from others |
-| `/economy cheque <XP> [count]` | Issue up to 64 XP cheques; right-click a cheque to redeem it (`xpeconomy.cheque`) |
+| `/economy cheque [XP [count]]` | Preview and confirm up to 64 XP cheques; sneak-right-click a cheque to redeem it (`xpeconomy.cheque`) |
 | `/economy bank` | XP bank dialog (players); `list`, `info <bank>` |
 | `/economy bank create <name>` | Create a shared XP bank (3–16 letters, digits, `_`, `-`) |
 | `/economy bank deposit\|withdraw <bank> <XP>` | Move XP between you and a bank (owner and members) |
 | `/economy bank add\|remove <bank> <player>` | Manage members (owner) |
 | `/economy bank delete <bank>` | Close a bank after confirmation; its XP goes to the owner |
+| `/economy fund [list\|create\|cancel <id>]` | **Donation Goals** in XP Account. Browse, donate, create a goal or review cancellation (`xpeconomy.fund`) |
+| `/economy term [list\|open\|withdraw <id>]` | **Term Deposits** in XP Account. View, open or withdraw a deposit (`xpeconomy.term`) |
 | `/economy standing` | Standing order dialog (players); `list` shows them in chat with buttons |
 | `/economy standing add <player> <XP> <interval> [runs]` | New standing order, e.g. `12h`, `1d`, `1w`; runs `0` = until cancelled. Asks for confirmation; the first payment runs right away |
 | `/economy standing pause\|resume\|cancel <id>` | Change one of your orders (admins: any order) |
@@ -86,6 +88,8 @@ Aliases: `/xpeconomy`, `/xpeco`. German subcommands (`konto`, `guthaben`, `zahle
 | `xpeconomy.top` | everyone | Leaderboard |
 | `xpeconomy.cheque` | everyone | Issue and redeem XP cheques |
 | `xpeconomy.bank` | everyone | Create, use and manage XP banks |
+| `xpeconomy.fund` | everyone | Use Donation Goals in XP Account |
+| `xpeconomy.term` | everyone | Use Term Deposits in XP Account |
 | `xpeconomy.standing` | everyone | Create and manage standing orders |
 | `xpeconomy.balance.others` | OP | Look up other players' balances |
 | `xpeconomy.admin` | OP | `/economy admin`, server settings; includes all others |
@@ -93,7 +97,7 @@ Aliases: `/xpeconomy`, `/xpeco`. German subcommands (`konto`, `guthaben`, `zahle
 
 ## Configuration
 
-Admins can edit the whole `config.yml` in game with `/vadmin config XPVaultEconomy` (Core 0.27, permission `vystorm_core.config.xpvaulteconomy`). The common settings are also in `/vsettings` → Server → XP Economy. Saving works like `/economy admin reload`. `storage.*`, `sync.*` and `economy.maximum-balance` need a restart.
+Admins can edit the whole `config.yml` in game with `/vadmin config XPVaultEconomy` (Core 0.27, permission `vystorm_core.config.xpvaulteconomy`). The common settings are also in `/vsettings` → Server → XP Economy. Saving works like `/economy admin reload`. `storage.*` and `economy.maximum-balance` need a restart.
 
 ```yaml
 language: auto            # follow each player's client language, or a fixed code like en
@@ -127,16 +131,22 @@ standing-orders:
   pause-after-failures: 3  # 0 = never pause
 ```
 
-**Storage.** `yaml` (default) keeps balances in `plugins/XPVaultEconomy/data/balances.yml`. `mysql` uses Vystorm Core's shared database (credentials in Core's `database.shared`), so one balance follows the player across a network. If the database is unreachable the plugin disables itself rather than falling back to the file. Requests, limits, privacy, history, XP banks and standing orders always stay local to each server.
+**Storage.** `yaml` (default) keeps balances in `plugins/XPVaultEconomy/data/balances.yml`. `mysql` uses Vystorm Core's shared database (credentials in Core's `database.shared`). Use a separate table prefix per running economy server. Each server caches its wallet state. If the database is unreachable the plugin disables itself rather than falling back to the file. Requests, limits, privacy, history, XP banks and standing orders always stay local to each server.
+
+The setup wizard sets `economy.first-join-grant` (default 0), added once when importing a new player’s XP. `economy.starting-balance` separately seeds accounts created through Vault before login.
+
+Before changing storage, run `/economy admin migration` to inventory saved local wallets and verify a byte-for-byte backup under `migration-backups/`. It reports each file’s account count and total XP.
 
 Data from version 1.7.0 and older (files in the plugin folder, the old own MySQL table) is not imported automatically.
 
-**Statements.** No additional configuration or migration is needed. `history.max-entries` (default 2,000, 500 to 20,000) sets how many bookings the server keeps for history and statements; with shop or job plugins 2,000 can cover less than a day. Statements read `data/transaction-history.json`, including after a restart, and cover rolling 24-hour periods with UTC timestamps. Vanilla XP changes and entries no longer retained by the journal are absent; unsaved entries can be lost in a crash. Incoming/outgoing totals include recorded bank transfers and balance adjustments and are not necessarily earnings/spending. CSV files are saved locally as `exports/<uuid>-statement-<days>d.csv`; the next export for the same player and period replaces that file. Ask an administrator for it. The dialog exports the exact snapshot it displays; the command takes a fresh snapshot. German `/economy auszug` and Chinese `/economy 账单` work too.
+Staff can inspect interrupted requests with `/economy admin review`. It lists linked retained journal rows for requests made with this version. After verifying the payment independently, use `/economy admin review <id> paid|unpaid` to settle the request and its linked limit reservation. This records the decision without transferring XP. Older requests can lack a reservation link.
+
+**Statements.** No additional configuration or migration is needed. `history.max-entries` (default 2,000, 500 to 20,000) sets how many bookings the server keeps for history and statements; with shop or job plugins 2,000 can cover less than a day. Statements read `data/transaction-history.json`, including after a restart, and cover rolling 24-hour periods with UTC timestamps. Vanilla XP changes and entries no longer retained by the journal are absent; unsaved entries can be lost in a crash. Incoming/outgoing totals include recorded bank transfers and balance adjustments and are not necessarily earnings/spending. CSV files are saved locally as `exports/<uuid>-statement-<days>d.csv`; that path contains the latest export. Each export also gets a distinct filename in `exports/snapshots`. Later exports clean up snapshots older than seven days. Ask an administrator for it. The dialog exports the exact snapshot it displays; the command takes a fresh snapshot. German `/economy auszug` and Chinese `/economy 账单` work too.
 
 ## Switches
 
 Every feature has an on/off switch in `config.yml`, all on by default. They are listed in Core's `/vadmin features`
-and apply at once, except `tutorial.enabled` (restart). A switched-off feature answers "This feature is switched off on
+and apply at once. A switched-off feature answers "This feature is switched off on
 this server.", its subcommands disappear from help and tab completion, its buttons leave the menus and its
 placeholders are empty. No switch takes or deletes XP: banks, requests, standing orders, deposits, donation goals and
 cheques stay stored. Term deposits are still paid back when their term ends, donation goals are still paid out or
@@ -152,6 +162,7 @@ refunded, and issued cheques can still be redeemed while their switch is off.
 | `privacy.enabled` | Hiding the own balance (off: every balance is visible, the choices stay stored) |
 | `savings-goal.enabled` | Savings goal |
 | `cheques.enabled` | Issuing XP cheques |
+| `banks.accept-deposits` | Allow new banks and deposits. Turn off while banks are enabled to allow withdrawals during shutdown. |
 | `banks.enabled`, `standing-orders.enabled`, `term-deposits.enabled`, `funds.enabled` | XP banks, standing orders, term deposits, donation goals |
 | `top.enabled` | Leaderboard |
 | `rankings.enabled` | The ranking `xpvault:balance` for boards and placeholders (needs `top.enabled`; see [Rankings](#rankings)) |
@@ -159,7 +170,7 @@ refunded, and issued cheques can still be redeemed while their switch is off.
 | `economy.away-summary` | Away summary |
 | `player-menu.enabled` | Entries in Core's player menu |
 | `web.enabled` | XP Account web page |
-| `tutorial.enabled` | Tutorial in `/vmenu` (restart) |
+| `tutorial.enabled` | Tutorial in `/vmenu` |
 
 XP as the Vault currency, `/money` and the admin tools have no switch: they are the plugin itself.
 
@@ -229,7 +240,7 @@ Changes: [CHANGELOG.md](CHANGELOG.md).
 
 Extend the existing shared XP banks into configurable group treasuries. `/economy bank policy <bank> <member> <deposit:on/off> <withdraw:on/off> <single-XP> <daily-XP>` sets independent deposit and withdrawal rights plus single-payment and daily withdrawal limits for an existing member. The bank dialog exposes the same policy editor. Values are whole XP from 0 to 2147483647; zero is a zero allowance, not unlimited. UTC midnight resets daily usage. Owners and `xpeconomy.admin` retain full access; unchanged legacy members retain their existing access.
 
-Policy changes, daily usage, balances and pending player bookings use the existing atomic `data/banks.json` write and economy transaction lock. Policy write failures retain the old policy; failed money commits restore the player's booking and do not consume daily allowance. Removing and re-adding a member does not erase same-day spending. Existing bank files load without conversion. Do not downgrade a server relying on the new restrictions to an older version that ignores these new fields.
+Policy changes, daily usage, balances and pending player bookings use the existing atomic `data/banks.json` write and economy transaction lock. Policy write failures retain the old policy; failed money commits restore the player's booking and do not consume daily allowance. Removing and re-adding a member does not erase same-day spending. Existing bank files load without conversion. Administrators can use `/economy bank history <name>@closed` for archived histories, including after the name has been reused. Do not downgrade a server relying on the new restrictions to an older version that ignores these new fields.
 
 `/economy bank history <bank> [page]` and the bank's history button expose the latest 500 durable bank records, including actor, time, balance changes and policy details. History survives restarts while the bank exists; explicitly deleting a bank removes its account history. The existing trusted Vault bank API has no acting-player identity, so player-specific limits apply to player commands/dialogs, not arbitrary privileged plugin API calls. All new interface/help text is provided in seven bundled languages.
 

@@ -52,12 +52,12 @@ final class EconomyClient implements Listener {
         this.core = core;
         this.plugin = plugin;
         this.lang = lang;
-        this.ui = core.web().clientUi().of(plugin);
+        this.ui = core.web().clientUi().of(plugin.owner());
     }
 
     /** Settings key of the personal HUD section (for {@code Ui.Button.openSettings}). */
     String settingsKey() {
-        return plugin.getName().toLowerCase(java.util.Locale.ROOT) + ":" + SECTION;
+        return plugin.owner().getName().toLowerCase(java.util.Locale.ROOT) + ":" + SECTION;
     }
 
     /** This player's client draws the 0.9.0 elements (countdown label placeholders). */
@@ -66,14 +66,22 @@ final class EconomyClient implements Listener {
     }
 
     void start(TaskGroup timers) {
-        Bukkit.getPluginManager().registerEvents(this, plugin);
+        Bukkit.getPluginManager().registerEvents(this, plugin.owner());
         timers.timer(20L, 20L, this::tick);
     }
 
     /** Personal on/off switch for the HUD box (stored in the player's data through Core {@code PlayerPrefs}). */
     SettingsSection settingsSection() {
+        var modes = new java.util.LinkedHashMap<String, String>();
+        modes.put("each", lang.ref("client.each"));
+        modes.put("summary", lang.ref("client.summary"));
+        modes.put("silent", lang.ref("client.silent"));
         return SettingsSection.player(SECTION, lang.ref("client.settings-title"), lang.ref("client.settings-description"),
-                List.of(core.settings().prefs().toggle(plugin, PREF_HUD, lang.ref("client.hud"), lang.ref("client.hud-description"), true)));
+                List.of(core.settings().prefs().toggle(plugin.owner(), PREF_HUD, lang.ref("client.hud"), lang.ref("client.hud-description"), true),
+                        core.settings().prefs().choice(plugin.owner(), "reward-notices", lang.ref("client.notices"),
+                                lang.ref("client.notices"), modes, "each"),
+                        core.settings().prefs().toggle(plugin.owner(), "payment-toast", lang.ref("client.payment-popups"),
+                                lang.ref("client.payment-popups"), false)));
     }
 
     // ---- HUD ----
@@ -137,7 +145,7 @@ final class EconomyClient implements Listener {
 
     private boolean wantsHud(Player player) {
         return player.isOnline() && player.hasPermission("xpeconomy.balance") && ui.available(player, ClientServices.CAP_HUD)
-                && core.settings().prefs().bool(plugin, player, PREF_HUD, true);
+                && core.settings().prefs().bool(plugin.owner(), player, PREF_HUD, true);
     }
 
     private ClientElement.Panel hud(Player player, RewardView reward, String language, boolean bar) {
@@ -145,6 +153,8 @@ final class EconomyClient implements Listener {
         String rewardLine = switch (reward.state()) {
             case "active" -> bar ? null : lang.plain(language, "client.hud-reward-active",
                     "next_xp", XPVaultEconomy.formatReward(language, reward.nextXp()), "seconds", reward.remainingSeconds());
+            case "area" -> lang.plain(language, "reward.status-area");
+            case "full" -> lang.plain(language, "reward.status-full");
             case "afk" -> lang.plain(language, "reward.status-afk", "streak", reward.streak());
             case "disabled" -> null;
             default -> lang.plain(language, "client.hud-reward-none");
@@ -178,11 +188,11 @@ final class EconomyClient implements Listener {
     }
 
     /** Online-bonus payout as a toast; {@code false} = show the vanilla message. */
-    boolean rewardToast(Player player, long paid, long streak, String nextXp) {
+    boolean rewardToast(Player player, long paid, long streak, String nextXp, String customText) {
         if (!toasts(player)) return false;
         String language = lang.language(player);
         return ui.toast(player, rewardToast(lang.plain(language, "client.reward-title", "xp", paid),
-                lang.plain(language, "client.reward-text", "streak", streak, "next_xp", nextXp)));
+                customText != null ? customText : lang.plain(language, "client.reward-text", "streak", streak, "next_xp", nextXp)));
     }
 
     static ClientElement.Toast rewardToast(String title, String text) {

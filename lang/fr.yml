@@ -27,7 +27,7 @@ goal:
   notify-off-short: désactivé
   reached: '<green>Objectif d''économie atteint : {label} ({target}).'
 favorite:
-  usage: <yellow>Utilisation /economy favorite [list|add <player>|remove <player>]. Jusqu'à 20 Bénéficiaires.
+  usage: <yellow>Utilisation /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Jusqu'à 20 Bénéficiaires.
   empty: <gray>Vous n'avez pas de bénéficiaires sauvés. Ajouter un avec /economy favorite add <player>.
   header: '<gold>Bénéficiaires sauvés :'
   entry: <yellow>{index}. {name}
@@ -42,7 +42,7 @@ button:
   account: Compte
   account-hover: 'Cliquez sur : ouvrez votre compte XP'
   pay: Paiement
-  pay-hover: 'Cliquez sur : préparer /pay <player> <XP points>'
+  pay-hover: 'Cliquez sur : préparer /pay [player [XP points]]'
   pay-usage-hover: 'Cliquez sur : préparer la commande'
   fix: Correction
   fix-hover: 'Cliquez sur : préparez à nouveau la commande'
@@ -56,6 +56,9 @@ balance:
   console-usage: '<red>Console: /economy balance <player>'
   line: <gold>{player} a {amount}.
 reward:
+  preview: "Avec un solde initial nul et sans interruption : {hour} après une heure, {eight} après huit heures."
+  status-full: "Portefeuille plein. Dépensez des XP pour reprendre le bonus."
+  status-area: "Bonus suspendu dans cette zone."
   status-afk: Bonus en ligne interrompu en raison de l'inactivité. Streak {streak} est conservé; l'activité reprend la comptabilité
     d'exercice.
   notification: '<green>Prime en ligne: +{xp} XP - Oui. {streak} Prochain paiement : {next_xp} XP'
@@ -76,7 +79,7 @@ top:
   page-hover: 'Cliquez sur : page {page}'
   dialog-title: XP tableau de bord – page {page}/{pages}
 pay:
-  usage: '<red>Utilisation: /pay <player> <XP points> '
+  usage: '<red>Utilisation: /pay [player [XP points]] '
   self: Vous ne pouvez pas vous payer XP.
   bad-amount: Le montant doit être un nombre entier positif (e.g). • 500, 2.5k ou 1m).
   sent: <green>A payé {amount} à {player}.
@@ -88,7 +91,10 @@ error:
   maximum-exceeded: Solde maximal dépassé XP
   out-of-range: Montant en dehors de la fourchette autorisée
 admin:
-  reloaded: <green>XPVaultEconomy réglages rechargés (stockage, intervalles de synchronisation et limite d'équilibre nécessitent
+  migration-failed: "La sauvegarde n’a pas pu être vérifiée. Consultez le journal."
+  migration-preview: "Comptes enregistrés : {accounts}, total {xp} XP. Sauvegarde vérifiée : migration-backups/{backup}."
+  migration-empty: "Aucun fichier local de comptes."
+  reloaded: <green>XPVaultEconomy réglages rechargés (stockage et limite d'équilibre nécessitent
     un redémarrage).
   info: '<gold>XPVaultEconomy: {accounts} comptes, stockage {storage}.'
   unknown-player: <red>Ce joueur n'est pas encore connu du serveur.
@@ -168,6 +174,10 @@ transfer:
   confirm: Confirmer
   done: <green>A payé {amount} à {player}.
 settings:
+  first-join-grant-description: "XP ajoutés à l’expérience importée lors de la première connexion."
+  first-join-grant: "Prime de première connexion"
+  cheque-server-description: "Nom imprimé sur les chèques. Vide : message du serveur."
+  cheque-server: "Serveur émetteur"
   banks-enabled: XP banques
   banks-enabled-description: Partage XP banques (/economy bank); XP à l'intérieur est à l'abri de la mort et pas dans /baltop
   banks-max: Banques par joueur
@@ -191,7 +201,7 @@ settings:
   afk-description: Indépendamment de la grâce de reconnect; permettre un jeu tranquille avec un temps d'arrêt généreux ou
     0.
   section: XP Économie
-  section-description: Solde de départ, monnaie, bonus en ligne et classement. Stockage, intervalles de synchronisation et
+  section-description: Solde de départ, monnaie, bonus en ligne et classement. Stockage et
     limite d'équilibre seulement en config.yml (redémarrage).
   starting-balance: Solde de départ
   starting-balance-description: XP pour les comptes créés avant la première adhésion du joueur (le réel XP du joueur est ajouté
@@ -314,6 +324,12 @@ web:
       settings-open: Ouvrir les paramètres
       settings-game: 'En jeu: /vsettings → Serveur → XP Économie'
 client:
+  summary-paid: "Total des bonus en ligne : {amount}."
+  payment-popups: "Afficher les paiements reçus en notification"
+  notices: "Notifications de bonus en ligne"
+  silent: "Silencieux"
+  summary: "Résumé toutes les 15 minutes"
+  each: "Chaque versement"
   settings-title: XP affichage de compte
   settings-description: Affichages natifs du mod client Vystorm (seulement avec le mod).
   hud: Solde des HUD
@@ -387,6 +403,14 @@ privacy:
   enabled: Votre compte est maintenant caché des classements publics et des requêtes d'équilibre des joueurs.
   disabled: Votre compte peut être affiché à nouveau publiquement.
 requests:
+  inbox-full: "Le destinataire a déjà 20 demandes ouvertes."
+  resolved: "Demande {id} marquée {result}."
+  evidence: "{id} : {payer} → {payee}, {amount} XP. Écritures correspondantes : {rows}."
+  queue: "Demandes à vérifier : {count}."
+  review-title: "Résoudre la demande"
+  server-capacity: "Le serveur a atteint sa limite de demandes actives."
+  retry: "Vous pouvez réessayer avant l’expiration de la demande."
+  join: "Vous avez {count} demandes ouvertes. La première expire dans {time}. Voir /economy requests."
   cancel: '[Cancel]'
   cancelled: Demande annulée. No XP a déménagé.
   created: Création de {count} demandes pour un total de {amount}. Le n° XP a encore déménagé.
@@ -405,7 +429,7 @@ requests:
   review: Le résultat du paiement doit être examiné par un administrateur. Ne pas envoyer un autre paiement avant qu'il ait
     été vérifié.
   dialog-title: Demande XP de {player}
-  dialog-intro: '{player} reçoit une demande et la confirme avant tout déménagement XP. Il expire après 24 heures.'
+  dialog-intro: 'La demande expire après 24 heures. {player} doit la confirmer avant tout transfert d’XP.'
   dialog-purpose: Objet
   dialog-send: Envoyer la demande
   state:
@@ -436,8 +460,7 @@ history:
     ne sont pas inclus; les entrées récentes peuvent être perdues dans un crash avant la prochaine sauvegarde.
   empty: Aucune réservation enregistrée pour votre compte.
   row: '{time} · {cause}: {delta} XP → {balance} XP · ID {id}'
-  exported: Vos dernières 100 entrées conservées sont enregistrées dans le dossier des exportations du plugin sous {file}.
-    Demandez à un administrateur le fichier. Une nouvelle exportation remplace votre exportation précédente.
+  exported: "Instantané enregistré dans exports/{file}. Demandez le fichier à un administrateur."
   unavailable: L'historique de réservation n'a pas pu être lu ou enregistré. Votre solde est géré séparément.
   usage: Utilisation /economy history ou /economy history export.
   cause:
@@ -453,19 +476,19 @@ config-editor:
   storage-yaml: Fichier local
   storage-mysql: MySQL (base de données partagée Vystorm)
 cheque:
-  usage: '<yellow>Utilisation /economy cheque <XP> [count]: problèmes XP chèques (count 1 to 64). Faites un clic droit sur
-    un chèque pour le racheter.'
+  origin: "À encaisser sur le serveur émetteur : {server}"
+  room: "Votre inventaire peut accueillir {count} chèques."
+  usage: "/economy cheque [XP] [1–64]. Accroupissez-vous et faites un clic droit pour encaisser le chèque."
   insufficient: <red>Vous avez besoin de {amount} pour ça.
   no-space: <red>Gratuit {count} fentes d'inventaire d'abord.
-  issued: <green>Émis {count} XP chèque(s) de {amount} chacun ({total} au total). Donnez-les, vendez-les ou entreposez-les
-    dans des coffres ; le clic droit en rachète un.
+  issued: "<green>{count} × {amount} ({total}). Accroupissez-vous et faites un clic droit pour encaisser le chèque."
   redeemed: <green>Reçu un chèque pour {amount} (délivré par {player}).
   invalid: <red>Ce chèque est invalide ou a déjà été remboursé.
   full: <red>Votre solde de XP est trop plein pour ce chèque. Ça reste valide.
   unavailable: <red>Les chèques ne sont pas disponibles. Un administrateur doit vérifier le journal du serveur.
   item-name: XP chèque · {amount}
   item-issuer: Émis par {player}
-  item-hint: Faites un clic droit pour échanger
+  item-hint: "Accroupissez-vous et faites un clic droit pour encaisser le chèque"
   admin-info: '<gray>Encours de XP chèques : {count} d''une valeur totale de {amount}.'
 playermenu:
   standing: <aqua>Ordre permanent à {player}
@@ -475,7 +498,7 @@ playermenu:
   pay: <green>Paiement {player}
   pay-lore: '<gray>Votre solde: {amount}'
   request: <yellow>Demande XP de {player}
-  request-lore: <gray>Ils confirment avant tout déménagement XP
+  request-lore: <gray>Le destinataire confirme la demande avant tout transfert d’XP.
   history: <gold>Historique des réservations de {player}
   history-lore: '<gray>Solde: {amount} · dernières 10 réservations en chat'
 bank:
@@ -544,6 +567,11 @@ bank:
     single-limit: "Le retrait dépasse votre limite par opération."
     daily-limit: "Le retrait dépasse votre limite quotidienne restante."
 fund:
+  digest: "{title} a reçu {amount} de dons."
+  waiting: "Versement en attente"
+  refunding: "Remboursements en attente"
+  refund-wait: "Libérez {space} XP pour votre remboursement de {title}."
+  awaiting: "Versement en attente. Libérez {space} XP pour {title}."
   title: "🎯 Objectifs de dons"
   close: "Fermer"
   intro: "Collectez de l’XP ensemble : si l’objectif est atteint, le créateur la reçoit ; si le délai passe avant, chacun est remboursé."
@@ -584,6 +612,7 @@ fund:
     closed: "<red>Cet objectif est terminé."
     storage: "<red>Les objectifs sont bloqués : leur fichier n’a pas pu être lu ou enregistré. Préviens un admin."
 term:
+  instalment: "Versement partiel du dépôt nº {id}. Reste : {remaining} XP."
   title: "🏦 Dépôts à terme"
   close: "Fermer"
   intro: "Bloque de l’XP pour une durée fixe et récupère-la avec intérêts à la fin – même hors ligne. Un retrait anticipé rend l’XP sans intérêts."
@@ -617,6 +646,10 @@ term:
     full: "<red>Ton solde est au maximum ; le versement doit attendre."
     early: "<red>Le retrait anticipé est désactivé sur ce serveur."
 standing:
+  missed-summary: "Paiements manqués : {count} (du {first} au {last}). Ordres suspendus : {pauses}. Voir /economy standing."
+  edit-preview: "Verser {amount} XP à {player} à partir du {date}, toutes les {interval}."
+  edit: "Modifier nº {id}"
+  cancel-preview: "Annuler le versement de {amount} XP à {player} ? Prochaine échéance : {date}."
   disabled: <red>Les commandes permanentes sont désactivées sur ce serveur.
   usage: <yellow>Utilisation /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID].
     Intervalle comme 12h, 1d ou 1w; parcours 0 = jusqu'à annulation.
@@ -689,7 +722,7 @@ commands:
   pay:
     description: Payer un joueur avec XP points
     aliases: []
-    usage: PLAYER XP
+    usage: "[PLAYER [XP]]"
   baltop:
     description: XP tableau de bord de tous les comptes
     aliases: []
@@ -767,7 +800,7 @@ commands:
         name: pay
         aliases: []
         description: Payer un joueur avec XP points
-        usage: PLAYER XP
+        usage: "[PLAYER [XP]]"
       favorite:
         name: favorite
         aliases: []
@@ -791,7 +824,7 @@ commands:
             name: pay
             aliases: []
             description: Payer un bénéficiaire préféré
-            usage: ID XP
+            usage: "BÉNÉFICIAIRE XP"
       request:
         name: request
         aliases: []
@@ -840,7 +873,7 @@ commands:
         name: cheque
         aliases: []
         description: Rédigez XP chèques sur votre solde
-        usage: XP [COUNT]
+        usage: "[XP [COUNT]]"
       bank:
         name: bank
         aliases: []
@@ -983,6 +1016,15 @@ commands:
             aliases: []
             description: Définit l'équilibre d'un joueur
             usage: PLAYER XP
+          migration:
+            name: migration
+            aliases: []
+            description: Vérifier les comptes et les sauvegardes
+          review:
+            name: review
+            aliases: []
+            description: Examiner les demandes interrompues
+            usage: "[ID paid|unpaid]"
           history:
             name: history
             aliases: []
@@ -997,6 +1039,7 @@ commands:
             aliases: []
             description: Recharger les fichiers de configuration et de langue
 statement:
+  earliest: "Première écriture conservée : {date}."
   title: État XP
   close: Fermer
   scope: 'Seulement les réservations d''économie conservées : la revue conserve {max} entrées sur ce serveur. Les entrées
@@ -1009,14 +1052,14 @@ statement:
   days: Les {days} derniers jours
   export: Exporter cet instantané
   back: Retour au compte
-  exported: Déclaration enregistrée sous {file} dans le dossier des exportations du plugin. Demandez à un administrateur le
-    fichier. Remplace votre déclaration précédente pour cette période.
+  exported: "Instantané enregistré dans exports/{file}. Demandez le fichier à un administrateur."
   usage: 'Utilisation /economy statement [1|7|30], /economy statement summary [1|7|30] ou /economy statement export [1|7|30].
     Par défaut: 7 jours.'
   summary-scope: 'Les {days} derniers jours: réservation économique réservée (journal du serveur: {max} entrées). Les réservations
     plus anciennes et la vanille XP changements peuvent être absents; ce n''est pas votre équilibre.'
 
 treasury:
+  allowance: "Dépôt : {deposit}. Retrait : {withdraw}. {single} XP par retrait, reste {remaining} XP jusqu’à 00:00 UTC."
   title: "Droits de trésorerie"
   intro: "Définissez les droits de dépôt et retrait des membres. Limites quotidiennes à minuit UTC ; propriétaires et administrateurs gardent leur accès complet."
   single: "Maximum par retrait (XP)"
@@ -1038,6 +1081,7 @@ treasury:
 feature-off: "<red>Cette fonctionnalité est désactivée sur ce serveur."
 feature-needs: "<red>Cela nécessite « {name} » ({switch}), qui est désactivé sur ce serveur."
 switch-names:
+  bank-deposits: "Dépôts et nouvelles banques"
   online-rewards: "Bonus en ligne"
   reward-notifications: "Avis de bonus"
   reward-status: "État du bonus sous /money"
@@ -1062,6 +1106,7 @@ switch-names:
   web: "Page web"
   tutorial: "Tutoriel"
 switches:
+  bank-deposits: "Désactivez pour autoriser uniquement les retraits. Encours : /economy admin info."
   online-rewards: "Bonus de présence : des XP pour le temps en ligne"
   reward-notifications: "Un message à chaque versement du bonus"
   reward-status: "État du bonus de présence sous /money"
@@ -1084,7 +1129,7 @@ switches:
   away-summary: "Résumé des paiements reçus hors ligne"
   player-menu: "Entrées du menu joueur"
   web: "Page web Compte XP"
-  tutorial: "Tutoriel dans le menu principal (redémarrage nécessaire)"
+  tutorial: "Tutoriel dans le menu principal"
 placeholder:
   balance: "Solde XP du joueur (nombre)"
   balance_formatted: "Solde XP avec séparateurs et nom de la monnaie"
@@ -1103,3 +1148,26 @@ rankings:
   balance:
     label: "Joueurs les plus riches"
     description: "Solde d'XP ; les joueurs qui masquent leur solde n'apparaissent pas"
+
+qol:
+  settings: "Paramètres de paiement"
+  cheques: "Émettre des chèques"
+  each: "XP par chèque"
+  count: "Nombre de chèques"
+  preview: "Aperçu"
+  cheque-preview: "{count} × {amount} XP. Débiter {total} XP ?"
+  admin-preview: "Solde de {player} : {before} XP → {after} XP"
+  split: "Partager une facture"
+  total: "Total de la facture (XP)"
+  players: "Choisir les payeurs"
+  remaining: "Disponible aujourd’hui : {amount}"
+  block-name: "Nom du joueur"
+  search: "Chercher les joueurs bloqués"
+  block: "Bloquer le joueur"
+  unblock: "Débloquer {player}"
+  refund: "Annuler « {title} » et rembourser {amount} à {count} donateurs ?"
+  keep: "Conserver l’objectif"
+  cancel: "Confirmer l’annulation"
+  single: "Maximum par paiement (XP)"
+  save-limits: "Enregistrer les plafonds"
+  payer-names: "Payeurs (noms séparés par des virgules)"

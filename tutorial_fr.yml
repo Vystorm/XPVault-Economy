@@ -4,7 +4,7 @@ permission: xpeconomy.balance
 pages:
 - title: XP comme argent
   text: |
-    XPVaultEconomy tourne réel Minecraft XP points dans Vault argent: 1 unité de monnaie est 1 XP point. Pendant que vous êtes en ligne, votre équilibre est synchronisé avec votre barre d'expérience à chaque seconde et sauvegardé en permanence.
+    Votre portefeuille suit votre barre d’expérience. Mourir peut vous faire perdre des XP. Si les banques sont activées, /economy bank deposit Savings 100 protège 100 XP dans votre banque nommée Savings.
 
     1. Recueillir ou perdre XP comme d'habitude.
     2. Ouvrez votre compte dans le menu Vystorm: /vmenu → Économie → XP Compte (or /economy). Dans le chat: /money, /bal ou /economy balance.

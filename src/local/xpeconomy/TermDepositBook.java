@@ -20,9 +20,13 @@ final class TermDepositBook {
     static final long DAY = 24L * 60 * 60 * 1000;
 
     /** {@code rateBasisPoints}: interest for the whole term in 1/100 percent (500 = 5 %). */
-    record Deposit(int id, UUID owner, long amount, int rateBasisPoints, long opened, long matures) {
+    record Deposit(int id, UUID owner, long amount, int rateBasisPoints, long opened, long matures, Long agreedInterest, long paid) {
+        Deposit(int id, UUID owner, long amount, int rateBasisPoints, long opened, long matures) {
+            this(id, owner, amount, rateBasisPoints, opened, matures, null, 0);
+        }
         /** Interest at maturity, rounded down, at most {@code cap} (0 = no cap). */
         long interest(long cap) {
+            if (agreedInterest != null) return agreedInterest;
             long raw = amount * rateBasisPoints / 10_000; // amount <= Integer.MAX_VALUE, rate <= 100_000: no overflow
             return cap > 0 ? Math.min(cap, raw) : raw;
         }
@@ -60,7 +64,8 @@ final class TermDepositBook {
             Set<Integer> ids = new HashSet<>();
             for (Deposit d : loaded.deposits)
                 if (d == null || d.owner() == null || d.amount() <= 0 || d.amount() > Integer.MAX_VALUE || d.rateBasisPoints() < 0
-                        || d.rateBasisPoints() > 100_000 || d.matures() < d.opened() || d.id() < 1 || d.id() >= loaded.nextId || !ids.add(d.id()))
+                        || (d.agreedInterest() != null && (d.agreedInterest() < 0 || d.agreedInterest() > d.amount() * d.rateBasisPoints() / 10_000))
+                        || d.rateBasisPoints() > 100_000 || d.matures() < d.opened() || d.paid() < 0 || d.paid() >= d.amount() + d.interest(0) || d.id() < 1 || d.id() >= loaded.nextId || !ids.add(d.id()))
                     throw new IOException("deposit");
             if (loaded.pending == null) loaded.pending = new ArrayList<>();
             if (loaded.pending.size() > PendingBookings.MAX || loaded.pending.stream().anyMatch(i -> i == null || !i.valid())) throw new IOException("pending");
@@ -88,11 +93,18 @@ final class TermDepositBook {
      */
     synchronized Deposit open(UUID owner, long amount, int rateBasisPoints, long termMillis, long now, int maxPerPlayer,
                               PendingBookings.Intent intent) throws IOException {
+        return open(owner, amount, rateBasisPoints, termMillis, now, maxPerPlayer, 0, intent);
+    }
+
+    synchronized Deposit open(UUID owner, long amount, int rateBasisPoints, long termMillis, long now, int maxPerPlayer,
+                              long cap, PendingBookings.Intent intent) throws IOException {
         requireReady();
         if (amount <= 0 || amount > Integer.MAX_VALUE || rateBasisPoints < 0 || rateBasisPoints > 100_000 || termMillis <= 0) throw new IOException("invalid");
         if (state.deposits.size() >= CAPACITY || of(owner).size() >= Math.max(0, maxPerPlayer)) throw new IOException("capacity");
         State next = copy();
-        Deposit deposit = new Deposit(next.nextId++, owner, amount, rateBasisPoints, now, now + termMillis);
+        long interest = amount * rateBasisPoints / 10_000;
+        Deposit deposit = new Deposit(next.nextId++, owner, amount, rateBasisPoints, now, now + termMillis,
+                cap > 0 ? Math.min(cap, interest) : interest, 0);
         next.deposits.add(deposit);
         save(next, intent);
         return deposit;
@@ -110,6 +122,17 @@ final class TermDepositBook {
         next.deposits.removeIf(d -> d.id() == id);
         save(next, intent);
         return deposit;
+    }
+
+    synchronized void instalment(Deposit deposit, long interest, long paid, PendingBookings.Intent intent) throws IOException {
+        requireReady();
+        if (!get(deposit.id()).filter(deposit::equals).isPresent() || paid <= 0
+                || paid >= deposit.amount() + interest - deposit.paid()) throw new IOException("invalid");
+        var updated = new Deposit(deposit.id(), deposit.owner(), deposit.amount(), deposit.rateBasisPoints(),
+                deposit.opened(), deposit.matures(), interest, deposit.paid() + paid);
+        State next = copy();
+        next.deposits.replaceAll(d -> d.id() == deposit.id() ? updated : d);
+        save(next, intent);
     }
 
     private void requireReady() throws IOException { if (!readable) throw new IOException("storage"); }
@@ -154,7 +177,7 @@ final class TermDepositBook {
         List<Term> out = new ArrayList<>();
         if (raw != null) for (String entry : raw) {
             if (entry == null) continue;
-            String[] parts = entry.trim().split(":");
+            String[] parts = entry.trim().split(":", -1);
             if (parts.length != 2) continue;
             try {
                 int days = Integer.parseInt(parts[0].trim());

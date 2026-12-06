@@ -36,6 +36,8 @@ final class StatementCommands {
         if (args.length > offset + 1 || days == null) { lang.send(player, "statement.usage"); return true; }
         if (history == null || !history.readable()) { lang.send(player, "history.unavailable"); return true; }
         AccountStatement statement = history.statement(player.getUniqueId(), days, System.currentTimeMillis());
+        history.earliestWhenFull().stream().filter(first -> first > statement.from()).forEach(first ->
+                lang.send(player, "statement.earliest", "date", Instant.ofEpochMilli(first)));
         if (export) export(player, statement); else if (summary) summary(player, statement); else open(player, statement);
         return true;
     }
@@ -66,8 +68,8 @@ final class StatementCommands {
                 (p, response) -> command(p, new String[] {String.valueOf(days)})));
         buttons.add(new DialogButton(lang.component(player, "statement.export"), (p, response) -> export(p, statement)));
         buttons.add(new DialogButton(lang.component(player, "statement.back"), (p, response) -> plugin.openAccount(p)));
-        core.dialogs().open(plugin, player, new DialogRequest(lang.component(player, "statement.title"), body, List.of(), buttons,
-                p -> p.isOnline() && plugin.isEnabled() && p.hasPermission("xpeconomy.balance"), () -> {},
+        core.dialogs().open(plugin.owner(), player, new DialogRequest(lang.component(player, "statement.title"), body, List.of(), buttons,
+                p -> p.isOnline() && plugin.owner().isEnabled() && p.hasPermission("xpeconomy.balance"), () -> {},
                 lang.plain(player, "statement.close"), 2));
     }
 
@@ -75,8 +77,8 @@ final class StatementCommands {
         if (!player.hasPermission("xpeconomy.balance")) { lang.send(player, "common.no-permission"); return; }
         if (!player.getUniqueId().equals(statement.account())) return;
         try {
-            var file = statement.export(files, plugin.getDataFolder().toPath().resolve("exports"));
-            lang.send(player, "statement.exported", "file", file.getFileName().toString());
+            var file = statement.export(files, plugin.owner().getDataFolder().toPath().resolve("exports"));
+            lang.send(player, "statement.exported", "file", "snapshots/" + file.getFileName());
         } catch (IOException failure) { lang.send(player, "history.unavailable"); }
     }
 }

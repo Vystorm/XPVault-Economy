@@ -71,7 +71,7 @@ final class EconomyWeb {
     }
 
     void register() {
-        core.web().register(plugin, WebModule.builder(MODULE, lang.ref("web.module.title"))
+        core.web().register(plugin.owner(), WebModule.builder(MODULE, lang.ref("web.module.title"))
                 .description(lang.ref("web.module.description"))
                 .permission("xpeconomy.balance")
                 .snapshot(context -> Map.of("account", context.sync(() -> account(context.playerId()))))
@@ -88,7 +88,7 @@ final class EconomyWeb {
 
     void unregister() {
         try {
-            core.web().unregister(plugin, MODULE);
+            core.web().unregister(plugin.owner(), MODULE);
         } catch (RuntimeException ignored) {
             // Core cleans up on disable anyway.
         }

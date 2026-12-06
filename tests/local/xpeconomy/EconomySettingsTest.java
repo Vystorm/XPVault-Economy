@@ -5,6 +5,12 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class EconomySettingsTest {
+    @Test void grandfatheredBalanceCanOnlyDecreaseAboveTheCap() {
+        assertEquals(500, XPVaultEconomy.limitBalance(510, 500, 300));
+        assertEquals(470, XPVaultEconomy.limitBalance(470, 500, 300));
+        assertEquals(300, XPVaultEconomy.limitBalance(510, 290, 300));
+    }
+
     @Test void defaultsMatchShippedBehaviour() {
         var settings = EconomySettings.read(new YamlConfiguration(), 2_000_000_000L);
         assertEquals(0L, settings.startingBalance());
@@ -93,6 +99,8 @@ class EconomySettingsTest {
     }
 
     @Test void transferAmountsMustBePositiveWholeNumbers() {
+        assertEquals(2500L, EconomySettings.parseTransferAmount("2.5k", 10000));
+        assertEquals(1000L, EconomySettings.parseTransferAmount("1,000", 10000));
         assertEquals(250L, EconomySettings.parseTransferAmount(" 250 ", 1_000_000L));
         assertEquals(1_234L, EconomySettings.parseTransferAmount("1.234", 1_000_000L));
         assertNull(EconomySettings.parseTransferAmount("2.5", 1_000_000L));

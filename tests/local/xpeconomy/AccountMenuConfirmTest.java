@@ -23,6 +23,7 @@ import org.mockito.ArgumentCaptor;
 /** The /pay confirm dialog stays as opened: a balance change (online bonus) must not swallow the Confirm click. */
 class AccountMenuConfirmTest {
     private XPVaultEconomy plugin;
+    private final org.bukkit.plugin.java.JavaPlugin owner = mock(org.bukkit.plugin.java.JavaPlugin.class);
     private API core;
     private Player player;
     private OfflinePlayer target;
@@ -30,6 +31,7 @@ class AccountMenuConfirmTest {
 
     @BeforeEach void setup() throws Exception {
         plugin = mock(XPVaultEconomy.class);
+        when(plugin.owner()).thenReturn(owner);
         core = mock(API.class, RETURNS_DEEP_STUBS);
         player = mock(Player.class);
         target = mock(OfflinePlayer.class);
@@ -37,7 +39,7 @@ class AccountMenuConfirmTest {
         when(player.locale()).thenReturn(Locale.US);
         when(player.isOnline()).thenReturn(true);
         when(player.hasPermission(anyString())).thenReturn(true);
-        when(plugin.isEnabled()).thenReturn(true);
+        when(owner.isEnabled()).thenReturn(true);
         when(plugin.lang()).thenReturn(Lang.create("XPVaultEconomy", Map.of("en", Files.readString(Path.of("lang/en.yml")))));
         when(plugin.displayName(target)).thenReturn("Esoren");
         when(plugin.formatPoints(any(org.bukkit.command.CommandSender.class), anyLong())).thenAnswer(a -> a.getArgument(1) + " XP");
@@ -50,7 +52,7 @@ class AccountMenuConfirmTest {
         when(plugin.balance(player)).thenReturn(balanceAtOpen);
         menu.confirmTransfer(player, target, 10);
         ArgumentCaptor<DialogRequest> request = ArgumentCaptor.forClass(DialogRequest.class);
-        verify(core.dialogs(), atLeastOnce()).open(eq(plugin), eq(player), request.capture());
+        verify(core.dialogs(), atLeastOnce()).open(eq(owner), eq(player), request.capture());
         clearInvocations(core.dialogs());
         return request.getValue();
     }
@@ -85,7 +87,7 @@ class AccountMenuConfirmTest {
             when(plugin.balance(player)).thenReturn(5L);
             confirm.buttons().get(0).action().accept(player, null);
             verify(plugin, never()).transfer(any(), any(), anyLong());
-            verify(core.dialogs()).open(eq(plugin), eq(player), any(DialogRequest.class));
+            verify(core.dialogs()).open(eq(owner), eq(player), any(DialogRequest.class));
             String shown = texts.getAllValues().stream()
                     .map(net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText()::serialize)
                     .reduce("", (a, b) -> a + "\n" + b);

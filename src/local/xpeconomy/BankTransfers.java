@@ -17,6 +17,7 @@ final class BankTransfers {
     interface Wallet {
         TransactionResult take(UUID player, long amount);
         TransactionResult give(UUID player, long amount);
+        default TransactionResult refund(UUID player, long amount, long after) { return give(player, amount); }
         /** Journal entry for a booking that moved the player's balance from {@code before} to {@code after}; null = none. */
         default PendingBookings.Intent intent(UUID player, long before, long after) { return null; }
     }
@@ -44,7 +45,7 @@ final class BankTransfers {
             ledger.change(bank, amount, player, "deposit", now, maximum, journal(wallet, player, taken.balance() + amount, taken.balance()));
             return null;
         } catch (IOException failure) {
-            TransactionResult refund = wallet.give(player, amount);
+            TransactionResult refund = wallet.refund(player, amount, taken.balance());
             if (!refund.success())
                 severe.accept("Bank deposit of " + amount + " XP by " + player + " into " + bank
                         + " failed and the refund failed too; manual balance review required: " + failure.getMessage());

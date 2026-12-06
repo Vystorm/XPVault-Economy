@@ -16,7 +16,11 @@ final class TransactionHistory {
     static final Set<String> CAUSES = Set.of("debit", "credit", "set", "pay", "bank", "standing", "term", "fund");
     /** A full journal at {@link #MAX_CAPACITY} is about 4.5 MB; the file limit leaves room for that. */
     private static final long MAX_FILE_BYTES = Math.max(4_194_304L, MAX_CAPACITY * 1024L);
-    record Booking(UUID paymentId, long time, UUID account, UUID counterparty, String cause, long before, long after) {}
+    record Booking(UUID paymentId, long time, UUID account, UUID counterparty, String cause, long before, long after, String actor, String action, String reason) {
+        Booking(UUID paymentId, long time, UUID account, UUID counterparty, String cause, long before, long after) {
+            this(paymentId, time, account, counterparty, cause, before, after, null, null, null);
+        }
+    }
     private final Path file;
     private final AtomicFilesInterface files;
     private final ArrayDeque<Booking> bookings = new ArrayDeque<>();
@@ -54,6 +58,10 @@ final class TransactionHistory {
     }
     static int clampCapacity(long value) { return (int) Math.max(MIN_CAPACITY, Math.min(MAX_CAPACITY, value)); }
     synchronized int capacity() { return capacity; }
+    synchronized OptionalLong earliestWhenFull() {
+        return bookings.size() < capacity ? OptionalLong.empty() : OptionalLong.of(bookings.getFirst().time());
+    }
+
     synchronized int size() { return bookings.size(); }
     /** Applies a changed {@code history.max-entries} at once; a lower value drops the oldest bookings at the next save. */
     synchronized void capacity(int value) { capacity = clampCapacity(value); trim(); }
@@ -64,9 +72,18 @@ final class TransactionHistory {
     }
     synchronized boolean readable() { return readable; }
     synchronized void record(UUID id, UUID account, UUID counterparty, String cause, long before, long after) {
-        if (!readable || before == after) return;
+        append(new Booking(id, System.currentTimeMillis(), account, counterparty, cause, before, after));
+    }
+
+    synchronized void adjustment(UUID account, String actor, String action, String reason, long before, long after) {
+        String cause = switch (action) { case "give" -> "credit"; case "take" -> "debit"; default -> "set"; };
+        append(new Booking(UUID.randomUUID(), System.currentTimeMillis(), account, null, cause, before, after, actor, action, reason));
+    }
+
+    private void append(Booking booking) {
+        if (!readable || booking.before() == booking.after()) return;
         while (bookings.size() >= capacity) bookings.removeFirst();
-        bookings.addLast(new Booking(id, System.currentTimeMillis(), account, counterparty, cause, before, after)); revision++;
+        bookings.addLast(booking); revision++;
     }
     synchronized List<Booking> recent(UUID player, int limit) {
         List<Booking> result = new ArrayList<>();
@@ -76,6 +93,10 @@ final class TransactionHistory {
         }
         return List.copyOf(result);
     }
+    synchronized int paymentRows(UUID id) {
+        return (int) bookings.stream().filter(b -> b.paymentId().equals(id) && b.cause().equals("pay")).count();
+    }
+
     synchronized AccountStatement statement(UUID player, int days, long now) {
         if (!readable) throw new IllegalStateException("Journal unreadable");
         return AccountStatement.create(player, days, now, List.copyOf(bookings));
@@ -97,7 +118,21 @@ final class TransactionHistory {
         for (Booking b : recent(player, 100)) csv.append(b.paymentId).append(',').append(java.time.Instant.ofEpochMilli(b.time)).append(',')
                 .append(b.account).append(',').append(b.counterparty == null ? "" : b.counterparty).append(',').append(b.cause)
                 .append(',').append(b.before).append(',').append(b.after).append(',').append(b.after - b.before).append('\n');
-        Path target = folder.resolve(player + ".csv");
-        files.write(target, csv.toString().getBytes(StandardCharsets.UTF_8)); return target;
+        return writeExport(files, folder, player.toString(), csv.toString());
+    }
+
+    static Path writeExport(AtomicFilesInterface files, Path folder, String basename, String csv) throws IOException {
+        byte[] bytes = csv.getBytes(StandardCharsets.UTF_8);
+        // Keep the published latest-export path for existing staff workflows.
+        files.write(folder.resolve(basename + ".csv"), bytes);
+        Path snapshots = folder.resolve("snapshots");
+        Files.createDirectories(snapshots);
+        long cutoff = System.currentTimeMillis() - 7 * 86_400_000L;
+        try (var old = Files.newDirectoryStream(snapshots, "*.csv")) {
+            for (Path path : old) if (Files.getLastModifiedTime(path).toMillis() < cutoff) Files.deleteIfExists(path);
+        }
+        Path snapshot = snapshots.resolve(basename + "-" + UUID.randomUUID() + ".csv");
+        files.write(snapshot, bytes);
+        return snapshot;
     }
 }

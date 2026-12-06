@@ -20,6 +20,7 @@ import java.util.UUID;
 final class SharedBalanceStore implements BalanceStore {
     private final DataSource dataSource;
     private final String table;
+    private final Map<UUID, StoredAccount> baseline = new LinkedHashMap<>();
 
     private SharedBalanceStore(DataSource dataSource, String table) {
         this.dataSource = dataSource;
@@ -59,18 +60,19 @@ final class SharedBalanceStore implements BalanceStore {
                 }
             }
         }
+        baseline.clear();
+        baseline.putAll(result);
         return result;
     }
 
     @Override
-    public void save(Collection<StoredAccount> accounts) throws SQLException {
-        if (accounts.isEmpty()) return;
+    public synchronized void save(Collection<StoredAccount> accounts) throws SQLException {
+        var dirty = accounts.stream().filter(a -> !a.equals(baseline.get(a.uuid()))).toList();
+        if (dirty.isEmpty()) return;
         try (Connection connection = dataSource.getConnection()) {
-            try {
-                MySqlBalanceWriter.save(connection, table, accounts);
-            } finally {
-                connection.setAutoCommit(true); // pooled connection: hand it back in the default state
-            }
+            MySqlBalanceWriter.save(connection, table, dirty, baseline);
+            dirty.forEach(account -> baseline.put(account.uuid(), account));
+            connection.setAutoCommit(true);
         }
     }
 

@@ -2,7 +2,7 @@
 # Texts are in plugins/XPVaultEconomy/lang/<code>.yml (seven languages; add your own).
 #
 # Every feature has an on/off switch (all on by default). They are listed in Vystorm Core's /vadmin features and
-# apply at once without a restart, except tutorial.enabled. A switched-off feature does nothing, its commands answer
+# apply at once without a restart. A switched-off feature does nothing, its commands answer
 # "This feature is switched off on this server." and its placeholders are empty. No switch ever takes or deletes XP:
 # balances, banks, requests, standing orders, deposits, donation goals and cheques stay stored, and each comment says
 # what happens to running items. XP as the Vault currency itself is always on: it is what the plugin is.
@@ -13,6 +13,8 @@ language: auto
 
 economy:
   # New players are imported with the real XP they already have when they join for the first time.
+  # Added once to imported experience on first login. The offline-account seed below is separate.
+  first-join-grant: 0
   starting-balance: 0
   maximum-balance: 2000000000
   # Currency names. Leave empty to use the names from the language files ("XP point"/"XP points",
@@ -65,9 +67,11 @@ statements:
 savings-goal:
   enabled: true
 
-# XP cheques (/economy cheque). Off: no new cheques. Cheques already issued can still be redeemed with a right-click,
+# XP cheques (/economy cheque). Off: no new cheques. Cheques already issued can still be redeemed with a sneak-right-click,
 # so no XP is lost.
 cheques:
+  # Name players use to find this server. Blank uses the first line of the server MOTD.
+  server-label: ''
   enabled: true
 
 # The account menu (/economy, /economy account, Core main menu) and its [Account] chat buttons. Off: a bare /economy
@@ -85,12 +89,12 @@ player-menu:
 web:
   enabled: true
 
-# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials). Needs a server restart to apply.
+# Tutorial in the Vystorm Core main menu (/vmenu -> Tutorials).
 tutorial:
   enabled: true
 
 # In game: /vsettings -> Server -> XP Economy (xpeconomy.admin) changes starting balance, currency,
-# online bonus, messages and leaderboard immediately. storage.*, sync.* and economy.maximum-balance need a restart.
+# online bonus, messages and leaderboard immediately. storage.* and economy.maximum-balance need a restart.
 
 storage:
   # yaml  = local file data/balances.yml (versioned JSON state through Vystorm Core). Default.
@@ -158,6 +162,8 @@ online-rewards:
     message: ''
 
 banks:
+  # Off keeps existing banks open for withdrawals and prevents new banks and deposits.
+  accept-deposits: true
   # Shared XP banks (/economy bank): named pots with an owner and members. XP in a bank is not on anyone's
   # XP bar, so it survives deaths and does not count for /baltop. Saved in data/banks.json.
   # Off: /economy bank and the menus are switched off; the XP stays in the banks and can be withdrawn when it is on.

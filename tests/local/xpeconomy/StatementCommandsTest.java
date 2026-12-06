@@ -22,6 +22,7 @@ import org.mockito.ArgumentCaptor;
 class StatementCommandsTest {
     @TempDir Path dir;
     private XPVaultEconomy plugin;
+    private final org.bukkit.plugin.java.JavaPlugin owner = mock(org.bukkit.plugin.java.JavaPlugin.class);
     private API core;
     private Player player;
     private TransactionHistory history;
@@ -29,14 +30,15 @@ class StatementCommandsTest {
 
     @BeforeEach void setup() throws Exception {
         plugin = mock(XPVaultEconomy.class);
+        when(plugin.owner()).thenReturn(owner);
         core = mock(API.class, RETURNS_DEEP_STUBS);
         player = mock(Player.class);
         when(player.getUniqueId()).thenReturn(UUID.randomUUID());
         when(player.locale()).thenReturn(Locale.US);
         when(player.isOnline()).thenReturn(true);
         when(player.hasPermission("xpeconomy.balance")).thenReturn(true);
-        when(plugin.isEnabled()).thenReturn(true);
-        when(plugin.getDataFolder()).thenReturn(dir.toFile());
+        when(owner.isEnabled()).thenReturn(true);
+        when(owner.getDataFolder()).thenReturn(dir.toFile());
         when(plugin.lang()).thenReturn(Lang.create("XPVaultEconomy", Map.of("en", Files.readString(Path.of("lang/en.yml")))));
         history = new TransactionHistory(dir.resolve("journal.json"), AtomicFilesInterface.DEFAULT);
         history.record(UUID.randomUUID(), player.getUniqueId(), null, "credit", 0, 100);
@@ -85,7 +87,7 @@ class StatementCommandsTest {
             bodies.when(() -> DialogBody.plainMessage(any(Component.class))).thenReturn(body);
             commands.command(player, new String[0]);
             ArgumentCaptor<DialogRequest> request = ArgumentCaptor.forClass(DialogRequest.class);
-            verify(core.dialogs()).open(eq(plugin), eq(player), request.capture());
+            verify(core.dialogs()).open(eq(owner), eq(player), request.capture());
             history.record(UUID.randomUUID(), player.getUniqueId(), null, "credit", 100, 900);
             var export = request.getValue().buttons().get(3);
             when(player.hasPermission("xpeconomy.balance")).thenReturn(false);

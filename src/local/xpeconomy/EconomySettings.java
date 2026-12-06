@@ -4,8 +4,8 @@ import java.util.Locale;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
- * Runtime-changeable values of config.yml, read with the same clamping rules as before. Storage,
- * sync intervals and the balance limit are read only at startup and are not part of this record.
+ * Runtime-changeable values of config.yml, read with the same clamping rules as before. Storage
+ * and the balance limit are read only at startup.
  */
 record EconomySettings(long startingBalance, String currencySingular, String currencyPlural,
                        boolean onlineRewardsEnabled, double onlineRewardBaseXp, double onlineRewardGrowthMultiplier,
@@ -79,6 +79,8 @@ record EconomySettings(long startingBalance, String currencySingular, String cur
         if (value.endsWith("k")) factor = 1_000L;
         else if (value.endsWith("m")) factor = 1_000_000L;
         if (factor > 1L) value = value.substring(0, value.length() - 1).replace(',', '.');
+        if (factor == 1L && value.matches("\\d{1,3}([., \\u00a0\\u202f])\\d{3}(?:\\1\\d{3})*"))
+            value = value.replaceAll("[., \\u00a0\\u202f]", "");
         if (!(factor == 1L ? value.matches("\\d{1,18}") : value.matches("\\d{1,9}(\\.\\d{1,6})?"))) return null;
         try {
             long amount = new java.math.BigDecimal(value).multiply(java.math.BigDecimal.valueOf(factor)).longValueExact();
@@ -90,16 +92,7 @@ record EconomySettings(long startingBalance, String currencySingular, String cur
 
     /** Parses a whole, positive transfer amount; returns null for anything else. */
     static Long parseTransferAmount(String text, long maximum) {
-        if (text == null) return null;
-        String trimmed = text.trim();
-        // Plain digits or dot thousands separators ("1.234"); "2.5" or "2,5" are rejected.
-        if (!trimmed.matches("\\d{1,12}|\\d{1,3}(\\.\\d{3}){1,3}")) return null;
-        String cleaned = trimmed.replace(".", "");
-        try {
-            long value = Long.parseLong(cleaned);
-            return value <= 0L || value > maximum ? null : value;
-        } catch (NumberFormatException exception) {
-            return null;
-        }
+        Long amount = parseCommandAmount(text, maximum);
+        return amount == null || amount == 0 ? null : amount;
     }
 }
