@@ -1,12 +1,10 @@
 name: XPVaultEconomy
 version: '${version}'
 main: local.xpeconomy.EconomyPlugin
-website: https://www.spigotmc.org/resources/vystorm-core.139848/
 api-version: '1.20.6'
 description: Vault economy that uses real Minecraft XP points as money, with an online-time bonus; local or Vystorm Core shared-database storage.
 author: esoren
-depend: [Vault]
-softdepend: [vystorm_core]
+depend: [Vault, vystorm_core]
 loadbefore: [MythicMobs, MMOItems, VystormSkills]
 permissions:
   xpeconomy.*:

@@ -1,6 +1,6 @@
 plugins { java }
 group = "local.xpeconomy"
-version = "1.30.2-26.2"
+version = "1.30.3-26.2"
 val coreJar = file(providers.gradleProperty("vystormCoreJar").getOrElse("libs/Vystorm_Core.jar"))
 val vaultJar = file(providers.gradleProperty("vaultJar").getOrElse("libs/VaultUnlocked.jar"))
 repositories {
@@ -74,12 +74,3 @@ tasks.register<Jar>("integrationJar") {
     archiveFileName = "XPVaultEconomyTest.jar"
 }
 
-val standaloneStartup by tasks.registering(Test::class) {
-    description = "Enables the plugin with Vault and Bukkit on a classpath without Vystorm Core"
-    testClassesDirs = sourceSets.test.get().output.classesDirs
-    classpath = sourceSets.test.get().runtimeClasspath.minus(files(coreJar))
-    useJUnitPlatform()
-    filter { includeTestsMatching("local.xpeconomy.StandaloneStartupTest") }
-}
-tasks.test { exclude("**/StandaloneStartupTest.class") }
-tasks.check { dependsOn(standaloneStartup) }

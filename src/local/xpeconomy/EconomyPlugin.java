@@ -1,8 +1,8 @@
 package local.xpeconomy;
 
-import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/** Bukkit entry point. Checks the Core version and starts the Core-backed implementation. */
 public final class EconomyPlugin extends JavaPlugin {
     interface Mode {
         void onEnable();
@@ -11,33 +11,19 @@ public final class EconomyPlugin extends JavaPlugin {
 
     private Mode mode;
 
-    /** Returns the Core-backed implementation, or null in Lite mode or after shutdown. */
+    /** Returns the Core-backed implementation, or null before it started or after shutdown. */
     public Object fullPlugin() {
-        return mode instanceof LiteMode ? null : mode;
+        return mode;
     }
 
     @Override public void onEnable() {
-        Plugin core = getServer().getPluginManager().getPlugin("vystorm_core");
-        mode = select(this, core);
-        mode.onEnable();
-    }
-
-    static Mode select(JavaPlugin owner, Plugin core) {
-        if (core != null && core.isEnabled() && supported(core.getDescription().getVersion()))
-            return new XPVaultEconomy(owner);
-        return new LiteMode(owner);
-    }
-
-    static boolean supported(String version) {
-        if (version == null) return false;
-        String[] parts = version.split("[-+]", 2)[0].split("\\.", -1);
-        if (parts.length < 2 || parts.length > 3) return false;
-        for (String part : parts) if (!part.matches("[0-9]+")) return false;
-        try {
-            return Integer.parseInt(parts[0]) > 0 || Integer.parseInt(parts[1]) >= 65;
-        } catch (NumberFormatException ignored) {
-            return false;
+        if (!Vystorm.vystorm_core.CoreApi.atLeast(XPVaultEconomy.MIN_CORE)) {
+            getLogger().severe("Vystorm Core " + XPVaultEconomy.MIN_CORE + " or newer is required; please update Core first.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
         }
+        mode = new XPVaultEconomy(this);
+        mode.onEnable();
     }
 
     @Override public void onDisable() {

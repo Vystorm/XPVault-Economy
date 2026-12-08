@@ -900,9 +900,25 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         handleJoin(event.getPlayer());
     }
 
+    /**
+     * Marker the former no-Core Lite mode (1.30.0-1.30.2) left on players: their XP total when Lite first saw them.
+     * On the next join with Core the XP they gained or spent meanwhile is added to the account once.
+     */
+    static final String LITE_START_XP_KEY = "lite_start_xp";
+
+    /** Total XP points of a player's level and bar, the way the former Lite mode counted them. */
+    static long litePoints(Player player) {
+        long level = player.getLevel();
+        if (level > 30_000) return Integer.MAX_VALUE;
+        long base = level <= 16 ? level * (level + 6)
+                : level <= 31 ? (5 * level * level - 81 * level + 720) / 2
+                : (9 * level * level - 325 * level + 4440) / 2;
+        return base + Math.round(player.getExp() * player.getExpToLevel());
+    }
+
     void handleJoin(Player player) {
         StoredAccount stored = accounts.get(player.getUniqueId());
-        var liteKey = new org.bukkit.NamespacedKey(owner, LiteMode.START_XP_KEY);
+        var liteKey = new org.bukkit.NamespacedKey(owner, LITE_START_XP_KEY);
         var playerData = player.getPersistentDataContainer();
         Long liteStart = playerData.get(liteKey, org.bukkit.persistence.PersistentDataType.LONG);
         if (stored == null) {
@@ -917,7 +933,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
             applyExperience(player, imported);
         } else {
             long balance = stored.balance();
-            if (liteStart != null) balance = limitBalance(balance + LiteMode.points(player) - liteStart, balance, maximumBalance);
+            if (liteStart != null) balance = limitBalance(balance + litePoints(player) - liteStart, balance, maximumBalance);
             updateAccount(player.getUniqueId(), player.getName(), balance, true, false);
             applyExperience(player, balance);
         }

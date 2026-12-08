@@ -1,3 +1,7 @@
+## 1.30.3-26.2
+
+- Requires Vystorm Core again (the no-Core Lite mode was removed).
+
 ## 1.30.2-26.2 — 2026-12-04
 
 - A broken config stops full-mode startup before Vault registration. Lowering the balance limit preserves existing XP. The migration preview verifies backups of saved local wallets. MySQL saves changed rows and checks their previous values before writing.
