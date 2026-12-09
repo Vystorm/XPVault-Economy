@@ -1,3 +1,8 @@
+## 1.31.0-26.2 — 2026-12-09
+
+- New installs start with all gameplay features off. They switch on when you run the setup wizard: Vystorm Core shows admins a "Click to set it up" line when they join, or type `/vadmin setup XPVaultEconomy` (from the console `/vadmin setup XPVaultEconomy all`). Existing servers keep their current settings. The setup offers five groups: online bonus, shared XP banks, term deposits with interest, donation goals and XP cheques. XP as the Vault currency, payments, requests, standing orders and the menus stay on.
+- Requires Vystorm Core 0.84.0 or newer.
+
 ## 1.30.3-26.2
 
 - Requires Vystorm Core again (the no-Core Lite mode was removed).

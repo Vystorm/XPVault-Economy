@@ -134,7 +134,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     private Feature.Switches commandSwitches;
 
     /** Minimum Vystorm Core: placeholders through api.placeholders(). */
-    static final String MIN_CORE = "0.65.0";
+    static final String MIN_CORE = "0.84.0";
 
     /** Whether a feature is on; static so classes holding a mocked plugin in tests read the real field. */
     static boolean enabled(XPVaultEconomy plugin, Feature feature) {

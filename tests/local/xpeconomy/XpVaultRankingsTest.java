@@ -148,7 +148,7 @@ class XpVaultRankingsTest {
         }
         YamlConfiguration config = YamlConfiguration.loadConfiguration(new File("config.yml"));
         assertTrue(config.getBoolean("rankings.enabled", false), "on by default");
-        assertEquals("0.65.0", XPVaultEconomy.MIN_CORE, "the minimum Core version stays");
+        assertEquals("0.84.0", XPVaultEconomy.MIN_CORE, "the minimum Core version (gameplay setup since 1.31.0)");
     }
 
     /** Only XpVaultRankings may name Core's ranking types: on an older Core a class that does fails to load. */

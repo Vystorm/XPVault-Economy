@@ -9,6 +9,140 @@
     "ru": "Несколько быстрых решений для XPVaultEconomy. Остальное останется по умолчанию.",
     "zh_cn": "XPVaultEconomy 的几个快速选项，其余保持默认。"
   },
+  "gameplay": {
+    "groups": [
+      {
+        "id": "online-rewards",
+        "label": {
+          "en": "Online bonus",
+          "de": "Online-Bonus",
+          "fr": "Bonus de présence",
+          "it": "Bonus di presenza",
+          "pt_br": "Bônus por tempo online",
+          "ru": "Бонус за онлайн",
+          "zh_cn": "在线奖励"
+        },
+        "description": {
+          "en": "Players earn new XP for every minute online, growing with their streak.",
+          "de": "Spieler bekommen für jede Minute online neue XP, steigend mit ihrer Serie.",
+          "fr": "Les joueurs gagnent de la nouvelle XP chaque minute en ligne, de plus en plus avec leur série.",
+          "it": "I giocatori ricevono nuova XP per ogni minuto online, crescente con la loro serie.",
+          "pt_br": "Jogadores ganham XP nova a cada minuto online, crescendo com a sequência.",
+          "ru": "Игроки получают новый опыт за каждую минуту в игре, больше с каждой серией.",
+          "zh_cn": "玩家每在线一分钟都会获得新的经验，连续在线越久越多。"
+        },
+        "recommended": true,
+        "switches": ["online-rewards.enabled", "online-rewards.afk.enabled"]
+      },
+      {
+        "id": "banks",
+        "label": {
+          "en": "Shared XP banks",
+          "de": "Gemeinsame XP-Banken",
+          "fr": "Banques d’XP partagées",
+          "it": "Banche di XP condivise",
+          "pt_br": "Bancos de XP compartilhados",
+          "ru": "Общие банки опыта",
+          "zh_cn": "共享经验银行"
+        },
+        "description": {
+          "en": "Named XP pots with members. XP in a bank is not on anyone's XP bar, so it is safe from deaths.",
+          "de": "Benannte XP-Töpfe mit Mitgliedern. XP in einer Bank ist auf keiner XP-Leiste und geht beim Tod nicht verloren.",
+          "fr": "Des réserves d’XP nommées avec des membres. L’XP en banque n’est sur aucune barre d’XP et ne se perd pas à la mort.",
+          "it": "Riserve di XP con nome e membri. La XP in banca non è su nessuna barra e non si perde alla morte.",
+          "pt_br": "Reservas de XP com nome e membros. XP no banco não está em nenhuma barra e não se perde ao morrer.",
+          "ru": "Именные копилки опыта с участниками. Опыт в банке не на полосе опыта и не теряется при смерти.",
+          "zh_cn": "带成员的命名经验储蓄。存入银行的经验不在经验条上，死亡时不会丢失。"
+        },
+        "recommended": true,
+        "switches": ["banks.enabled"]
+      },
+      {
+        "id": "term-deposits",
+        "label": {
+          "en": "Term deposits with interest",
+          "de": "Festgeld mit Zinsen",
+          "fr": "Dépôts à terme avec intérêts",
+          "it": "Depositi vincolati con interessi",
+          "pt_br": "Depósitos a prazo com juros",
+          "ru": "Срочные вклады с процентами",
+          "zh_cn": "带利息的定期存款"
+        },
+        "description": {
+          "en": "Players lock XP for a fixed term and get it back with interest: the interest is new XP.",
+          "de": "Spieler legen XP für eine feste Zeit fest und bekommen sie mit Zinsen zurück: die Zinsen sind neue XP.",
+          "fr": "Les joueurs bloquent de l’XP pour une durée fixe et la récupèrent avec des intérêts : les intérêts sont de la nouvelle XP.",
+          "it": "I giocatori vincolano XP per un periodo fisso e la riavranno con gli interessi: gli interessi sono XP nuova.",
+          "pt_br": "Jogadores bloqueiam XP por um prazo fixo e a recebem de volta com juros: os juros são XP nova.",
+          "ru": "Игроки замораживают опыт на срок и получают его обратно с процентами: проценты — это новый опыт.",
+          "zh_cn": "玩家将经验锁定固定期限，到期连本带息取回：利息是新产生的经验。"
+        },
+        "recommended": true,
+        "switches": ["term-deposits.enabled"]
+      },
+      {
+        "id": "funds",
+        "label": {
+          "en": "Donation goals",
+          "de": "Spendenziele",
+          "fr": "Objectifs de dons",
+          "it": "Obiettivi di donazione",
+          "pt_br": "Metas de doação",
+          "ru": "Цели пожертвований",
+          "zh_cn": "捐赠目标"
+        },
+        "description": {
+          "en": "Players open public goals and anyone donates XP; reached goals pay the owner, missed ones refund every donor.",
+          "de": "Spieler eröffnen öffentliche Ziele, alle können XP spenden; erreichte Ziele zahlen an den Besitzer, verfehlte erstatten jedem Spender.",
+          "fr": "Les joueurs ouvrent des objectifs publics et chacun donne de l’XP ; atteints, ils paient le créateur, manqués, ils remboursent les donateurs.",
+          "it": "I giocatori aprono obiettivi pubblici e chiunque dona XP; raggiunti pagano il creatore, mancati rimborsano i donatori.",
+          "pt_br": "Jogadores abrem metas públicas e qualquer um doa XP; metas atingidas pagam o dono, perdidas reembolsam os doadores.",
+          "ru": "Игроки открывают публичные цели, любой жертвует опыт; достигнутая цель платит владельцу, проваленная возвращает всё жертвователям.",
+          "zh_cn": "玩家发起公开目标，任何人都可捐赠经验；达成后归发起人，未达成则退还所有捐赠者。"
+        },
+        "recommended": true,
+        "switches": ["funds.enabled"]
+      },
+      {
+        "id": "cheques",
+        "label": {
+          "en": "XP cheques",
+          "de": "XP-Schecks",
+          "fr": "Chèques d’XP",
+          "it": "Assegni di XP",
+          "pt_br": "Cheques de XP",
+          "ru": "Чеки опыта",
+          "zh_cn": "经验支票"
+        },
+        "description": {
+          "en": "Players turn XP into a cheque item that anyone can redeem. Cheques already issued can always be redeemed.",
+          "de": "Spieler machen XP zu einem Scheck-Gegenstand, den jeder einlösen kann. Ausgestellte Schecks lassen sich immer einlösen.",
+          "fr": "Les joueurs transforment de l’XP en chèque que n’importe qui peut encaisser. Les chèques déjà émis restent encaissables.",
+          "it": "I giocatori trasformano XP in un assegno che chiunque può incassare. Gli assegni già emessi restano incassabili.",
+          "pt_br": "Jogadores transformam XP em um cheque que qualquer um pode resgatar. Cheques já emitidos sempre podem ser resgatados.",
+          "ru": "Игроки превращают опыт в чек, который может обналичить любой. Уже выданные чеки всегда можно обналичить.",
+          "zh_cn": "玩家可将经验做成任何人都能兑现的支票。已开出的支票随时可以兑现。"
+        },
+        "recommended": true,
+        "switches": ["cheques.enabled"]
+      }
+    ],
+    "presets": [
+      {
+        "id": "no-new-xp",
+        "label": {
+          "en": "No new XP (without online bonus and interest)",
+          "de": "Keine neuen XP (ohne Online-Bonus und Zinsen)",
+          "fr": "Pas de nouvelle XP (sans bonus de présence ni intérêts)",
+          "it": "Nessuna XP nuova (senza bonus di presenza né interessi)",
+          "pt_br": "Sem XP nova (sem bônus online nem juros)",
+          "ru": "Без нового опыта (без бонуса за онлайн и процентов)",
+          "zh_cn": "不产生新经验（无在线奖励和利息）"
+        },
+        "groups": ["banks", "funds", "cheques"]
+      }
+    ]
+  },
   "questions": [
     {
       "id": "start",

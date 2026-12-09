@@ -35,7 +35,7 @@ The optional client mod has separate version requirements. On servers without na
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server). See [compatibility checks](COMPATIBILITY.md).
-- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.65.0 or newer** (placeholders), also required for portable dialogs and automatic chat fallback.
+- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.84.0 or newer** (setup with gameplay features off on fresh installs), also required for portable dialogs and automatic chat fallback.
 - VaultUnlocked (registers as `Vault`). XPVaultEconomy serves both the legacy Vault economy API and Vault 2.
 
 Drop the jar into `plugins/` and start the server. An older Core is refused at startup with a console message.
