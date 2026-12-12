@@ -222,7 +222,8 @@ final class Banks {
         if (!(deposit.equalsIgnoreCase("on") || deposit.equalsIgnoreCase("off"))
                 || !(withdraw.equalsIgnoreCase("on") || withdraw.equalsIgnoreCase("off"))) { lang.send(player, "treasury.usage"); return; }
         try {
-            long perMove = Long.parseLong(single), perDay = Long.parseLong(daily);
+            Long perMove = limit(single), perDay = limit(daily);
+            if (perMove == null || perDay == null) { lang.send(player, "treasury.usage"); return; }
             if (target == null) { sendError(player, "account"); return; }
             synchronized (plugin.transactionLock()) {
                 ledger.allowance(bank, player.getUniqueId(), target.getUniqueId(), new BankLedger.Allowance(
@@ -230,8 +231,15 @@ final class Banks {
                         System.currentTimeMillis(), player.hasPermission("xpeconomy.admin"));
             }
             lang.send(player, "treasury.saved", "bank", bank, "player", plugin.displayName(target));
-        } catch (NumberFormatException invalid) { lang.send(player, "treasury.usage"); }
-        catch (IOException failure) { sendError(player, BankTransfers.code(failure)); }
+        } catch (IOException failure) { sendError(player, BankTransfers.code(failure)); }
+    }
+
+    /**
+     * A member limit in whole XP, written like any other amount: {@code 500}, {@code 1,000}, {@code 2.5k}, {@code 1m};
+     * 0 is allowed (no withdrawals). Null for anything else, including negative numbers.
+     */
+    static Long limit(String text) {
+        return EconomySettings.parseCommandAmount(text, Integer.MAX_VALUE);
     }
 
     void history(Player player, String name, int requested) {
@@ -315,12 +323,13 @@ final class Banks {
                 List.of(new DialogButton(lang.component(p, "treasury.save"), (v, r) -> {
                     if (invite) {
                         if (!enabled() || !v.hasPermission("xpeconomy.bank")) { lang.send(v, "common.no-permission"); return; }
+                        Long single = limit(r.getText("single")), daily = limit(r.getText("daily"));
+                        if (single == null || daily == null) { lang.send(v, "treasury.usage"); return; }
                         try {
                             var rights = new BankLedger.Allowance(Boolean.TRUE.equals(r.getBoolean("deposit")), Boolean.TRUE.equals(r.getBoolean("withdraw")),
-                                    Long.parseLong(r.getText("single")), Long.parseLong(r.getText("daily")));
+                                    single, daily);
                             ledger.invite(name, v.getUniqueId(), member, maxMembers(), rights, v.hasPermission("xpeconomy.admin"), System.currentTimeMillis());
-                        } catch (NumberFormatException invalid) { lang.send(v, "treasury.usage"); return; }
-                        catch (IOException failure) { sendError(v, BankTransfers.code(failure)); return; }
+                        } catch (IOException failure) { sendError(v, BankTransfers.code(failure)); return; }
                     } else policy(v, name, plugin.player(member), Boolean.TRUE.equals(r.getBoolean("deposit")) ? "on" : "off",
                             Boolean.TRUE.equals(r.getBoolean("withdraw")) ? "on" : "off", r.getText("single"), r.getText("daily"));
                     openBank(v, name, null);

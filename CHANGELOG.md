@@ -1,3 +1,7 @@
+## 1.31.1-26.2 — 2026-12-12
+
+- Bank member limits (per withdrawal and per day) now accept the same amounts as payments: `1,000`, `2.5k` or `1m` work in the member form and in `/economy bank policy`. Negative limits are refused with the usual hint instead of a bank error.
+
 ## 1.31.0-26.2 — 2026-12-09
 
 - New installs start with all gameplay features off. They switch on when you run the setup wizard: Vystorm Core shows admins a "Click to set it up" line when they join, or type `/vadmin setup XPVaultEconomy` (from the console `/vadmin setup XPVaultEconomy all`). Existing servers keep their current settings. The setup offers five groups: online bonus, shared XP banks, term deposits with interest, donation goals and XP cheques. XP as the Vault currency, payments, requests, standing orders and the menus stay on.

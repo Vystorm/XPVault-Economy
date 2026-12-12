@@ -60,4 +60,19 @@ class TreasuryTest {
         assertNull(BankTransfers.withdraw(ledger, wallet, member, "Guild", 100, 6, 10000, false, s -> fail(s)));
         assertEquals("daily-limit", BankTransfers.withdraw(ledger, wallet, member, "Guild", 1, 7, 10000, false, s -> fail(s)));
     }
+
+    @Test void memberLimitsAcceptTheSameAmountsAsPayments() {
+        assertEquals(500L, Banks.limit("500"));
+        assertEquals(1000L, Banks.limit("1,000"));
+        assertEquals(2500L, Banks.limit("2.5k"));
+        assertEquals(1_000_000L, Banks.limit(" 1m "));
+        assertEquals(0L, Banks.limit("0"), "0 = no withdrawals");
+        assertEquals((long) Integer.MAX_VALUE, Banks.limit(Long.toString(Integer.MAX_VALUE)), "the invite default");
+        assertNull(Banks.limit("-5"));
+        assertNull(Banks.limit("2.5"));
+        assertNull(Banks.limit("abc"));
+        assertNull(Banks.limit(""));
+        assertNull(Banks.limit(null));
+        assertNull(Banks.limit("3000000000"), "above what a bank can hold");
+    }
 }
