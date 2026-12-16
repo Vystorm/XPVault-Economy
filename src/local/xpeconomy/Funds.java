@@ -50,16 +50,16 @@ final class Funds {
         return null;
     }
 
-    private final Map<Integer, Long> recentDonations = new HashMap<>();
+    private final Map<Integer, Long> recentDonations = new java.util.concurrent.ConcurrentHashMap<>();
 
     private void notifyContribution(FundBook.Fund fund, long amount) {
         if (recentDonations.merge(fund.id(), amount, Long::sum) != amount) return;
-        Bukkit.getScheduler().runTaskLater(plugin.owner(), () -> {
+        plugin.tasks().later(200L, () -> {
             Long total = recentDonations.remove(fund.id());
             if (total == null || book.get(fund.id()).isEmpty()) return;
             Player owner = Bukkit.getPlayer(fund.owner());
             if (owner != null) lang.send(owner, "fund.digest", "title", fund.title(), "amount", plugin.formatPoints(owner, total));
-        }, 200L);
+        });
     }
 
     String donate(Player player, int id, long amount) {

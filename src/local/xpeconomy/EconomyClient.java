@@ -42,9 +42,9 @@ final class EconomyClient implements Listener {
     private final Lang lang;
     private final ClientUi ui;
     /** Last sent HUD JSON per player (nothing is sent while it is unchanged). */
-    private final Map<UUID, String> shown = new HashMap<>();
+    private final Map<UUID, String> shown = new java.util.concurrent.ConcurrentHashMap<>();
     /** Countdown bar as last sent per player: label and expected end. */
-    private final Map<UUID, Bonus> bonus = new HashMap<>();
+    private final Map<UUID, Bonus> bonus = new java.util.concurrent.ConcurrentHashMap<>();
 
     record Bonus(String label, long end) {}
 
@@ -65,7 +65,10 @@ final class EconomyClient implements Listener {
         return (core.web().client().capabilities(player) & ClientServices.CAP_UI_EXTENSIONS) != 0;
     }
 
+    private TaskGroup timers;
+
     void start(TaskGroup timers) {
+        this.timers = timers;
         Bukkit.getPluginManager().registerEvents(this, plugin.owner());
         timers.timer(20L, 20L, this::tick);
     }
@@ -87,7 +90,8 @@ final class EconomyClient implements Listener {
     // ---- HUD ----
 
     private void tick() {
-        for (Player player : Bukkit.getOnlinePlayers()) update(player);
+        // each HUD reads its player's state on his own thread (Folia); at once on Paper's main thread
+        timers.eachPlayer(this::update);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

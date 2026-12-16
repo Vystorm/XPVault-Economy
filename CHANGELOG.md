@@ -1,3 +1,10 @@
+## 1.32.0-26.2 — 2026-12-16
+
+- Runs on Folia. Balance changes, the online bonus and the HUD reach each player on his own thread there. Paper, Purpur and Spigot work as before.
+- Requires Vystorm Core 0.88.0 or newer.
+- A plugin that changes an online player's balance from an async task no longer resets the XP to an old value: the change is added to the XP the player has at that moment, on the server thread. Before, XP picked up between the last sync and the payment was lost (seen in a test: 1000 XP, +200 picked up, +500 paid async gave 1500 instead of 1700). If the player leaves before that, the change goes to the stored account.
+- `/economy admin import essentials|cmi [XP per 1 money] [confirm]` moves balances over from EssentialsX (`plugins/Essentials/userdata`) or CMI (`plugins/CMI/cmi.sqlite.db`). Without `confirm` it shows the players, the total and what it skips; with `confirm` it adds the XP (money times the rate, rounded down, capped at the maximum balance). Their files stay unchanged, and a player is never imported twice. Admins only (`xpeconomy.admin`).
+
 ## 1.31.1-26.2 — 2026-12-12
 
 - Bank member limits (per withdrawal and per day) now accept the same amounts as payments: `1,000`, `2.5k` or `1m` work in the member form and in `/economy bank policy`. Negative limits are refused with the usual hint instead of a bank error.

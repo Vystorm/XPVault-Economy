@@ -90,6 +90,11 @@ error:
   maximum-exceeded: Máximo XP saldo excedido
   out-of-range: Quantidade fora do alcance permitido
 admin:
+  import-usage: "Uso: /economy admin import essentials|cmi [XP por 1 moeda] [confirm]. Lê os saldos do EssentialsX (plugins/Essentials/userdata) ou do CMI (plugins/CMI/cmi.sqlite.db) e os credita como XP; os arquivos deles não mudam."
+  import-preview: "Importação de {source}: {accounts} jogadores, {xp} no total a {rate} XP por 1 moeda ({skipped} ignorados: vazios ou já importados). Nada mudou ainda. Para importar: {command}"
+  import-done: "Importado de {source}: {xp} para {accounts} jogadores. {capped} contas chegaram ao saldo máximo e receberam menos. Cada jogador é importado de {source} só uma vez."
+  import-none: "Nada para importar de {source} ({skipped} ignorados: vazios ou já importados)."
+  import-failed: "Não foi possível ler {source}: {reason}. A pasta de dados do plugin existe?"
   migration-failed: "Falha ao verificar o backup. Consulte o log."
   migration-preview: "Contas salvas: {accounts}, total {xp} XP. Backup verificado: migration-backups/{backup}."
   migration-empty: "Nenhum arquivo local de contas encontrado."
@@ -994,6 +999,11 @@ commands:
         aliases: []
         description: Administração econômica
         sub:
+          import:
+            name: import
+            aliases: []
+            description: "Importar saldos do EssentialsX ou do CMI"
+            usage: "essentials|cmi [TAXA] [confirm]"
           give:
             name: give
             aliases: []

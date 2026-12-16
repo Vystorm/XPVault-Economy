@@ -91,6 +91,11 @@ error:
   maximum-exceeded: Максимальный баланс XP превышен
   out-of-range: Количество вне разрешенного диапазона
 admin:
+  import-usage: "Использование: /economy admin import essentials|cmi [XP за 1 монету] [confirm]. Читает балансы EssentialsX (plugins/Essentials/userdata) или CMI (plugins/CMI/cmi.sqlite.db) и зачисляет их как XP; их файлы не меняются."
+  import-preview: "Импорт из {source}: {accounts} игроков, всего {xp} по {rate} XP за 1 монету (пропущено {skipped}: пустые или уже импортированы). Пока ничего не изменено. Для импорта: {command}"
+  import-done: "Импортировано из {source}: {xp} для {accounts} игроков. {capped} счетов достигли максимума и получили меньше. Каждый игрок импортируется из {source} только один раз."
+  import-none: "Нечего импортировать из {source} (пропущено {skipped}: пустые или уже импортированы)."
+  import-failed: "Не удалось прочитать {source}: {reason}. Есть ли папка данных плагина?"
   migration-failed: "Не удалось проверить копию. См. журнал сервера."
   migration-preview: "Счетов: {accounts}, всего {xp} XP. Проверенная копия: migration-backups/{backup}."
   migration-empty: "Локальный файл счетов не найден."
@@ -995,6 +1000,11 @@ commands:
         aliases: []
         description: Управление экономикой
         sub:
+          import:
+            name: import
+            aliases: []
+            description: "Перенести балансы из EssentialsX или CMI"
+            usage: "essentials|cmi [КУРС] [confirm]"
           give:
             name: give
             aliases: []

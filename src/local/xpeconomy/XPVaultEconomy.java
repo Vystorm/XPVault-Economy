@@ -113,6 +113,18 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     private EconomySettings settings;
     /** Sync, save and web-push timers; closed on disable. Created after the Core check (Core TaskGroup). */
     private Vystorm.vystorm_core.schedule.TaskGroup timers;
+    /** One-off work (storage results, menus, player XP); closed last in onDisable. */
+    private volatile Vystorm.vystorm_core.schedule.TaskGroup work;
+
+    /** The task group for one-off work: global work, the player's thread for his XP (Folia), async for files. */
+    Vystorm.vystorm_core.schedule.TaskGroup tasks() {
+        var group = work;
+        if (group == null) synchronized (this) {
+            group = work;
+            if (group == null) work = group = core.tasks().of(owner, "work");
+        }
+        return group;
+    }
     private Vystorm.vystorm_core.schedule.TaskGroup syncTimers;
     /** Online-bonus timer; cancelled and rescheduled when its settings change. */
     private Vystorm.vystorm_core.schedule.TaskGroup rewardTimer;
@@ -134,7 +146,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     private Feature.Switches commandSwitches;
 
     /** Minimum Vystorm Core: placeholders through api.placeholders(). */
-    static final String MIN_CORE = "0.84.0";
+    static final String MIN_CORE = "0.88.0";
 
     /** Whether a feature is on; static so classes holding a mocked plugin in tests read the real field. */
     static boolean enabled(XPVaultEconomy plugin, Feature feature) {
@@ -389,14 +401,14 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
                             + "(database.shared in plugins/vystorm_core/config.yml disabled or connection failed)");
                 SharedBalanceStore shared = SharedBalanceStore.open(database.get(), prefix, table);
                 Map<UUID, StoredAccount> loaded = shared.load();
-                Bukkit.getScheduler().runTask(owner, () -> {
+                tasks().now(() -> {
                     if (owner.isEnabled()) startWithStore(shared, loaded);
                 });
             } catch (Exception exception) {
-                if (owner.isEnabled()) Bukkit.getScheduler().runTask(owner, () -> failStorage(exception));
+                if (owner.isEnabled()) tasks().now(() -> failStorage(exception));
             }
         }, task -> {
-            if (owner.isEnabled()) Bukkit.getScheduler().runTaskAsynchronously(owner, task);
+            if (owner.isEnabled()) tasks().async(task);
         });
     }
 
@@ -414,7 +426,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
             thread.setDaemon(true);
             return thread;
         });
-        leaderboard = new LeaderboardCache(storageExecutor, task -> Bukkit.getScheduler().runTask(owner, task),
+        leaderboard = new LeaderboardCache(storageExecutor, task -> tasks().now(task),
                 System::currentTimeMillis, failure -> DebugMessages.high(
                         "[XPVaultEconomy LeaderboardCache] Leaderboard could not be calculated", failure));
 
@@ -495,10 +507,17 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         Bukkit.getServicesManager().unregisterAll(owner);
         if (store == null) return;
 
-        if (Bukkit.isPrimaryThread()) {
+        if (core != null && core.tasks().regionThreaded()) {
+            // Folia: the regions stopped before the plugins; read the live XP once more (no rewards are paid here)
+            for (Player player : Bukkit.getOnlinePlayers()) {
+                try { syncFromPlayer(player); } catch (RuntimeException notOwned) { /* the quit already stored it */ }
+            }
+        } else if (Bukkit.isPrimaryThread()) {
             if (onlineRewardsEnabled) processOnlineRewards();
             syncOnlinePlayers();
         }
+        var oneOff = work;
+        if (oneOff != null) { oneOff.close(); work = null; }
         long finalRevision = revision.get();
         Collection<StoredAccount> finalAccounts = snapshot();
         Collection<OnlineRewardState> finalRewards = onlineRewardSnapshot();
@@ -636,7 +655,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         if (leaderboard == null) return null;
         BalanceRanking cached = leaderboard.cached();
         long maxAge = Math.max(30_000L, topCacheMillis);
-        if (Bukkit.isPrimaryThread() && (cached == null || System.currentTimeMillis() - cached.createdAtMillis() > maxAge))
+        if (core.tasks().ownsGlobal() && (cached == null || System.currentTimeMillis() - cached.createdAtMillis() > maxAge))
             requestLeaderboard(ignored -> { });
         return cached;
     }
@@ -969,14 +988,14 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     /** "While you were away ..." a moment after joining, once; nothing when no payment came in. */
     private void showAwayIncome(Player player) {
         if (awayIncome == null) return;
-        Bukkit.getScheduler().runTaskLater(owner, () -> {
+        tasks().entityLater(player, 60L, () -> {
             if (!player.isOnline()) return;
             AwayIncome.Summary summary = awayIncome.take(player.getUniqueId());
             if (summary == null || !on(Feature.AWAY_SUMMARY)) return;
             core.compat().platform().sendMessage(player, lang.component(player, summary.count() == 1 ? "away.summary-one" : "away.summary",
                     "amount", formatPoints(player, summary.total()), "count", summary.count(), "players", summary.names())
                     .append(Component.space()).append(accountButton(player)));
-        }, 60L);
+        });
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -1008,7 +1027,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     }
 
     private void scheduleSync(Player player) {
-        Bukkit.getScheduler().runTask(owner, () -> {
+        tasks().entity(player, () -> {
             if (player.isOnline()) {
                 syncFromPlayer(player);
                 checkSavingGoal(player);
@@ -1018,10 +1037,12 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
 
     private void syncOnlinePlayers() {
         if (!owner.isEnabled()) return;
-        for (Player player : Bukkit.getOnlinePlayers()) {
+        // each player's XP is read on his own thread (Folia); at once on Paper's main thread
+        tasks().eachPlayer(player -> {
+            if (!player.isOnline()) return;
             syncFromPlayer(player);
             checkSavingGoal(player);
-        }
+        });
     }
 
     private void handleOnlineRewardJoin(Player player, long now) {
@@ -1044,13 +1065,14 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onRewardChat(org.bukkit.event.player.AsyncPlayerChatEvent event) {
         UUID id = event.getPlayer().getUniqueId();
-        Bukkit.getScheduler().runTask(owner, () -> { if (rewardActivity != null && Bukkit.getPlayer(id) != null) rewardActivity.action(id); });
+        tasks().now(() -> { if (rewardActivity != null && Bukkit.getPlayer(id) != null) rewardActivity.action(id); });
     }
 
     private void processOnlineRewards() {
         if (!owner.isEnabled() || !onlineRewardsEnabled) return;
         long now = System.currentTimeMillis();
-        for (Player player : Bukkit.getOnlinePlayers()) processOnlineReward(player, now);
+        // the reward changes the player's XP: on his own thread (Folia); at once on Paper's main thread
+        tasks().eachPlayer(player -> { if (player.isOnline()) processOnlineReward(player, now); });
 
         boolean removed = onlineRewards.entrySet().removeIf(entry ->
                 Bukkit.getPlayer(entry.getKey()) == null
@@ -1227,8 +1249,50 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         Runnable apply = () -> {
             if (player.isOnline()) core.player().setExperience(player, (int) Math.clamp(balance, 0L, Integer.MAX_VALUE));
         };
-        if (Bukkit.isPrimaryThread()) apply.run();
-        else Bukkit.getScheduler().runTask(owner, apply);
+        if (core.tasks().owns(player)) apply.run();
+        else tasks().entity(player, apply);
+    }
+
+    /**
+     * Shows a balance change on an online player's XP. On the server thread the account was just read from the live XP,
+     * so the new balance is set as it is. From another thread (a plugin calling Vault async) the stored balance may be
+     * behind the live XP (the player picked up orbs or enchanted since the last sync), so only the DIFFERENCE is
+     * handed to the server thread and added to whatever XP the player has by then; nothing gained meanwhile is lost
+     * and nothing is counted twice.
+     */
+    private void applyToPlayer(UUID uuid, long before, long after) {
+        Player online = Bukkit.getPlayer(uuid);
+        if (online == null) return;
+        if (core.tasks().owns(online)) { applyExperience(online, after); return; }
+        long delta = after - before;
+        if (delta == 0) return;
+        // the player's thread adds the difference; if he left first, it goes to the stored account
+        Runnable apply = () -> applyDifference(uuid, delta);
+        if (tasks().entityLater(online, -1, apply, apply) == null) apply.run();
+    }
+
+    /** Server thread: adds {@code delta} to the live XP (online) or, if the player left meanwhile, to the stored account. */
+    void applyDifference(UUID uuid, long delta) {
+        synchronized (transactionLock) {
+            Player online = Bukkit.getPlayer(uuid);
+            if (online != null && online.isOnline()) {
+                long live = core.player().experience(online);
+                long target = differenceTarget(live, delta, maximumBalance);
+                core.player().setExperience(online, (int) target);
+                updateAccount(uuid, online.getName(), target, true, false);
+            } else {
+                // the quit already stored the live XP without this change
+                StoredAccount account = accounts.get(uuid);
+                if (account != null) updateAccount(uuid, account.name(), differenceTarget(account.balance(), delta, maximumBalance), account.initialized(), false);
+            }
+        }
+        changed();
+    }
+
+    /** Live XP plus the change, never below 0 and, for gains, not above the maximum (or the XP already held). */
+    static long differenceTarget(long live, long delta, long maximum) {
+        long sum = delta > 0 && live > Long.MAX_VALUE - delta ? Long.MAX_VALUE : live + delta;
+        return Math.clamp(limitBalance(sum, live, maximum), 0L, Integer.MAX_VALUE);
     }
 
     private StoredAccount updateAccount(UUID uuid, String name, long balance,
@@ -1240,10 +1304,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         if (safeName.isBlank() && previous != null && !previous.name().isBlank()) safeName = previous.name();
         if (previous != null && previous.balance() == clamped && previous.name().equals(safeName)
                 && previous.initialized() == initialized) {
-            if (applyToPlayer) {
-                Player online = Bukkit.getPlayer(uuid);
-                if (online != null) applyExperience(online, clamped);
-            }
+            if (applyToPlayer) applyToPlayer(uuid, previous.balance(), clamped);
             return previous;
         }
 
@@ -1255,10 +1316,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         indexName(safeName, uuid);
         revision.incrementAndGet();
 
-        if (applyToPlayer) {
-            Player online = Bukkit.getPlayer(uuid);
-            if (online != null) applyExperience(online, clamped);
-        }
+        if (applyToPlayer) applyToPlayer(uuid, previous == null ? 0L : previous.balance(), clamped);
         return next;
     }
 
@@ -1323,7 +1381,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
 
     long balance(OfflinePlayer player) {
         Player online = Bukkit.getPlayer(player.getUniqueId());
-        if (online != null && Bukkit.isPrimaryThread()) syncFromPlayer(online);
+        if (online != null && core.tasks().owns(online)) syncFromPlayer(online);
         StoredAccount account = accounts.get(player.getUniqueId());
         return account == null ? 0L : account.balance();
     }
@@ -2132,6 +2190,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
             previewMigration(sender);
             return true;
         }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("import")) { importBalances(sender, args); return true; }
         if (args.length >= 1 && args[0].equalsIgnoreCase("review")) return reviewRequests(sender, args);
         if (args.length >= 1 && args[0].equalsIgnoreCase("history")) return adminHistory(sender, args);
         if (args.length < 3) return false;
@@ -2205,6 +2264,70 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         return true;
     }
 
+    /**
+     * {@code /economy admin import essentials|cmi [rate] [confirm]} (1.32.0): reads the balances of EssentialsX or CMI
+     * from their files off the server thread, shows what would be imported and, with {@code confirm}, adds the XP to
+     * the accounts here. A player is imported once per source (data/imported-<source>.txt), so running it twice does
+     * not pay twice. The other plugin's files are only read.
+     */
+    private void importBalances(CommandSender sender, String[] args) {
+        ForeignBalances.Source source = args.length > 1 ? ForeignBalances.Source.of(args[1]) : null;
+        boolean confirm = args.length > 2 && args[args.length - 1].equalsIgnoreCase("confirm");
+        String rateText = args.length > 2 && !args[2].equalsIgnoreCase("confirm") ? args[2] : null;
+        java.math.BigDecimal rate = ForeignBalances.rate(rateText);
+        if (source == null || rate == null || args.length > 4) { lang.send(sender, "admin.import-usage"); return; }
+        if (!ready || storageExecutor == null) { lang.send(sender, "storage.loading"); return; }
+        java.nio.file.Path plugins = owner.getDataFolder().toPath().toAbsolutePath().getParent();
+        java.nio.file.Path from = plugins.resolve(source.path);
+        java.nio.file.Path marker = owner.getDataFolder().toPath().resolve("data/imported-" + source.key() + ".txt");
+        storageExecutor.execute(() -> {
+            ForeignBalances.Plan plan;
+            java.util.Set<UUID> before;
+            try {
+                List<ForeignBalances.Entry> found = source == ForeignBalances.Source.CMI ? ForeignBalances.cmi(from) : ForeignBalances.essentials(from);
+                before = ForeignBalances.importedBefore(marker);
+                plan = ForeignBalances.plan(found, rate, before);
+            } catch (Exception failure) {
+                owner.getLogger().warning("Import from " + source.key() + " failed: " + failure);
+                String reason = String.valueOf(failure.getMessage());
+                tasks().now(() -> lang.send(sender, "admin.import-failed", "source", source.key(), "reason", reason));
+                return;
+            }
+            tasks().now(() -> {
+                if (plan.entries().isEmpty()) { lang.send(sender, "admin.import-none", "source", source.key(), "skipped", plan.skipped()); return; }
+                if (!confirm) {
+                    lang.send(sender, "admin.import-preview", "source", source.key(), "accounts", plan.entries().size(),
+                            "xp", formatPoints(sender, plan.total()), "rate", rate.toPlainString(), "skipped", plan.skipped(),
+                            "command", "/economy admin import " + source.key() + " " + rate.toPlainString() + " confirm");
+                    return;
+                }
+                java.util.Set<UUID> done = new java.util.HashSet<>(before);
+                long added = 0;
+                int capped = 0;
+                for (ForeignBalances.Entry entry : plan.entries()) {
+                    OfflinePlayer player = Bukkit.getOfflinePlayer(entry.id());
+                    if (!entry.name().isBlank() && !accounts.containsKey(entry.id()))
+                        updateAccount(entry.id(), entry.name(), startingBalance, false, false);
+                    long points = ForeignBalances.points(entry.money(), rate);
+                    long room = Math.max(0, maximumBalance - balance(player));
+                    if (points > room) { points = room; capped++; }
+                    if (points > 0 && deposit(player, points).success()) added += points;
+                    done.add(entry.id());
+                }
+                long total = added;
+                int cappedAccounts = capped;
+                queueFlush();
+                storageExecutor.execute(() -> {
+                    try { java.nio.file.Files.createDirectories(marker.getParent()); core.data().files().write(marker, ForeignBalances.encode(done)); }
+                    catch (Exception failure) { owner.getLogger().warning("Could not record the import in " + marker.getFileName() + ": " + failure); }
+                });
+                owner.getLogger().info("Imported " + total + " XP for " + plan.entries().size() + " players from " + source.key() + " (rate " + rate.toPlainString() + ").");
+                lang.send(sender, "admin.import-done", "source", source.key(), "accounts", plan.entries().size(),
+                        "xp", formatPoints(sender, total), "capped", cappedAccounts);
+            });
+        });
+    }
+
     private void previewMigration(CommandSender sender) {
         if (!ready || storageExecutor == null) { lang.send(sender, "storage.loading"); return; }
         var folder = owner.getDataFolder().toPath();
@@ -2217,14 +2340,14 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
                     if (java.nio.file.Files.isRegularFile(path))
                         previews.add(MigrationPreview.inspect(path, source.equals("balances.yml"), folder.resolve("migration-backups")));
                 }
-                Bukkit.getScheduler().runTask(owner, () -> {
+                tasks().now(() -> {
                     if (previews.isEmpty()) lang.send(sender, "admin.migration-empty");
                     for (var preview : previews) lang.send(sender, "admin.migration-preview", "accounts", preview.accounts(),
                             "xp", preview.xp(), "backup", preview.backup().getFileName());
                 });
             } catch (Exception failure) {
                 owner.getLogger().warning("Migration preview failed: " + failure);
-                Bukkit.getScheduler().runTask(owner, () -> lang.send(sender, "admin.migration-failed"));
+                tasks().now(() -> lang.send(sender, "admin.migration-failed"));
             }
         });
     }

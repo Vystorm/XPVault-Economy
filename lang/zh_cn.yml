@@ -91,6 +91,11 @@ error:
   maximum-exceeded: "超出经验余额上限"
   out-of-range: "金额超出允许范围"
 admin:
+  import-usage: "用法：/economy admin import essentials|cmi [每 1 货币对应的 XP] [confirm]。读取 EssentialsX（plugins/Essentials/userdata）或 CMI（plugins/CMI/cmi.sqlite.db）的余额并以 XP 记入；不会修改它们的文件。"
+  import-preview: "从 {source} 导入：{accounts} 名玩家，共 {xp}，汇率 {rate} XP/1 货币（跳过 {skipped}：为空或已导入）。尚未做任何更改。导入请执行：{command}"
+  import-done: "已从 {source} 导入：{accounts} 名玩家共 {xp}。{capped} 个账户达到余额上限，获得较少。每名玩家只会从 {source} 导入一次。"
+  import-none: "{source} 中没有可导入的内容（跳过 {skipped}：为空或已导入）。"
+  import-failed: "无法读取 {source}：{reason}。该插件的数据文件夹存在吗？"
   migration-failed: "无法验证钱包备份，请检查服务器日志。"
   migration-preview: "已存账户：{accounts}，共 {xp} XP。已验证备份：migration-backups/{backup}。"
   migration-empty: "未找到本地钱包文件。"
@@ -987,6 +992,11 @@ commands:
         aliases: []
         description: "经济管理"
         sub:
+          import:
+            name: import
+            aliases: []
+            description: "从 EssentialsX 或 CMI 导入余额"
+            usage: "essentials|cmi [汇率] [confirm]"
           give:
             name: 给予
             aliases: []

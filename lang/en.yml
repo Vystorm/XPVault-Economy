@@ -91,6 +91,11 @@ error:
   maximum-exceeded: "Maximum XP balance exceeded"
   out-of-range: "Amount outside the allowed range"
 admin:
+  import-usage: "Usage: /economy admin import essentials|cmi [XP per 1 money] [confirm]. Reads the balances of EssentialsX (plugins/Essentials/userdata) or CMI (plugins/CMI/cmi.sqlite.db) and adds them as XP; their files stay unchanged."
+  import-preview: "Import from {source}: {accounts} players, {xp} in total at {rate} XP per 1 money ({skipped} skipped: empty or imported before). Nothing changed yet. To import: {command}"
+  import-done: "Imported from {source}: {xp} for {accounts} players. {capped} accounts reached the maximum balance and got less. Each player is imported only once from {source}."
+  import-none: "Nothing to import from {source} ({skipped} skipped: empty or imported before)."
+  import-failed: "Could not read {source}: {reason}. Is the plugin's data folder there?"
   migration-failed: "Could not verify the wallet backup. Check the server log."
   migration-preview: "Saved wallets: {accounts}, total {xp} XP. Verified backup: migration-backups/{backup}."
   migration-empty: "No saved local wallet file found."
@@ -987,6 +992,11 @@ commands:
         aliases: []
         description: "Economy administration"
         sub:
+          import:
+            name: import
+            aliases: []
+            description: "Import balances from EssentialsX or CMI"
+            usage: "essentials|cmi [RATE] [confirm]"
           give:
             name: give
             aliases: []

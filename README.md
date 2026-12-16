@@ -35,7 +35,7 @@ The optional client mod has separate version requirements. On servers without na
 
 
 - **Tested on Paper and Purpur 26.2, Paper 1.20.6 and Spigot 26.2.** Java **21 or newer** (use the Java version required by your server). See [compatibility checks](COMPATIBILITY.md).
-- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.84.0 or newer** (setup with gameplay features off on fresh installs), also required for portable dialogs and automatic chat fallback.
+- [Vystorm Core](https://github.com/Vystorm/VystormCore) **0.88.0 or newer** (Folia support; setup with gameplay features off on fresh installs), also required for portable dialogs and automatic chat fallback.
 - VaultUnlocked (registers as `Vault`). XPVaultEconomy serves both the legacy Vault economy API and Vault 2.
 
 Drop the jar into `plugins/` and start the server. An older Core is refused at startup with a console message.
@@ -74,6 +74,7 @@ Drop the jar into `plugins/` and start the server. An older Core is refused at s
 | `/economy admin give\|take\|set <player> <XP>` | Change a balance |
 | `/economy admin history <player> [count]` | A player's latest recorded bookings with counterpart (default 10, max 50) |
 | `/economy admin info\|reload` | Account count and storage, reload config |
+| `/economy admin import essentials\|cmi [rate] [confirm]` | Moving from EssentialsX or CMI (1.32.0): reads their balances (`plugins/Essentials/userdata`, `plugins/CMI/cmi.sqlite.db`, their files stay unchanged), shows players and total, and with `confirm` adds them as XP (`rate` = XP per 1 money, default 1, rounded down). Each player is imported once per source |
 
 XP amounts in commands also accept the shorthands `k` and `m`: `/pay Steve 2.5k` pays 2,500, `/economy cheque 1m` issues a cheque worth 1,000,000. Only whole XP amounts are accepted.
 

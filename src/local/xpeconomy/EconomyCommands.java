@@ -128,6 +128,7 @@ final class EconomyCommands {
                         .sub("history", leaf(p, "player", "count"))
                         .sub("review", leaf(p, "id", "result"))
                         .sub("migration", leaf(p))
+                        .sub("import", leaf(p, "source", "rate", "confirm"))
                         .sub("info", leaf(p))
                         .sub("reload", leaf(p)))
                 .build();
