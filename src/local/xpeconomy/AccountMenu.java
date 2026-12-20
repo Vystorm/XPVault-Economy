@@ -60,21 +60,19 @@ final class AccountMenu {
         if (player.hasPermission("xpeconomy.pay") && XPVaultEconomy.enabled(plugin, Feature.PAYMENTS))
             buttons.add(new DialogButton(lang.component(player, "account.transfer"), lang.component(player, "account.transfer-hover"),
                     (p, response) -> openTransfer(p, "", "", null)));
+        // 1.33.0: same order as the account screen: everyday features first, payment settings and leaderboard last
         if (player.hasPermission("xpeconomy.pay") && XPVaultEconomy.enabled(plugin, Feature.REQUESTS))
             buttons.add(new DialogButton(lang.component(player, "client.panel-more-requests"), (p, r) -> plugin.dispatch(p, "economy", new String[]{"requests"})));
-        if (player.hasPermission("xpeconomy.pay") && (XPVaultEconomy.enabled(plugin, Feature.LIMITS) || XPVaultEconomy.enabled(plugin, Feature.REQUESTS)))
-            buttons.add(new DialogButton(lang.component(player, "qol.settings"), (p, r) -> plugin.openPaymentSettings(p)));
-        if (player.hasPermission("xpeconomy.cheque") && XPVaultEconomy.enabled(plugin, Feature.CHEQUES))
-            buttons.add(new DialogButton(lang.component(player, "qol.cheques"), (p, r) -> plugin.dispatch(p, "economy", new String[]{"cheque"})));
         if (requestFormOffered(player))
             buttons.add(new DialogButton(lang.component(player, "account.request"), lang.component(player, "account.request-hover"),
                     (p, response) -> openRequestForm(p, null, "", "", "", null)));
-        if (player.hasPermission("xpeconomy.top") && XPVaultEconomy.enabled(plugin, Feature.LEADERBOARD))
-            buttons.add(new DialogButton(lang.component(player, "account.leaderboard"), lang.component(player, "account.leaderboard-hover"),
-                    (p, response) -> openLeaderboard(p, 1)));
+        if (XPVaultEconomy.enabled(plugin, Feature.STATEMENTS))
+            buttons.add(new DialogButton(lang.component(player, "statement.title"), (p, response) -> plugin.openStatement(p)));
         if (player.hasPermission("xpeconomy.bank") && plugin.banksEnabled())
             buttons.add(new DialogButton(lang.component(player, "account.banks"), lang.component(player, "account.banks-hover"),
                     (p, response) -> plugin.openBanks(p)));
+        if (player.hasPermission("xpeconomy.cheque") && XPVaultEconomy.enabled(plugin, Feature.CHEQUES))
+            buttons.add(new DialogButton(lang.component(player, "qol.cheques"), (p, r) -> plugin.dispatch(p, "economy", new String[]{"cheque"})));
         if (player.hasPermission("xpeconomy.standing") && plugin.standingOrdersEnabled())
             buttons.add(new DialogButton(lang.component(player, "account.standing"), lang.component(player, "account.standing-hover"),
                     (p, response) -> plugin.openStandingOrders(p)));
@@ -84,8 +82,11 @@ final class AccountMenu {
         if (player.hasPermission("xpeconomy.term") && plugin.termDepositsEnabled())
             buttons.add(new DialogButton(lang.component(player, "account.term"), lang.component(player, "account.term-hover"),
                     (p, response) -> plugin.openTermDeposits(p)));
-        if (XPVaultEconomy.enabled(plugin, Feature.STATEMENTS))
-            buttons.add(new DialogButton(lang.component(player, "statement.title"), (p, response) -> plugin.openStatement(p)));
+        if (player.hasPermission("xpeconomy.pay") && (XPVaultEconomy.enabled(plugin, Feature.LIMITS) || XPVaultEconomy.enabled(plugin, Feature.REQUESTS)))
+            buttons.add(new DialogButton(lang.component(player, "qol.settings"), (p, r) -> plugin.openPaymentSettings(p)));
+        if (player.hasPermission("xpeconomy.top") && XPVaultEconomy.enabled(plugin, Feature.LEADERBOARD))
+            buttons.add(new DialogButton(lang.component(player, "account.leaderboard"), lang.component(player, "account.leaderboard-hover"),
+                    (p, response) -> openLeaderboard(p, 1)));
         buttons.add(new DialogButton(lang.component(player, "account.refresh"), (p, response) -> open(p)));
         if (plugin.webAvailable())
             buttons.add(new DialogButton(lang.component(player, "account.web"), lang.component(player, "account.web-hover"),

@@ -161,15 +161,14 @@ account:
   web-hover: Sua conta XP, pagamentos e leaderboard no navegador ou a sobreposição no jogo
 transfer:
   title: Envie XP
-  intro: 'Seu saldo: {amount}. O destinatário precisa de uma conta conhecida, você confirma antes de pagar.'
+  intro: "Seu saldo: {amount}. Você confirma no próximo passo."
   target: Jogador
   amount: Montante ({currency})
   continue: Continue
   confirm-title: Confirme o pagamento
   confirm-question: <gold>Enviar {amount} para {player}?
   confirm-note: <gray>O XP é tirado do seu bar de experiência imediatamente.
-  level-preview: 'Atual: nível {current_level}, {current_progress}/{current_need} XP, {current_balance}. Após o pagamento:
-    nível {projected_level}, {projected_progress}/{projected_need} XP, {projected_balance}.'
+  level-preview: "Nível {current_level} → {projected_level} · Saldo {current_balance} → {projected_balance}"
   preview: 'Revisão {amount} a {player}: nível {current_level} ({current_progress}/{current_need} XP) → Nível {projected_level}
     ({projected_progress}/{projected_need} XP). Confirme na próxima tela para enviar.'
   preview-expired: <red>Previsão do pagamento expirada. Comece de novo.
@@ -347,34 +346,32 @@ client:
   payment-text: de {player}
   panel-balance: Saldo
   panel-level: Nível
-  panel-limit: Limite
+  panel-limit: "Limite"
+  panel-account: "Seu XP"
   panel-reward: Bônus online
   panel-reward-next: Próximo pagamento {next_xp} XP (Streak {streak})
-  panel-goal: Golo da poupança
-  panel-goal-default: Golo da poupança
-  panel-goal-progress: '{label}: {current} / {target}'
+  panel-goal: "Meta de poupança"
   panel-goal-notify: Você será notificado quando o alvo for atingido.
-  panel-pay: Envie XP
+  panel-pay: "Enviar XP"
   panel-pay-target: Jogador
-  panel-pay-amount: XP pontos
-  panel-pay-submit: Antevisão do pagamento
+  panel-pay-amount: "Pontos de XP"
+  panel-pay-submit: "Revisar pagamento"
   panel-pay-favorite: Beneficiário salvo
   panel-pay-favorite-none: Escolha pelo nome
-  panel-pay-preview-title: Reveja o pagamento
-  panel-pay-preview: 'Envie {amount} para {player}: nível {current_level} → {projected_level}; saldo {current_balance} → {projected_balance}.'
-  panel-pay-confirm: Confirme o pagamento
+  panel-pay-preview-title: "Confira o pagamento"
+  panel-pay-confirm: "Confirmar pagamento"
   panel-pay-cancel: Cancelar
-  panel-top: Líder
+  panel-top: "Classificação"
   panel-top-loading: Carregando a tabela de classificação...
   panel-top-rank: '#'
   panel-top-name: Jogador
   panel-top-amount: XP pontos
   panel-top-own: 'Seu posto: #{rank} - {amount}'
-  panel-refresh: Atualizar
-  panel-web: Abra na web
+  panel-refresh: "Atualizar"
+  panel-web: "Abrir na web"
   panel-settings: Configurações do servidor
   hud-bonus: Bônus +{next_xp} XP em {time}
-  panel-hud-settings: HUD display
+  panel-hud-settings: "Exibição do HUD"
   panel-more: Mais
   panel-more-requests: Pedidos de pagamento
   panel-more-request: "Pedir XP"
@@ -530,12 +527,13 @@ bank:
   dialog-title: XP bancos
   dialog-intro: XP em um banco é compartilhado com seus membros, seguro quando você morre e não faz parte de sua barra XP
     ou da tabela de classificação.
+  dialog-none: "<gray>Você ainda não faz parte de nenhum banco de XP."
   dialog-bank: '{bank} ({amount})'
-  dialog-name: Nome de um novo banco (3-16 letras, dígitos, _ ou -)
+  dialog-name: "Novo banco (3-16 letras, dígitos, _ ou -)"
   dialog-create: Criar banco
   dialog-bank-title: XP banco {bank}
   dialog-yours: 'Seu próprio saldo: {amount}'
-  dialog-member: Nome do jogador (para adicionar ou remover membros)
+  dialog-member: "Nome do membro"
   dialog-deposit: Depósito
   dialog-withdraw: Retirar
   dialog-add: Adicionar membro

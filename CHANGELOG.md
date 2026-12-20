@@ -1,3 +1,13 @@
+## 1.33.0-26.2 — 2026-12-20
+
+- Tidier XP account screen (`/economy`, `/vmenu`): your balance comes first, then "Send XP" and the feature buttons; savings goal, online bonus and leaderboard follow below. The top box is called "Your XP" instead of repeating "Balance".
+- The "Send XP" button is gone from the "More" row of the screen, because the pay form right above already does it. Players without the screen still get it in the dialog.
+- "More" buttons in a clearer order: payment requests, request XP, statement, banks, cheques, standing orders, donation goals, term deposits, then payment settings and the full leaderboard. The account dialog uses the same order.
+- The payment review on the screen shows player, amount, level and balance as rows instead of one long sentence. The `/pay` confirm dialog has a short "Level 12 → 11 · Balance … → …" line.
+- Savings goal box: the numbers are shown once, on the bar; a goal with its own name shows that name.
+- Shorter field names in the XP bank dialogs ("Member name", "New bank"), and the empty bank list no longer tells you a command while the create field sits right below it.
+- Fixed several wrong translations on the account screen (French, Italian, Portuguese, Russian).
+
 ## 1.32.0-26.2 — 2026-12-16
 
 - Runs on Folia. Balance changes, the online bonus and the HUD reach each player on his own thread there. Paper, Purpur and Spigot work as before.

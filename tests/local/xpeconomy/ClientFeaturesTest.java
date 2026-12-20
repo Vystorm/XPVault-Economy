@@ -224,15 +224,41 @@ class ClientFeaturesTest {
         assertEquals(List.of("Alex:250"), economy.transfers);
     }
 
+    @Test void payReviewShowsRowsAndTheScreenPutsPayingFirst() throws Exception {
+        Lang lang = lang();
+        Player payer = player(Set.of("xpeconomy.balance", "xpeconomy.pay", "xpeconomy.top"));
+        Economy economy = new Economy();
+        UUID targetId = UUID.randomUUID();
+        OfflinePlayer target = fake(OfflinePlayer.class, Map.of("getName", a -> "Alex", "getUniqueId", a -> targetId));
+        economy.known.put("Alex", target);
+        economy.byId.put(targetId, target);
+        AccountPanel panel = new AccountPanel(null, Vystorm.vystorm_core.panel.PanelsInterface.DEFAULT, economy, lang);
+        Session session = new Session();
+
+        String before = PanelTesting.render("xpvaulteconomy:konto", panel.render(context(payer, lang, session)), payer).toString();
+        assertTrue(before.contains("\"Your XP\""), before);
+        assertTrue(before.indexOf("\"pay\"") < before.indexOf("Next payout"), "pay form above the online bonus: " + before);
+        assertTrue(before.indexOf("Next payout") < before.indexOf("Loading the leaderboard"), before);
+
+        PanelAction action = fake(PanelAction.class, Map.of("player", a -> payer, "session", a -> session, "refresh", a -> null));
+        assertTrue(panel.pay(action, Map.of("target", "Alex", "amount", "250")).success());
+        JsonObject review = PanelTesting.render("xpvaulteconomy:konto", panel.render(context(payer, lang, session)), payer);
+        String text = review.toString();
+        assertNotNull(PanelTesting.find(review, "pay-confirm"));
+        assertNull(PanelTesting.find(review, "pay"), "the form gives way to the review");
+        assertTrue(text.contains("\"Alex\"") && text.contains("\"250 XP points\""), text);
+        assertTrue(text.contains("1000 XP points → 750 XP points"), text);
+    }
+
     @Test void moreButtonsNeedTheFeatureAndItsPermission() {
         Set<String> all = Set.of("xpeconomy.balance", "xpeconomy.pay", "xpeconomy.top", "xpeconomy.bank",
                 "xpeconomy.fund", "xpeconomy.standing", "xpeconomy.term", "xpeconomy.cheque");
         assertEquals(List.of(AccountPanel.More.values()), AccountPanel.more(all::contains, feature -> true));
         assertEquals(List.of(AccountPanel.More.STATEMENT), AccountPanel.more(Set.of("xpeconomy.balance")::contains, feature -> true));
-        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.SETTINGS, AccountPanel.More.STATEMENT),
+        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.STATEMENT, AccountPanel.More.SETTINGS),
                 AccountPanel.more(Set.of("xpeconomy.balance", "xpeconomy.pay")::contains, feature -> true));
-        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.SETTINGS, AccountPanel.More.CHEQUES, AccountPanel.More.FUNDS,
-                        AccountPanel.More.STATEMENT, AccountPanel.More.LEADERBOARD),
+        assertEquals(List.of(AccountPanel.More.TRANSFER, AccountPanel.More.REQUESTS, AccountPanel.More.STATEMENT, AccountPanel.More.CHEQUES,
+                        AccountPanel.More.FUNDS, AccountPanel.More.SETTINGS, AccountPanel.More.LEADERBOARD),
                 AccountPanel.more(all::contains, feature -> feature != AccountPanel.More.BANKS
                         && feature != AccountPanel.More.STANDING && feature != AccountPanel.More.TERM),
                 "features switched off in the config get no button");
@@ -253,8 +279,10 @@ class ClientFeaturesTest {
         AccountPanel panel = new AccountPanel(null, Vystorm.vystorm_core.panel.PanelsInterface.DEFAULT, economy, lang);
         JsonObject written = PanelTesting.render("xpvaulteconomy:konto", panel.render(context(player, lang, new Session())), player);
         List<String> ids = PanelTesting.ids(written);
-        for (String shown : List.of("more-transfer", "more-requests", "more-banks", "more-statement"))
+        for (String shown : List.of("more-requests", "more-banks", "more-statement"))
             assertNotNull(PanelTesting.find(written, shown), shown + " in " + ids);
+        assertNull(PanelTesting.find(written, "more-transfer"), "the pay form on the screen already sends XP (1.33.0)");
+        assertTrue(ids.indexOf("more-statement") < ids.indexOf("more-banks"), "everyday features first: " + ids);
         assertNull(PanelTesting.find(written, "more-term"), "term deposits are switched off");
         for (String hidden : List.of("more-funds", "more-standing", "more-leaderboard"))
             assertNull(PanelTesting.find(written, hidden), hidden + " needs its permission");

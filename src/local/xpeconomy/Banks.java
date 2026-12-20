@@ -343,7 +343,7 @@ final class Banks {
         if (notice != null) body.add(DialogBody.plainMessage(notice));
         body.add(DialogBody.plainMessage(lang.component(player, "bank.dialog-intro")));
         List<BankLedger.Bank> banks = ledger.of(player.getUniqueId());
-        if (banks.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "bank.none")));
+        if (banks.isEmpty()) body.add(DialogBody.plainMessage(lang.component(player, "bank.dialog-none")));
         List<DialogButton> buttons = new ArrayList<>();
         for (BankLedger.Bank bank : banks)
             buttons.add(new DialogButton(lang.component(player, "bank.dialog-bank", "bank", bank.name(), "amount", plugin.formatPoints(player, bank.balance())),

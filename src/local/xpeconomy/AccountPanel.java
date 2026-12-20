@@ -94,13 +94,14 @@ final class AccountPanel {
     enum More {
         TRANSFER("more-transfer", "account.transfer", "xpeconomy.pay"),
         REQUESTS("more-requests", "client.panel-more-requests", "xpeconomy.pay"),
-        SETTINGS("payment-settings", "qol.settings", "xpeconomy.pay"),
-        CHEQUES("issue-cheques", "qol.cheques", "xpeconomy.cheque"),
-        BANKS("more-banks", "account.banks", "xpeconomy.bank"),
-        FUNDS("more-funds", "account.fund", "xpeconomy.fund"),
-        STANDING("more-standing", "account.standing", "xpeconomy.standing"),
-        TERM("more-term", "account.term", "xpeconomy.term"),
+        // 1.33.0: everyday features first, payment settings and the full leaderboard last
         STATEMENT("more-statement", "statement.title", "xpeconomy.balance"),
+        BANKS("more-banks", "account.banks", "xpeconomy.bank"),
+        CHEQUES("issue-cheques", "qol.cheques", "xpeconomy.cheque"),
+        STANDING("more-standing", "account.standing", "xpeconomy.standing"),
+        FUNDS("more-funds", "account.fund", "xpeconomy.fund"),
+        TERM("more-term", "account.term", "xpeconomy.term"),
+        SETTINGS("payment-settings", "qol.settings", "xpeconomy.pay"),
         LEADERBOARD("more-leaderboard", "account.leaderboard", "xpeconomy.top");
 
         final String id;
@@ -163,71 +164,19 @@ final class AccountPanel {
         String language = lang.language(player);
         Panel page = Panel.page(ctx.text("menu.title")).icon(Ui.item(Material.EXPERIENCE_BOTTLE)).size(Panel.Size.MEDIUM);
         long[] level = BalanceRanking.levelProgress(balance);
-        page.child(Ui.section(ctx.text("client.panel-balance")).children(
+        // 1.33.0: most-used first (balance, send XP, the feature buttons), then goal, online bonus and leaderboard
+        page.child(Ui.section(ctx.text("client.panel-account")).children(
                 Ui.kv().keyWidth(90)
                         .row(ctx.text("client.panel-balance"), plugin.formatPoints(language, balance))
                         .row(ctx.text("client.panel-level"), Long.toString(level[0]))
                         .row(ctx.text("client.panel-limit"), plugin.formatPoints(language, plugin.maxBalance())),
                 Ui.progress(level[1], Math.max(1, level[2])).id("level-progress")
                         .label(level[1] + " / " + level[2])));
-        PersonalEconomyPrefs.Goal goal = plugin.goal(player);
-        if (goal != null) {
-            long progress = Math.min(balance, goal.target());
-            Ui.Section goalSection = Ui.section(ctx.text("client.panel-goal"))
-                    .child(Ui.text(ctx.text("client.panel-goal-progress", "label", goal.label().isBlank()
-                            ? ctx.text("client.panel-goal-default") : goal.label(),
-                            "current", plugin.formatPoints(language, balance),
-                            "target", plugin.formatPoints(language, goal.target()))))
-                    .child(Ui.progress(progress, goal.target()).id("goal-progress")
-                            .label(plugin.formatPoints(language, progress) + " / " + plugin.formatPoints(language, goal.target())));
-            if (goal.notifyOnReach()) goalSection.child(Ui.text(ctx.text("client.panel-goal-notify")));
-            page.child(goalSection);
-        }
-        page.child(rewardSection(ctx, plugin.rewardView(player.getUniqueId(), true), language));
-        if (player.hasPermission("xpeconomy.pay") && plugin.paymentsEnabled()) {
-            PendingPay pending = ctx.session().get(PENDING_PAY);
-            if (pending != null && System.currentTimeMillis() - pending.createdAt() > PENDING_PAY_MILLIS) {
-                ctx.session().remove(PENDING_PAY);
-                pending = null;
-            }
-            if (pending != null) {
-                XpPaymentPreview preview = XpPaymentPreview.of(pending.balance(), pending.amount());
-                Ui.Section previewSection = Ui.section(ctx.text("client.panel-pay-preview-title"))
-                        .child(Ui.text(ctx.text("client.panel-pay-preview", "amount", plugin.formatPoints(language, pending.amount()),
-                                "player", pending.targetName(), "current_level", preview.currentLevel(),
-                                "projected_level", preview.projectedLevel(), "current_balance", plugin.formatPoints(language, preview.before()),
-                                "projected_balance", plugin.formatPoints(language, preview.after()))))
-                        .child(Ui.progress(preview.projectedProgress(), Math.max(1L, preview.projectedNeed()))
-                                .id("pay-projected-level")
-                                .label(preview.projectedProgress() + " / " + preview.projectedNeed()));
-                Ui.Button confirm = Ui.button("pay-confirm").label(ctx.text("client.panel-pay-confirm"))
-                        .primary().onClick(this::confirmPay);
-                Ui.Button cancel = Ui.button("pay-cancel").label(ctx.text("client.panel-pay-cancel"))
-                        .ghost().onClick(action -> {
-                            action.session().remove(PENDING_PAY);
-                            action.refresh();
-                            return Result.ok();
-                        });
-                page.child(previewSection.child(Ui.buttons(confirm, cancel)));
-            } else {
-                Ui.Form form = Ui.form("pay", ctx.text("client.panel-pay-submit")).children(
-                            Ui.input("target", ctx.text("client.panel-pay-target")).chars(Ui.Chars.NAME).maxLength(16),
-                            // Integer field, not a number range: the client allows at most 100,000 steps per range.
-                            Ui.input("amount", ctx.text("client.panel-pay-amount")).chars(Ui.Chars.INTEGER)
-                                    .maxLength(Long.toString(plugin.maxBalance()).length()).value("1"));
-                List<PersonalEconomyPrefs.Payee> favorites = plugin.favorites(player);
-                if (!favorites.isEmpty()) {
-                    Ui.Select select = Ui.select("favorite", ctx.text("client.panel-pay-favorite"))
-                            .option("", ctx.text("client.panel-pay-favorite-none")).value("");
-                    for (PersonalEconomyPrefs.Payee favorite : favorites)
-                        select.option(favorite.uuid().toString(), favorite.name());
-                    form.children(select);
-                }
-                form.onSubmit(this::pay);
-                page.child(Ui.section(ctx.text("client.panel-pay")).children(form));
-            }
-        }
+        boolean payForm = player.hasPermission("xpeconomy.pay") && plugin.paymentsEnabled();
+        if (payForm) page.child(paySection(ctx, language));
         List<More> more = more(player::hasPermission, plugin::featureEnabled);
+        // the pay form above already sends XP: no second "Send XP" button that opens the same as a dialog
+        if (payForm) more.remove(More.TRANSFER);
         boolean requestForm = requestOffered(player);
         if (!more.isEmpty() || requestForm) {
             List<Ui.Button> buttons = new ArrayList<>();
@@ -239,6 +188,18 @@ final class AccountPanel {
             page.child(Ui.section(ctx.text("client.panel-more")).children(Ui.buttons(buttons.toArray(Ui.Button[]::new)).wrap()));
         }
         if (requestForm && Boolean.TRUE.equals(ctx.session().get(REQ_OPEN))) page.child(requestSection(ctx));
+        PersonalEconomyPrefs.Goal goal = plugin.goal(player);
+        if (goal != null) {
+            long progress = Math.min(balance, goal.target());
+            Ui.Section goalSection = Ui.section(ctx.text("client.panel-goal"));
+            // the heading already says "Savings goal": only an own name is shown, the numbers sit on the bar
+            if (!goal.label().isBlank()) goalSection.child(Ui.text(goal.label()));
+            goalSection.child(Ui.progress(progress, goal.target()).id("goal-progress")
+                    .label(plugin.formatPoints(language, progress) + " / " + plugin.formatPoints(language, goal.target())));
+            if (goal.notifyOnReach()) goalSection.child(Ui.text(ctx.text("client.panel-goal-notify")).style(Ui.TextStyle.MUTED));
+            page.child(goalSection);
+        }
+        page.child(rewardSection(ctx, plugin.rewardView(player.getUniqueId(), true), language));
         if (player.hasPermission("xpeconomy.top") && plugin.leaderboardEnabled()) page.child(leaderboard(ctx, language));
         List<Ui.Button> footer = new ArrayList<>();
         footer.add(Ui.button("refresh").label(ctx.text("client.panel-refresh")).onClick(a -> {
@@ -254,6 +215,52 @@ final class AccountPanel {
         if (hudKey != null) footer.add(Ui.button("hud-settings").label(ctx.text("client.panel-hud-settings")).openSettings(hudKey));
         if (player.hasPermission("xpeconomy.admin")) footer.add(Ui.button("settings").label(ctx.text("client.panel-settings")).openSettings(AccountMenu.SETTINGS_KEY));
         return page.footer(footer.toArray(Ui.Button[]::new));
+    }
+
+    /** "Send XP": the form, or after "Preview payment" the review with Confirm and Cancel (1.33.0: rows, not a sentence). */
+    private Ui.Section paySection(PanelContext ctx, String language) {
+        PendingPay pending = ctx.session().get(PENDING_PAY);
+        if (pending != null && System.currentTimeMillis() - pending.createdAt() > PENDING_PAY_MILLIS) {
+            ctx.session().remove(PENDING_PAY);
+            pending = null;
+        }
+        if (pending != null) {
+            XpPaymentPreview preview = XpPaymentPreview.of(pending.balance(), pending.amount());
+            Ui.Button confirm = Ui.button("pay-confirm").label(ctx.text("client.panel-pay-confirm"))
+                    .primary().onClick(this::confirmPay);
+            Ui.Button cancel = Ui.button("pay-cancel").label(ctx.text("client.panel-pay-cancel"))
+                    .ghost().onClick(action -> {
+                        action.session().remove(PENDING_PAY);
+                        action.refresh();
+                        return Result.ok();
+                    });
+            return Ui.section(ctx.text("client.panel-pay-preview-title")).children(
+                    Ui.kv().keyWidth(90)
+                            .row(ctx.text("client.panel-pay-target"), pending.targetName())
+                            .row(ctx.text("client.panel-pay-amount"), plugin.formatPoints(language, pending.amount()))
+                            .row(ctx.text("client.panel-level"), preview.currentLevel() + " → " + preview.projectedLevel())
+                            .row(ctx.text("client.panel-balance"), plugin.formatPoints(language, preview.before())
+                                    + " → " + plugin.formatPoints(language, preview.after())),
+                    Ui.progress(preview.projectedProgress(), Math.max(1L, preview.projectedNeed()))
+                            .id("pay-projected-level")
+                            .label(preview.projectedProgress() + " / " + preview.projectedNeed()),
+                    Ui.buttons(confirm, cancel));
+        }
+        Ui.Form form = Ui.form("pay", ctx.text("client.panel-pay-submit")).children(
+                Ui.input("target", ctx.text("client.panel-pay-target")).chars(Ui.Chars.NAME).maxLength(16),
+                // Integer field, not a number range: the client allows at most 100,000 steps per range.
+                Ui.input("amount", ctx.text("client.panel-pay-amount")).chars(Ui.Chars.INTEGER)
+                        .maxLength(Long.toString(plugin.maxBalance()).length()).value("1"));
+        List<PersonalEconomyPrefs.Payee> favorites = plugin.favorites(ctx.player());
+        if (!favorites.isEmpty()) {
+            Ui.Select select = Ui.select("favorite", ctx.text("client.panel-pay-favorite"))
+                    .option("", ctx.text("client.panel-pay-favorite-none")).value("");
+            for (PersonalEconomyPrefs.Payee favorite : favorites)
+                select.option(favorite.uuid().toString(), favorite.name());
+            form.children(select);
+        }
+        form.onSubmit(this::pay);
+        return Ui.section(ctx.text("client.panel-pay")).children(form);
     }
 
     /** A "More" button: re-checks feature and permission, closes the panel and hands over to the feature's dialog. */

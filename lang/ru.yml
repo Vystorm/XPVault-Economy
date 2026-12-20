@@ -161,15 +161,14 @@ account:
   web-hover: Ваша учетная запись XP, платежи и таблица лидеров в браузере или внутриигровое наложение
 transfer:
   title: Отправить XP
-  intro: 'Ваш баланс: {amount}. Получатель нуждается в известном счете; вы подтверждаете перед оплатой.'
+  intro: "Ваш баланс: {amount}. Подтверждение на следующем шаге."
   target: Игрок
   amount: Количество ({currency})
   continue: Продолжать
   confirm-title: Подтвердить платеж
   confirm-question: <gold>Отправить {amount} на {player}?
   confirm-note: <gray>XP берется из вашего бара опыта немедленно.
-  level-preview: 'Текущий уровень: {current_level}, {current_progress}/{current_need} XP, {current_balance}. После оплаты:
-    уровень {projected_level}, {projected_progress}/{projected_need} XP, {projected_balance}.'
+  level-preview: "Уровень {current_level} → {projected_level} · Баланс {current_balance} → {projected_balance}"
   preview: 'Обзор {amount} - {player}: уровень {current_level} ({current_progress}/{current_need} XP) → уровень {projected_level}
     ({projected_progress}/{projected_need} XP). Подтвердите на следующем экране, чтобы отправить.'
   preview-expired: <red>Срок действия предоплаты истек. Начни сначала.
@@ -347,35 +346,32 @@ client:
   payment-text: от {player}
   panel-balance: Баланс
   panel-level: Уровень
-  panel-limit: предел
+  panel-limit: "Лимит"
+  panel-account: "Ваш XP"
   panel-reward: Онлайн бонус
   panel-reward-next: Следующая выплата {next_xp} XP (стрик {streak})
-  panel-goal: Цель экономии
-  panel-goal-default: Цель экономии
-  panel-goal-progress: '{label}: {current} / {target}'
+  panel-goal: "Цель накоплений"
   panel-goal-notify: Вы будете уведомлены, когда цель достигнута.
-  panel-pay: Отправить XP
+  panel-pay: "Отправить XP"
   panel-pay-target: Игрок
-  panel-pay-amount: XP баллов
-  panel-pay-submit: Предварительный просмотр оплаты
+  panel-pay-amount: "Очки XP"
+  panel-pay-submit: "Проверить платёж"
   panel-pay-favorite: Спасенный получатель
   panel-pay-favorite-none: Выберите имя
-  panel-pay-preview-title: Обзор платежа
-  panel-pay-preview: 'Отправить {amount} в {player}: уровень {current_level} → {projected_level}; баланс {current_balance}
-    → {projected_balance}.'
-  panel-pay-confirm: Подтвердить платеж
+  panel-pay-preview-title: "Проверка платежа"
+  panel-pay-confirm: "Подтвердить платёж"
   panel-pay-cancel: Отмена
-  panel-top: Руководитель
+  panel-top: "Рейтинг"
   panel-top-loading: Загрузить лид-борд...
   panel-top-rank: '#'
   panel-top-name: Игрок
   panel-top-amount: XP баллов
   panel-top-own: 'Ваш ранг: #{rank} - {amount}'
-  panel-refresh: освежить
-  panel-web: Открыто в Web
+  panel-refresh: "Обновить"
+  panel-web: "Открыть в вебе"
   panel-settings: Настройки сервера
   hud-bonus: Бонус +{next_xp} XP в {time}
-  panel-hud-settings: Дисплей HUD
+  panel-hud-settings: "Дисплей HUD"
   panel-more: Ещё
   panel-more-requests: Запросы на оплату
   panel-more-request: "Запросить XP"
@@ -531,12 +527,13 @@ bank:
   dialog-title: XP банков
   dialog-intro: XP в банке делится со своими членами, безопасно, когда вы умираете, и не является частью вашего XP бара или
     таблицы лидеров.
+  dialog-none: "<gray>Вы пока не состоите ни в одном XP-банке."
   dialog-bank: '{bank} ({amount})'
-  dialog-name: Название нового банка (3-16 буквы, цифры, _ или -)
+  dialog-name: "Новый банк (3-16 букв, цифр, _ или -)"
   dialog-create: Создать банк
   dialog-bank-title: XP банк {bank}
   dialog-yours: 'Собственный баланс: {amount}'
-  dialog-member: Имя игрока (для добавления или удаления участников)
+  dialog-member: "Имя участника"
   dialog-deposit: депозит
   dialog-withdraw: отозвать
   dialog-add: Добавить член
