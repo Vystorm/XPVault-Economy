@@ -1,3 +1,7 @@
+## 1.33.1-26.2 — 2026-12-22
+
+- config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 1.33.0-26.2 — 2026-12-20
 
 - Tidier XP account screen (`/economy`, `/vmenu`): your balance comes first, then "Send XP" and the feature buttons; savings goal, online bonus and leaderboard follow below. The top box is called "Your XP" instead of repeating "Balance".

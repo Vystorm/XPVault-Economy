@@ -15,11 +15,14 @@ economy:
   # New players are imported with the real XP they already have when they join for the first time.
   # Added once to imported experience on first login. The offline-account seed below is separate.
   first-join-grant: 0
+  # Balance of accounts that are created before the player has joined for the first time.
   starting-balance: 0
+  # Highest balance one account can reach. Needs a restart.
   maximum-balance: 2000000000
   # Currency names. Leave empty to use the names from the language files ("XP point"/"XP points",
   # "XP-Punkt"/"XP-Punkte"); set a text to use the same name for everyone.
   currency-singular: ''
+  # The name for more than one, e.g. "Coins".
   currency-plural: ''
   # Players who were offline get one chat line on their next join: "While you were away you received 1,500 XP in
   # 3 payments from Steve, Alex" (/pay and standing orders). This key is the switch of the away summary; off: offline
@@ -143,6 +146,7 @@ online-rewards:
   enabled: true
   # First payout: 2 real XP points after 60 seconds online.
   base-xp: 2.0
+  # Seconds online for each payout (1 to 604800).
   interval-seconds: 60
   # Every completed online minute raises the next payout by 2 %.
   growth-multiplier: 1.02
@@ -156,6 +160,7 @@ online-rewards:
   notifications:
     # A chat or action bar line for every payout. Off: the bonus is paid silently.
     enabled: true
+    # true = above the hotbar, false = in chat.
     action-bar: true
     # Leave empty to use reward.notification from the language files.
     # Custom plain text with placeholders: {xp}, {streak}, {next_xp}, {multiplier}, {balance}
