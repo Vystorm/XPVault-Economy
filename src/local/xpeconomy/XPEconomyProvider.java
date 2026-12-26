@@ -100,7 +100,7 @@ final class XPEconomyProvider implements Economy {
 
     @Override
     public boolean has(OfflinePlayer player, double amount) {
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, true);
         return points != null && plugin.balance(player) >= points;
     }
 
@@ -122,7 +122,7 @@ final class XPEconomyProvider implements Economy {
 
     @Override
     public EconomyResponse withdrawPlayer(OfflinePlayer player, double amount) {
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, true);
         if (points == null) return invalidAmount(player, amount);
         return response(plugin.withdraw(player, points));
     }
@@ -145,7 +145,7 @@ final class XPEconomyProvider implements Economy {
 
     @Override
     public EconomyResponse depositPlayer(OfflinePlayer player, double amount) {
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, false);
         if (points == null) return invalidAmount(player, amount);
         return response(plugin.deposit(player, points));
     }
@@ -160,10 +160,22 @@ final class XPEconomyProvider implements Economy {
         return depositPlayer(player, amount);
     }
 
-    private Long validateAmount(double amount) {
-        if (!Double.isFinite(amount) || amount < 0.0 || amount != Math.rint(amount) || amount > plugin.maxBalance())
-            return null;
-        return (long) amount;
+    /**
+     * Whole XP points for a Vault amount. Decimals are accepted (other plugins charge 9.99 or pay 12.5): a cost
+     * ({@code cost}: has/withdraw) rounds up, a payout rounds down, so rounding never creates XP. Floating-point noise
+     * within {@link #WHOLE_TOLERANCE} of a whole number counts as that number.
+     */
+    private Long validateAmount(double amount, boolean cost) {
+        if (!Double.isFinite(amount) || amount < 0.0 || amount > plugin.maxBalance()) return null;
+        return wholePoints(amount, cost);
+    }
+
+    static final double WHOLE_TOLERANCE = 1e-9;
+
+    static long wholePoints(double amount, boolean cost) {
+        double whole = Math.rint(amount);
+        if (Math.abs(amount - whole) < WHOLE_TOLERANCE) return (long) whole;
+        return (long) (cost ? Math.ceil(amount) : Math.floor(amount));
     }
 
     private EconomyResponse invalidAmount(OfflinePlayer player, double amount) {
@@ -247,7 +259,7 @@ final class XPEconomyProvider implements Economy {
     public EconomyResponse bankHas(String name, double amount) {
         return bankResult(name, ledger -> {
             long balance = ledger.get(name).map(BankLedger.Bank::balance).orElse(0L);
-            Long points = validateAmount(amount);
+            Long points = validateAmount(amount, true);
             if (points == null) return bankFailure("vault.bank-amount", balance);
             return balance >= points ? new EconomyResponse(amount, balance, EconomyResponse.ResponseType.SUCCESS, "")
                     : bankFailure("vault.bank-insufficient", balance);
@@ -268,7 +280,7 @@ final class XPEconomyProvider implements Economy {
         return bankResult(name, ledger -> {
             synchronized (plugin.transactionLock()) {
                 long balance = ledger.get(name).map(BankLedger.Bank::balance).orElse(0L);
-                Long points = validateAmount(amount);
+                Long points = validateAmount(amount, !deposit);
                 if (points == null) return bankFailure("vault.bank-amount", balance);
                 if (deposit && !plugin.bankDepositsEnabled()) return bankFailure("bank.error.deposit-denied", balance);
                 if (points == 0) return new EconomyResponse(0.0, balance, EconomyResponse.ResponseType.SUCCESS, "");

@@ -1,8 +1,8 @@
 # Languages
 
-Bundled translations: French (`fr`), Brazilian Portuguese (`pt_br`), Italian (`it`), Russian (`ru`), alongside the existing languages. Translated tutorials are included when the plugin has an English tutorial.
+Bundled translations: French (`fr`), Spanish (`es`), Brazilian Portuguese (`pt_br`), Italian (`it`), Russian (`ru`), alongside the existing languages. Translated tutorials are included when the plugin has an English tutorial.
 
-With Vystorm Core, select a language in Settings ? Language or use `/language fr`, `/language pt_br`, `/language it`, `/language ru`. `/language auto` follows the Minecraft client. Regional locales fall back to the base language; Portuguese from Portugal falls back to Brazilian Portuguese.
+With Vystorm Core, select a language in Settings ? Language or use `/language fr`, `/language es`, `/language pt_br`, `/language it`, `/language ru`. `/language auto` follows the Minecraft client. Regional locales fall back to the base language; Portuguese from Portugal falls back to Brazilian Portuguese.
 
 The first load copies missing bundles to `plugins/<plugin>/lang/`. Administrators can edit these UTF-8 YAML files. Existing custom translations are preserved. Keep keys, `{placeholders}`, format specifiers, markup tags and command identifiers unchanged.
 

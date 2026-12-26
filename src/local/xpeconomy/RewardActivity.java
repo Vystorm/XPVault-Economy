@@ -34,9 +34,23 @@ final class RewardActivity implements Listener {
         Window w = players.get(id); long timeout = grace.getAsLong();
         return timeout > 0 && w != null && clock.getAsLong() - w.lastAction >= timeout;
     }
+    /**
+     * Only a move into another block counts: head turns, small steps inside one block, drifting in water (unless the
+     * player swims on purpose) and riding a vehicle do not, so water-stream or minecart AFK pools earn nothing.
+     */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void move(PlayerMoveEvent e) {
-        if (e.getTo() != null && !e.getFrom().equals(e.getTo())) action(e.getPlayer().getUniqueId());
+        org.bukkit.entity.Player player = e.getPlayer();
+        if (e.getTo() == null || !crossesBlock(e.getFrom(), e.getTo())) return;
+        // A minecart or boat can circle on its own; a mount (horse, pig, strider, camel) only walks when the rider steers.
+        if (player.isInsideVehicle() && !(player.getVehicle() instanceof org.bukkit.entity.LivingEntity)) return;
+        // Floating in a water stream or bubble column is an AFK pool; swimming or wading on the ground is the player moving.
+        // isInWater() is plain Bukkit (a bubble column is water too); Paper's isInWaterOrBubbleColumn() is missing on Spigot.
+        if (!player.isInsideVehicle() && player.isInWater() && !player.isSwimming() && !player.isOnGround()) return;
+        action(player.getUniqueId());
+    }
+    static boolean crossesBlock(org.bukkit.Location from, org.bukkit.Location to) {
+        return from.getBlockX() != to.getBlockX() || from.getBlockY() != to.getBlockY() || from.getBlockZ() != to.getBlockZ();
     }
     /**
      * Interactions and inventory clicks go through Core's stages like block break and place. Both only note that the

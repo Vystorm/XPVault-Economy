@@ -19,7 +19,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 /** The ranking xpvault:balance in Core's placeholders (Core 0.67.0). */
 class XpVaultRankingsTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final Plugin XPVAULT = PlaceholderTesting.plugin("XPVaultEconomy");
     private static final UUID ALEX = UUID.nameUUIDFromBytes("alex".getBytes()), SAM = UUID.nameUUIDFromBytes("sam".getBytes()),
             KIM = UUID.nameUUIDFromBytes("kim".getBytes()), HIDDEN = UUID.nameUUIDFromBytes("hidden".getBytes());

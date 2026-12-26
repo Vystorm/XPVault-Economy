@@ -36,7 +36,7 @@ import org.mockito.Mockito;
  * feature is off.
  */
 class SwitchesTest {
-    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn");
     private static final List<String> PLACEHOLDERS = List.of("balance", "balance_formatted", "level", "rank", "top", "bank_total",
             "banks_count", "goal_percent", "reward_streak", "reward_next_xp", "reward_remaining", "accounts");
     @TempDir Path dir;

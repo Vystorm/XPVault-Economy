@@ -1,0 +1,1165 @@
+# XPVaultEconomy – textos en español (formato MiniMessage, placeholders entre {llaves}).
+# Copia este archivo a <code>.yml (p. ej. fr.yml) para añadir un idioma. Las claves que falten usan el inglés.
+# Tras editarlo ejecuta /economy admin reload (o /vadmin language reload).
+area-flag:
+  online-rewards: "Recompensas en línea"
+  online-rewards-desc: "Denegar esta bandera pausa las recompensas de XP en línea en esta zona."
+  cheques: "Cobro de cheques"
+  cheques-desc: "Denegar esta bandera impide que los jugadores cobren cheques de XP en esta zona."
+currency:
+  singular: "punto de XP"
+  plural: "puntos de XP"
+common:
+  no-permission: "<red>No tienes permiso para hacer eso."
+  unknown-account: "Esta cuenta de jugador aún no se conoce."
+  players-only: "<red>Este comando solo lo pueden usar jugadores."
+  usage: "<gray>Uso: <yellow>{usage}"
+goal:
+  usage: "<yellow>Usa /economy goal [show|set <XP> [etiqueta]|clear|notify <on|off>]."
+  default-label: "Meta de ahorro"
+  none: "<gray>No hay ninguna meta de ahorro. Usa /economy goal set <XP> [etiqueta]."
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · aviso {notify}"
+  set: "<green>Meta de ahorro {label} fijada en {target}. Esto no reserva XP."
+  cleared: "<gray>Meta de ahorro borrada."
+  bad-target: "<red>Elige una meta de XP entera de 1 a {max}."
+  notify-usage: "<yellow>Usa /economy goal notify <on|off>."
+  notify-on: "<green>Aviso de meta activado. Si la meta ya se ha alcanzado, se te avisará ahora."
+  notify-off: "<gray>Aviso de meta desactivado."
+  notify-on-short: "activado"
+  notify-off-short: "desactivado"
+  reached: "<green>Meta de ahorro alcanzada: {label} ({target})."
+favorite:
+  usage: "<yellow>Usa /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Hasta 20 destinatarios."
+  empty: "<gray>No tienes destinatarios guardados. Añade uno con /economy favorite add <player>."
+  header: "<gold>Destinatarios guardados:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>{name} guardado como destinatario. Elígelo en el panel de la cuenta o en el diálogo de transferencia; el pago aún requiere confirmación."
+  removed: "<gray>{name} quitado de los destinatarios guardados."
+  limit: "<red>Puedes guardar como máximo {limit} destinatarios."
+  not-saved: "<gray>{name} no es un destinatario guardado."
+  choose: "Pagar a {name}"
+  choose-hover: "Haz clic para poner este destinatario en el formulario; todavía no se envía XP."
+button:
+  account: "Cuenta"
+  account-hover: "Clic: abre tu cuenta de XP"
+  pay: "Pagar"
+  pay-hover: "Clic: prepara /pay [jugador [puntos de XP]]"
+  pay-usage-hover: "Clic: prepara el comando"
+  fix: "Corregir"
+  fix-hover: "Clic: vuelve a preparar el comando"
+  reply: "Responder"
+  reply-hover: "Clic: paga XP a {player}"
+  admin-edit: "Editar saldo"
+  admin-edit-hover: "Clic: prepara /economy admin <give|take|set>"
+  web: "Web"
+  web-hover: "Clic: abre tu cuenta de XP en el navegador (o en la superposición con el cliente Vystorm)"
+balance:
+  console-usage: "<red>Consola: /economy balance <player>"
+  line: "<gold>{player} tiene {amount}."
+reward:
+  preview: "Empezando con la cartera vacía y recompensas sin interrupción: {hour} tras una hora, {eight} tras ocho horas."
+  status-full: "Cartera llena. Gasta XP para reanudar la bonificación."
+  status-area: "Bonificación en pausa en esta zona."
+  status-afk: "Bonificación en línea en pausa por inactividad. La racha {streak} se conserva; la actividad reanuda la acumulación."
+  notification: "<green>Bonificación en línea: +{xp} XP | Racha: {streak} | Siguiente pago: {next_xp} XP"
+  status-disabled: "<gray>Bonificación en línea: desactivada en este servidor."
+  status-none: "<gray>Bonificación en línea: ninguna racha activa."
+  status-active: "<green>Bonificación en línea: racha {streak}, siguiente pago {next_xp} XP en {seconds} s."
+  status-paused: "<yellow>Bonificación en línea en pausa: racha {streak}, vuelve a entrar en {minutes} min para conservarla."
+top:
+  bad-page: "<red>La página debe ser un número entero positivo: /baltop [página]"
+  unavailable: "<red>La clasificación no está disponible ahora mismo."
+  empty: "<gray>La clasificación de XP aún está vacía."
+  header: "<gold>Clasificación de XP – página {page}/{pages} ({total} cuentas{age})"
+  header-age: ", de hace {seconds} s"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (nivel {level})"
+  own: "<aqua>Tu puesto: </aqua>{line}"
+  previous: "« Atrás"
+  next: "Siguiente »"
+  page-hover: "Clic: página {page}"
+  dialog-title: "Clasificación de XP – página {page}/{pages}"
+pay:
+  usage: "<red>Uso: /pay [jugador [puntos de XP]] "
+  self: "No puedes pagarte XP a ti mismo."
+  bad-amount: "La cantidad debe ser un número entero positivo (p. ej. 500, 2.5k o 1m)."
+  sent: "<green>Has pagado {amount} a {player}."
+  received: "<green>{player} te ha pagado {amount}."
+  reverted: "{error}. El pago se ha revertido."
+error:
+  negative-amount: "Cantidad negativa"
+  insufficient: "No hay suficientes {currency}"
+  maximum-exceeded: "Saldo máximo de XP superado"
+  out-of-range: "Cantidad fuera del rango permitido"
+admin:
+  import-usage: "Uso: /economy admin import essentials|cmi [XP por 1 de dinero] [confirm]. Lee los saldos de EssentialsX (plugins/Essentials/userdata) o CMI (plugins/CMI/cmi.sqlite.db) y los añade como XP; sus archivos no cambian."
+  import-preview: "Importar de {source}: {accounts} jugadores, {xp} en total a {rate} XP por 1 de dinero ({skipped} omitidos: vacíos o ya importados). Aún no ha cambiado nada. Para importar: {command}"
+  import-done: "Importado de {source}: {xp} para {accounts} jugadores. {capped} cuentas alcanzaron el saldo máximo y recibieron menos. Cada jugador se importa una sola vez desde {source}."
+  import-none: "Nada que importar de {source} ({skipped} omitidos: vacíos o ya importados)."
+  import-failed: "No se pudo leer {source}: {reason}. ¿Existe la carpeta de datos del plugin?"
+  migration-failed: "No se pudo verificar la copia de seguridad de las carteras. Revisa el registro del servidor."
+  migration-preview: "Carteras guardadas: {accounts}, total {xp} XP. Copia verificada: migration-backups/{backup}."
+  migration-empty: "No se ha encontrado ningún archivo local de carteras guardado."
+  reloaded: "<green>Ajustes de XPVaultEconomy recargados (el almacenamiento y el límite de saldo necesitan un reinicio)."
+  info: "<gold>XPVaultEconomy: {accounts} cuentas, almacenamiento {storage}."
+  unknown-player: "<red>El servidor aún no conoce a este jugador."
+  bad-amount: "<red>La cantidad debe ser un número entero no negativo (p. ej. 500, 2.5k o 1m)."
+  new-balance: "<green>Nuevo saldo de {player}: {amount}."
+  history-usage: "<yellow>Uso: /economy admin history jugador [cantidad 1-50]"
+  history-empty: "<gray>No hay movimientos registrados de {player}."
+  history-header: "<gold>Últimos {count} movimientos de {player} (los más recientes primero):"
+  history-row: "<gray>{time} · {cause} con {other}: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Estado de la economía"
+    balance: "Saldo de un jugador"
+    top: "Clasificación"
+    give: "Dar XP"
+    take: "Quitar XP"
+    set: "Fijar saldo"
+    reload: "Recargar ajustes"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (tabla {table})"
+  loading: "<yellow>Las cuentas de XP aún se están cargando desde la base de datos; inténtalo de nuevo en un momento."
+vault:
+  bank-storage: "El almacenamiento de bancos de XP no está disponible"
+  bank-unknown: "Banco de XP desconocido"
+  bank-name: "Los nombres de banco necesitan de 3 a 16 letras, dígitos, _ o - y no deben estar en uso"
+  bank-not-empty: "El banco aún contiene XP; vacíalo primero"
+  bank-amount: "Las cantidades de XP deben ser números enteros no negativos"
+  bank-insufficient: "No hay suficiente XP en el banco"
+  bank-full: "El banco superaría el límite de saldo"
+  bank-not-owner: "No eres el propietario de este banco"
+  bank-not-member: "No eres miembro de este banco"
+  invalid-amount: "Las cantidades de XP deben ser números enteros no negativos"
+  invalid-amount-value: "Las cantidades de XP deben ser números enteros no negativos (recibido: {amount})"
+  unknown-account: "La cuenta del jugador no se conoce"
+  no-banks: "Las cuentas bancarias no son compatibles"
+  unsupported-currency: "Moneda compatible: xp"
+menu:
+  title: "Cuenta de XP"
+  description: "Saldo, pagos y bonificación en línea"
+account:
+  fund: "Metas de donación"
+  fund-hover: "Reunid XP juntos para una meta"
+  term: "Depósitos a plazo"
+  term-hover: "Bloquea XP durante un tiempo y recupéralo con intereses"
+  banks: "Bancos de XP"
+  banks-hover: "Botes de XP compartidos con otros jugadores, seguros al morir"
+  standing: "Órdenes permanentes"
+  standing-hover: "Paga a un jugador automáticamente cada día, semana u hora"
+  balance: "<gold>Saldo: {amount}"
+  info: "<gray>1 unidad de dinero es 1 punto de XP real. Límite: {limit}."
+  transfer: "Enviar XP"
+  transfer-hover: "Paga XP a un jugador"
+  leaderboard: "Clasificación"
+  leaderboard-hover: "La clasificación de XP de todas las cuentas"
+  request: "Pedir XP"
+  request-hover: "Pide XP a un jugador; confirma antes de que se mueva nada"
+  refresh: "Actualizar"
+  web: "Abrir en la web"
+  web-hover: "Tu cuenta de XP, pagos y clasificación en el navegador o en la superposición del juego"
+transfer:
+  title: "Enviar XP"
+  intro: "Tu saldo: {amount}. Confirmas en el siguiente paso."
+  target: "Jugador"
+  amount: "Cantidad ({currency})"
+  continue: "Continuar"
+  confirm-title: "Confirmar pago"
+  confirm-question: "<gold>¿Enviar {amount} a {player}?"
+  confirm-note: "<gray>La XP se descuenta de tu barra de experiencia inmediatamente."
+  level-preview: "Nivel {current_level} → {projected_level} · Saldo {current_balance} → {projected_balance}"
+  preview: "Revisa {amount} para {player}: nivel {current_level} ({current_progress}/{current_need} XP) → nivel {projected_level} ({projected_progress}/{projected_need} XP). Confirma en la siguiente pantalla para enviar."
+  preview-expired: "<red>La vista previa del pago ha caducado. Empieza de nuevo."
+  preview-changed: "<yellow>Los datos del pago han cambiado. Revisa la vista previa actualizada antes de confirmar."
+  confirm: "Confirmar"
+  done: "<green>Has pagado {amount} a {player}."
+settings:
+  first-join-grant-description: "XP añadida una vez a la experiencia importada cuando un jugador entra por primera vez."
+  first-join-grant: "Bono de primera entrada"
+  cheque-server-description: "Nombre del servidor impreso en los cheques. Vacío usa el MOTD."
+  cheque-server: "Servidor emisor"
+  banks-enabled: "Bancos de XP"
+  banks-enabled-description: "Bancos de XP compartidos (/economy bank); la XP que contienen está a salvo al morir y no cuenta en /baltop"
+  banks-max: "Bancos por jugador"
+  banks-max-description: "Cuántos bancos puede tener un jugador"
+  banks-members: "Miembros por banco"
+  banks-members-description: "Miembros además del propietario; pueden depositar y retirar"
+  banks-vault-api: "API de bancos de Vault"
+  banks-vault-api-description: "Permite que otros plugins usen los bancos de XP mediante Vault (crear, depositar, retirar)"
+  standing-enabled: "Órdenes permanentes"
+  standing-enabled-description: "Pagos periódicos a jugadores (/economy standing)"
+  standing-max: "Órdenes permanentes por jugador"
+  standing-max-description: "Cuántas órdenes puede tener un jugador"
+  standing-interval: "Intervalo mínimo (minutos)"
+  standing-interval-description: "Las órdenes no pueden ejecutarse más a menudo que esto"
+  standing-pause: "Pausa tras fallos"
+  standing-pause-description: "Pausa una orden tras este número de ejecuciones fallidas seguidas (0 = nunca)"
+  away-summary: "Resumen de ausencia"
+  away-summary-description: "Al entrar, muestra en una línea los pagos recibidos mientras estabas desconectado (/pay y órdenes permanentes)"
+  afk: "Pausa AFK tras segundos (0 = desactivada)"
+  afk-description: "Independiente del margen de reconexión; permite jugar tranquilo con un tiempo de espera generoso o 0."
+  section: "Economía de XP"
+  section-description: "Saldo inicial, moneda, bonificación en línea y clasificación. El almacenamiento y el límite de saldo solo en config.yml (reinicio)."
+  starting-balance: "Saldo inicial"
+  starting-balance-description: "XP para las cuentas creadas antes de la primera entrada del jugador (la XP real del jugador se añade al entrar)"
+  currency-singular: "Moneda (singular)"
+  currency-singular-description: "Nombre para exactamente 1 punto, p. ej. punto de XP (vacío = texto del archivo de idioma)"
+  currency-plural: "Moneda (plural)"
+  currency-plural-description: "Nombre para varios puntos, p. ej. puntos de XP (vacío = texto del archivo de idioma)"
+  rewards-enabled: "Bonificación en línea activada"
+  rewards-enabled-description: "Paga XP por el tiempo conectado; se aplica de inmediato"
+  base-xp: "Bonificación en línea: primer pago"
+  base-xp-description: "XP del primer pago de una racha"
+  growth: "Bonificación en línea: crecimiento"
+  growth-description: "Factor por intervalo completado (1.02 = +2 %)"
+  interval: "Bonificación en línea: intervalo (s)"
+  interval-description: "Tiempo conectado por pago"
+  grace: "Margen para volver a entrar (min)"
+  grace-description: "Cuánto tiempo se conserva la racha tras salir"
+  check-interval: "Intervalo de comprobación (ticks)"
+  check-interval-description: "Cada cuánto se comprueba la bonificación en línea (20 ticks = 1 s)"
+  show-status: "Estado en /money"
+  show-status-description: "Muestra la racha y el siguiente pago en /money"
+  notifications: "Mensaje de bonificación"
+  notifications-description: "Mensaje en cada pago"
+  action-bar: "Mensaje en la barra de acción"
+  action-bar-description: "Desactivado = mensaje en el chat"
+  message: "Texto del mensaje"
+  message-description: "Placeholders: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (vacío = texto del archivo de idioma)"
+  top-page-size: "Clasificación: entradas por página"
+  top-page-size-description: "Puestos por página en /baltop"
+  top-cache: "Clasificación: caché (s)"
+  top-cache-description: "Cuánto tiempo se reutiliza la clasificación ordenada (0 = recalcular siempre)"
+  history-max: "Diario de movimientos: entradas guardadas"
+  history-max-description: "Movimientos guardados para todo el servidor para el historial y los extractos (los más antiguos se van primero; de 500 a 20.000)"
+command:
+  account: cuenta
+web:
+  unavailable: "<red>La página web necesita Vystorm Core 0.24.0 o posterior con la plataforma web activada."
+  module:
+    title: "Cuenta de XP"
+    description: "Saldo, pagos, clasificación y bonificación en línea"
+  error:
+    offline: "Para esto tienes que estar en el juego: la XP se descuenta de tu barra de experiencia."
+    bad-action: "Acción desconocida (permitidas: give, take, set)."
+    bad-request: "Solicitud no válida."
+    busy: "Esta solicitud aún se está procesando. Espera un momento."
+  # Textos de la página web (navegador / superposición del cliente Vystorm); placeholders entre {llaves}.
+  ui:
+    goal:
+      title: "Meta de XP"
+      progress: "{progress} / {target} XP"
+      remaining: "Faltan {remaining} XP"
+    tab:
+      account: "Cuenta"
+      pay: "Pagar"
+      top: "Clasificación"
+      admin: "Admin"
+    loading: "Cargando…"
+    balance: "Saldo"
+    online: "En el juego"
+    offline: "Desconectado"
+    limit: "Límite: {limit}"
+    info: "1 unidad de dinero es 1 punto de XP real. El saldo sigue tu barra de experiencia en directo."
+    no-account: "Aún no tienes cuenta de XP. Se crea cuando entras al juego."
+    reward:
+      afk: "En pausa mientras estás inactivo. La racha se conserva; la actividad reanuda la bonificación."
+      title: "Bonificación en línea"
+      disabled: "La bonificación en línea está desactivada en este servidor."
+      none: "Ninguna racha activa. Quédate en el juego para empezar una."
+      active: "Racha {streak} · siguiente pago {xp} XP"
+      next-in: "Siguiente pago en {time}"
+      due: "El pago está pendiente…"
+      paused: "En pausa: vuelve a entrar en {minutes} min para conservar la racha {streak} (siguiente pago {xp} XP)."
+      rules: "Primer pago de {base} XP tras {interval}; cada intervalo completado sube el siguiente pago un {growth} %. Al salir, la racha se conserva {grace} min."
+    pay:
+      intro: "Tu saldo: {amount}. La XP se descuenta de tu barra de experiencia inmediatamente."
+      target: "Jugador"
+      amount: "Cantidad ({currency})"
+      submit: "Continuar"
+      confirm-title: "Confirmar pago"
+      confirm: "¿Enviar {amount} a {player}? La XP se descuenta de tu barra de experiencia inmediatamente."
+      confirm-button: "Pagar"
+      offline: "Entra al juego para pagar: la XP se descuenta de tu barra de experiencia."
+      sending: "Enviando…"
+      unsure: "El servidor no respondió a tiempo. Comprueba tu saldo: enviar el mismo formulario otra vez no puede pagar dos veces."
+    top:
+      empty: "La clasificación de XP aún está vacía."
+      rank: "Puesto"
+      player: "Jugador"
+      amount: "Saldo"
+      level: "Nivel"
+      you: "tú"
+      own: "Tu puesto: #{rank} – {amount}"
+      page: "Página {page} de {pages} · {total} cuentas"
+      age: "de hace {seconds} s"
+      previous: "« Atrás"
+      next: "Siguiente »"
+      refresh: "Actualizar"
+      pay: "Pagar"
+      pay-hint: "Pagar XP a {player}"
+    admin:
+      lookup-title: "Consultar un saldo"
+      lookup: "Consultar"
+      lookup-result: "{player}: {amount} (nivel {level})"
+      change-title: "Cambiar un saldo"
+      action: "Acción"
+      give: "Dar"
+      take: "Quitar"
+      set: "Fijar"
+      player: "Jugador"
+      amount: "Puntos de XP"
+      apply: "Aplicar"
+      confirm-title: "Confirmar cambio"
+      confirm-give: "¿Dar {amount} a {player}?"
+      confirm-take: "¿Quitar {amount} a {player}?"
+      confirm-set: "¿Fijar el saldo de {player} en {amount}?"
+      settings: "Ajustes del servidor"
+      settings-hint: "Saldo inicial, moneda, bonificación en línea y clasificación."
+      settings-open: "Abrir ajustes"
+      settings-game: "En el juego: /vsettings → Servidor → Economía de XP"
+# Mod de cliente Vystorm (HUD nativo, notificaciones y panel); los jugadores sin el mod conservan chat, barra de acción y diálogos.
+client:
+  summary-paid: "Total de bonificación en línea: {amount}."
+  payment-popups: "Usar una notificación para los pagos entrantes"
+  notices: "Avisos de bonificación en línea"
+  silent: "Silencioso"
+  summary: "Resumen cada 15 minutos"
+  each: "Cada pago"
+  settings-title: "Pantalla de la cuenta de XP"
+  settings-description: "Pantallas nativas del mod de cliente Vystorm (solo con el mod)."
+  hud: "Saldo en el HUD"
+  hud-description: "Muestra tu saldo de XP y la cuenta atrás de la bonificación en línea arriba a la derecha."
+  hud-title: "Cuenta de XP"
+  hud-balance: "{amount}"
+  hud-level: "Nivel {level}"
+  hud-reward-active: "Bonificación +{next_xp} XP en {seconds} s"
+  hud-reward-none: "Sin racha de bonificación"
+  reward-title: "Bonificación en línea +{xp} XP"
+  reward-text: "Racha {streak} · siguiente pago {next_xp} XP"
+  payment-title: "{amount} recibidos"
+  payment-text: "de {player}"
+  panel-balance: "Saldo"
+  panel-level: "Nivel"
+  panel-limit: "Límite"
+  panel-account: "Tu XP"
+  panel-reward: "Bonificación en línea"
+  panel-reward-next: "Siguiente pago {next_xp} XP (racha {streak})"
+  panel-goal: "Meta de ahorro"
+  panel-goal-notify: "Se te avisará cuando alcances la meta."
+  panel-pay: "Enviar XP"
+  panel-pay-target: "Jugador"
+  panel-pay-amount: "Puntos de XP"
+  panel-pay-submit: "Vista previa del pago"
+  panel-pay-favorite: "Destinatario guardado"
+  panel-pay-favorite-none: "Elegir por nombre"
+  panel-pay-preview-title: "Revisar pago"
+  panel-pay-confirm: "Confirmar pago"
+  panel-pay-cancel: "Cancelar"
+  panel-top: "Clasificación"
+  panel-top-loading: "Cargando la clasificación …"
+  panel-top-rank: "#"
+  panel-top-name: "Jugador"
+  panel-top-amount: "Puntos de XP"
+  panel-top-own: "Tu puesto: #{rank} – {amount}"
+  panel-refresh: "Actualizar"
+  panel-web: "Abrir en la web"
+  panel-settings: "Ajustes del servidor"
+  hud-bonus: "Bonificación +{next_xp} XP en {time}"
+  panel-hud-settings: "Pantalla del HUD"
+  panel-more: "Más"
+  panel-more-requests: "Solicitudes de pago"
+  panel-more-request: "Pedir XP"
+  panel-request: "Pedir XP"
+  panel-request-intro: "El jugador confirma la solicitud antes de que se mueva XP. Caduca a las 24 horas."
+  panel-request-choose: "Elegir jugador"
+  panel-request-player-chosen: "Jugador: {player}"
+  panel-request-player-hint: "En línea, cerca, reciente o buscar por nombre"
+  panel-request-player: "Jugador"
+  panel-request-player-type: "Nombre del jugador"
+  panel-request-amount: "Puntos de XP"
+  panel-request-purpose: "Motivo"
+  panel-request-purpose-hint: "De 1 a 80 caracteres; el jugador lo ve"
+  panel-request-send: "Enviar solicitud"
+  panel-request-close: "Cerrar"
+  panel-request-missing-player: "Primero elige un jugador."
+  panel-request-no-picker: "Escribe el nombre del jugador en el formulario."
+  panel-request-pick-title: "Pedir XP a"
+  panel-request-pick-subtitle: "El jugador que elijas recibe la solicitud"
+
+privacy:
+  title: "Visibilidad de la cuenta"
+  description: "Se aplica en este servidor sea cual sea el sistema de saldos. Tu propia vista y las consultas de admins autorizados siguen disponibles."
+  hidden: "Ocultar el saldo y la entrada en la clasificación a otros jugadores"
+  unavailable: "Este saldo no es público."
+  save-failed: "No se pudo guardar la visibilidad. El ajuste anterior sigue activo."
+  usage: "/economy privacy <on|off> — on oculta tu cuenta."
+  enabled: "Tu cuenta ahora está oculta en las clasificaciones públicas y en las consultas de saldo de jugadores."
+  disabled: "Tu cuenta puede volver a mostrarse públicamente."
+requests:
+  inbox-full: "El destinatario ya tiene 20 solicitudes abiertas."
+  resolved: "Solicitud {id} marcada como {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Movimientos guardados que coinciden: {rows}."
+  queue: "Solicitudes pendientes de revisión: {count}."
+  review-title: "Resolver solicitud"
+  server-capacity: "El servidor ha alcanzado su límite de solicitudes activas."
+  retry: "Puedes reintentar esta solicitud antes de que caduque."
+  join: "Tienes {count} solicitudes abiertas. La primera caduca en {time}. Revísalas con /economy requests."
+  cancel: "[Cancelar]"
+  cancelled: "Solicitud cancelada. No se ha movido XP."
+  created: "Se han creado {count} solicitudes por un total de {amount}. Aún no se ha movido XP."
+  received: "{player} pide {amount} para: {purpose}. Revísalo con /economy requests."
+  empty: "No tienes solicitudes de pago recientes."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Revisar pago]"
+  decline: "[Rechazar]"
+  declined: "Solicitud rechazada."
+  saved: "Preferencia de solicitudes guardada."
+  limits: "Tus límites de pago: {single} por transferencia, {daily} por día UTC (0 = sin límite). Usado/reservado hoy: {spent}. Estos límites se aplican a los pagos entre jugadores, no a tiendas/Vault ni a cambios de XP vanilla."
+  confirm: "¿Pagar {amount} a {player}? Motivo: {purpose}"
+  preview: "Saldo: {before} → {after}; nivel: {levelBefore} → {levelAfter}."
+  paid: "Pago completado."
+  review: "El resultado del pago necesita la revisión de un administrador. No envíes otro pago hasta que se haya comprobado."
+  dialog-title: "Pedir XP a {player}"
+  dialog-intro: "{player} recibe una solicitud y la confirma antes de que se mueva XP. Caduca a las 24 horas."
+  dialog-purpose: "Motivo"
+  dialog-send: "Enviar solicitud"
+  state:
+    cancelled: "cancelada"
+    open: "esperando tu confirmación (caduca en 24 horas)"
+    processing: "interrumpida o pendiente de verificación; no la repitas"
+    paid: "pagada"
+    declined: "rechazada"
+    failed: "no completada"
+    expired: "caducada"
+  error:
+    usage: "Usa /economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off, o limits [single daily]."
+    invalid: "Usa ID de jugador/solicitud válidos y valores enteros de XP de 0 a 2147483647. Las solicitudes requieren al menos 1 XP por pagador."
+    account: "Ese jugador no tiene ninguna cuenta conocida."
+    purpose: "Escribe un motivo de 1 a 80 caracteres sin caracteres de control."
+    capacity: "Se ha alcanzado el límite de solicitudes o reservas. Resuelve primero las existentes."
+    rate: "Puedes crear como máximo 16 solicitudes de pago por minuto."
+    blocked: "El destinatario ha bloqueado tus solicitudes de pago."
+    not-open: "Esa solicitud no está disponible, ha caducado o ya se ha gestionado."
+    single: "Este pago supera tu límite por transferencia. Cámbialo con /economy limits."
+    daily: "Este pago supera lo que te queda del límite del día UTC."
+    storage: "El almacenamiento de solicitudes/límites de pago no está disponible. No se ha iniciado ningún pago nuevo; pide a un administrador que lo revise."
+history:
+  scope: "Movimientos económicos registrados recientes (hasta {max} entradas en todo el servidor). No incluye cambios de XP vanilla; las entradas recientes pueden perderse en un fallo antes del siguiente guardado."
+  empty: "No hay movimientos registrados en tu cuenta."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Instantánea guardada en exports/{file}. Pide el archivo a un administrador."
+  unavailable: "No se pudo leer ni guardar el historial de movimientos. Tu saldo se gestiona por separado."
+  usage: "Usa /economy history o /economy history export."
+  cause:
+    fund: "Meta de donación"
+    term: "Depósito a plazo"
+    bank: "Banco de XP"
+    standing: "Orden permanente"
+    pay: "Pago de jugador"
+    debit: "Cargo de economía/API"
+    credit: "Abono de economía/API"
+    set: "Ajuste de saldo"
+
+# Editor de configuración de Core (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Archivo local"
+  storage-mysql: "MySQL (base de datos compartida de Vystorm)"
+cheque:
+  origin: "Cóbralo en el servidor emisor: {server}"
+  room: "Tu inventario tiene sitio para {count} cheques."
+  usage: "/economy cheque [XP] [1–64]. Agáchate y haz clic derecho para cobrar."
+  insufficient: "<red>Necesitas {amount} para eso."
+  no-space: "<red>Primero libera {count} espacios del inventario."
+  issued: "<green>{count} × {amount} ({total}). Agáchate y haz clic derecho para cobrar."
+  redeemed: "<green>Has cobrado un cheque de {amount} (emitido por {player})."
+  invalid: "<red>Este cheque no es válido o ya se ha cobrado."
+  full: "<red>Tu saldo de XP está demasiado lleno para este cheque. Sigue siendo válido."
+  unavailable: "<red>Los cheques no están disponibles ahora mismo. Un admin debería revisar el registro del servidor."
+  item-name: "Cheque de XP · {amount}"
+  item-issuer: "Emitido por {player}"
+  item-hint: "Agáchate y haz clic derecho para cobrar"
+  admin-info: "<gray>Cheques de XP pendientes: {count} por un valor total de {amount}."
+playermenu:
+  standing: "<aqua>Orden permanente a {player}"
+  standing-lore: "<gray>Págale automáticamente cada intervalo"
+  bank: "<light_purple>Añadir a {player} a tu banco de XP"
+  bank-lore: "<gray>Después podrá depositar y retirar"
+  pay: "<green>Pagar a {player}"
+  pay-lore: "<gray>Tu saldo: {amount}"
+  request: "<yellow>Pedir XP a {player}"
+  request-lore: "<gray>Confirma antes de que se mueva XP"
+  history: "<gold>Historial de movimientos de {player}"
+  history-lore: "<gray>Saldo: {amount} · últimos 10 movimientos en el chat"
+bank:
+  disabled: "<red>Los bancos de XP están desactivados en este servidor."
+  usage: "<yellow>Usa /economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK]."
+  created: "<green>Banco de XP {bank} creado. Añade miembros y deposita XP: /economy bank"
+  deposited: "<green>Has depositado {amount} en {bank}. Saldo del banco: {balance}."
+  withdrawn: "<green>Has retirado {amount} de {bank}. Saldo del banco: {balance}."
+  member-added: "<green>{player} ahora es miembro de {bank} y puede depositar y retirar."
+  member-removed: "<gray>{player} ya no es miembro de {bank}."
+  closed: "<gray>Banco de XP {bank} cerrado; su XP ha ido al propietario."
+  close-title: "¿Cerrar {bank}?"
+  close-question: "¿Cerrar el banco de XP {bank}? Sus {amount} van al propietario {player}. Esto no se puede deshacer."
+  none: "<gray>Aún no formas parte de ningún banco de XP. Crea uno con /economy bank create NAME"
+  list-header: "<gold>Bancos de XP ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · propietario {owner} · {members} miembros"
+  button-open: "[Abrir]"
+  button-open-hover: "Clic: muestra este banco"
+  button-manage: "[Gestionar]"
+  button-manage-hover: "Clic: deposita, retira y gestiona miembros en un diálogo"
+  info-balance: "<gold>Banco de XP {bank}: {amount}"
+  info-owner: "<gray>Propietario: {player}"
+  info-members: "<gray>Miembros: {players}"
+  info-no-members: "ninguno"
+  log-empty: "<gray>Aún no hay movimientos."
+  log-header: "<gray>Últimos movimientos:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "Bancos de XP"
+  dialog-intro: "La XP de un banco se comparte con sus miembros, está a salvo al morir y no forma parte de tu barra de XP ni de la clasificación."
+  dialog-none: "<gray>Aún no formas parte de un banco de XP."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Nuevo banco (3-16 letras, dígitos, _ o -)"
+  dialog-create: "Crear banco"
+  dialog-bank-title: "Banco de XP {bank}"
+  dialog-yours: "Tu propio saldo: {amount}"
+  dialog-member: "Nombre del miembro"
+  dialog-deposit: "Depositar"
+  dialog-withdraw: "Retirar"
+  dialog-add: "Añadir miembro"
+  dialog-remove: "Quitar miembro"
+  dialog-close: "Cerrar banco"
+  dialog-add-title: "Añadir a {player} a un banco"
+  dialog-add-intro: "Elige el banco al que debe unirse {player}. Los miembros pueden depositar y retirar."
+  admin-info: "<gray>Bancos de XP: {count} con {amount} en total."
+  error:
+    amount: "Escribe una cantidad entera de XP de al menos 1 (también 2.5k o 1m)."
+    unknown: "Ese banco de XP no existe o no eres miembro."
+    not-member: "Solo el propietario y los miembros pueden usar este banco."
+    not-owner: "Solo el propietario del banco puede hacer eso."
+    full: "El banco no puede contener tanta XP."
+    insufficient: "No tienes suficiente XP para eso."
+    player-full: "Tu saldo no puede recibir tanta XP; el banco la conserva."
+    owner-full: "El saldo del propietario no puede recibir la XP del banco; el banco sigue abierto."
+    name: "Los nombres de banco necesitan de 3 a 16 letras, dígitos, _ o -."
+    taken: "Ese nombre de banco ya está en uso."
+    owned: "Ya tienes {max} bancos."
+    member: "Ese jugador ya está en este banco (o no es un miembro que se pueda quitar)."
+    members: "Un banco puede tener como máximo {max} miembros."
+    account: "Esa cuenta de jugador aún no se conoce."
+    invalid: "Esa cantidad no es válida."
+    capacity: "El servidor ha alcanzado su límite de bancos."
+    storage: "Los bancos de XP no están disponibles ahora mismo; no se ha movido XP. Un admin debería revisar el registro del servidor."
+    deposit-denied: "No puedes depositar en esta tesorería."
+    spend-denied: "No puedes retirar de esta tesorería."
+    single-limit: "La retirada supera tu límite por pago."
+    daily-limit: "La retirada supera lo que te queda del límite diario."
+fund:
+  digest: "{title} ha recibido {amount} en aportaciones."
+  waiting: "Pendiente de pago"
+  refunding: "Reembolsos pendientes"
+  refund-wait: "Libera {space} XP de espacio en la cartera para tu reembolso de {title}."
+  awaiting: "Pendiente de pago. Libera {space} XP de espacio en la cartera para {title}."
+  title: "🎯 Metas de donación"
+  close: "Cerrar"
+  intro: "Reunid XP juntos: si se alcanza la meta, el propietario la recibe; si antes vence el plazo, todos recuperan su XP."
+  none: "<gray>No hay metas de donación abiertas."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>de {owner} · {raised}/{target} ({percent} %) · quedan {time}"
+  button-create: "＋ Abrir una meta"
+  button-donate: "Donar a #{id} {title}"
+  button-cancel: "Cancelar #{id}"
+  button-open: "Abrir meta"
+  button-give: "Donar"
+  create-title: "Nueva meta de donación"
+  create-intro: "Un título, una meta (al menos {min}) y una duración de hasta {days} días."
+  input-title: "Título"
+  input-target: "Meta"
+  input-days: "Días"
+  donate-title: "Donar: {title}"
+  opened: "<green>✔ Tu meta de donación está abierta."
+  donated: "<green>✔ Has donado {amount} a \"{title}\"."
+  donation-received: "<green>{player} ha donado {amount} a \"{title}\"."
+  reached: "<gold>🎯 \"{title}\" ha alcanzado su meta: {amount} están en tu cuenta."
+  reached-inbox: "Tu meta de donación \"{title}\" se ha alcanzado: se han ingresado {amount} XP en tu cuenta."
+  expired: "<gray>\"{title}\" venció sin alcanzar su meta; tus {amount} han vuelto."
+  expired-inbox: "La meta de donación \"{title}\" ha vencido; se te han reembolsado {amount} XP."
+  cancelled: "<gray>\"{title}\" se ha cancelado; tus {amount} han vuelto."
+  cancelled-inbox: "La meta de donación \"{title}\" se ha cancelado; se te han reembolsado {amount} XP."
+  cancel-done: "<green>\"{title}\" cancelada, todas las donaciones reembolsadas."
+  disabled: "<gray>Las metas de donación están desactivadas en este servidor."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Metas de donación: {count}"
+  error:
+    title: "<red>Escribe un título (hasta 48 caracteres)."
+    target: "<red>La meta debe ser de al menos {min}."
+    days: "<red>Elige de 1 a {days} días."
+    capacity: "<red>Ya tienes {max} metas abiertas."
+    amount: "<red>Escribe un número entero positivo."
+    insufficient: "<red>No tienes tanta XP."
+    unknown: "<red>Esa meta no existe o ya está completa."
+    closed: "<red>Esa meta ha terminado."
+    storage: "<red>Las metas de donación están bloqueadas porque su archivo no se pudo leer ni guardar. Avisa a un admin."
+term:
+  instalment: "Pago parcial del depósito #{id}. Restante: {remaining} XP."
+  title: "🏦 Depósitos a plazo"
+  close: "Cerrar"
+  intro: "Bloquea XP durante un plazo fijo y recupérala con intereses cuando termine, también si estás desconectado. Sacarla antes devuelve la XP sin intereses."
+  offer: "<gray>• {days} día(s): <green>+{rate}"
+  none: "<gray>No tienes depósitos a plazo."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · termina en {time}"
+  button-new: "＋ Nuevo depósito a plazo"
+  button-early: "Sacar #{id} antes de tiempo"
+  button-term: "{days} día(s) · +{rate}"
+  create-title: "Nuevo depósito a plazo"
+  create-intro: "¿Cuánta XP quieres bloquear? Al menos {min}. Tu saldo: {balance}. Después elige el plazo."
+  confirm-title: "¿Abrir depósito a plazo?"
+  confirm: "¿Bloquear {amount} durante {days} día(s)? Al final recibes {interest} de intereses ({rate})."
+  opened: "<green>✔ {amount} bloqueados durante {days} día(s)."
+  early-title: "¿Sacar antes de tiempo?"
+  early-question: "¿Sacar #{id} ({amount}) ahora? Pierdes los intereses de {interest}."
+  withdrawn: "<green>✔ #{id}: {amount} han vuelto a tu cuenta."
+  matured: "<green>🏦 El depósito a plazo #{id} ha terminado: {amount} + {interest} de intereses han vuelto a tu cuenta."
+  matured-inbox: "El depósito a plazo #{id} ha terminado: se han ingresado {amount} XP + {interest} XP de intereses en tu cuenta."
+  payout-blocked: "<red>El depósito a plazo #{id} no se pudo pagar porque tu saldo está al máximo. Se pagará en cuanto haya sitio."
+  disabled: "<gray>Los depósitos a plazo están desactivados en este servidor."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Depósitos a plazo: {count} ({amount})"
+  error:
+    amount: "<red>Escribe un número entero positivo."
+    minimum: "<red>Un depósito a plazo necesita al menos {min}."
+    capacity: "<red>Ya tienes {max} depósitos a plazo."
+    insufficient: "<red>No tienes tanta XP."
+    storage: "<red>Los depósitos a plazo están bloqueados porque su archivo no se pudo leer ni guardar. Avisa a un admin."
+    unknown: "<red>No existe ese depósito a plazo."
+    full: "<red>Tu saldo está al máximo; el pago tendrá que esperar."
+    early: "<red>La retirada anticipada está desactivada en este servidor."
+standing:
+  missed-summary: "Pagos permanentes perdidos: {count} (del {first} al {last}). Órdenes en pausa: {pauses}. Revísalo con /economy standing."
+  edit-preview: "Pagar a {player} {amount} XP desde el {date}, cada {interval}."
+  edit: "Editar #{id}"
+  cancel-preview: "¿Cancelar el pago de {amount} XP a {player}? Próxima fecha prevista: {date}."
+  disabled: "<red>Las órdenes permanentes están desactivadas en este servidor."
+  usage: "<yellow>Usa /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Intervalo como 12h, 1d o 1w; runs 0 = hasta cancelarla."
+  created: "<green>Orden permanente #{id} guardada: {amount} a {player} cada {interval}. El primer pago se hace ahora."
+  paid: "<gray>Orden permanente #{id}: has pagado {amount} a {player}."
+  paid-last: "<gray>Orden permanente #{id}: has pagado {amount} a {player}. Era la última ejecución; la orden ha terminado."
+  received: "<green>{player} te ha pagado {amount} (orden permanente)."
+  failed: "La orden permanente #{id} a {player} no se pudo pagar: {reason}"
+  failed-paused: "La orden permanente #{id} a {player} ha vuelto a fallar y ahora está en pausa: {reason}"
+  join-paused: "<yellow>{count} de tus órdenes permanentes se pausaron tras pagos fallidos."
+  confirm-title: "Confirmar orden permanente"
+  confirm: "¿Pagar {amount} a {player} cada {interval} ({runs})? El primer pago se hace ya, los siguientes también mientras estés desconectado. Pausa o cancela cuando quieras con /economy standing."
+  runs-unlimited: "hasta cancelarla"
+  runs-count: "quedan {runs} ejecuciones"
+  cancelled: "<gray>Orden permanente #{id} cancelada."
+  paused: "<gray>Orden permanente #{id} en pausa."
+  resumed: "<green>Orden permanente #{id} reanudada."
+  state-paused: "en pausa"
+  state-active: "activa"
+  state-next: "siguiente en {time}"
+  row: "<yellow>#{id}</yellow> → {player}: {amount} cada {interval} · {runs} · {state}"
+  last-error: "<red>(la última ejecución falló: {reason})"
+  none: "<gray>No tienes órdenes permanentes."
+  list-header: "<gold>Tus órdenes permanentes ({count}/{max}):"
+  button-pause: "[Pausar]"
+  button-resume: "[Reanudar]"
+  button-cancel: "[Cancelar]"
+  button-hover: "Clic: cambia esta orden"
+  button-list: "[Órdenes permanentes]"
+  button-list-hover: "Clic: muestra tus órdenes permanentes"
+  incoming-header: "<gold>Pagadas a ti ({count}):"
+  incoming-row: "<gray>{player}: {amount} cada {interval} · {state}"
+  dialog-title: "Órdenes permanentes"
+  dialog-intro: "Paga a un jugador la misma cantidad cada intervalo, p. ej. alquiler o sueldo. También se ejecuta mientras estás desconectado; se aplican tus límites de pago."
+  dialog-incoming: "{count} órdenes permanentes activas te pagan."
+  dialog-new: "Nueva orden permanente"
+  dialog-pause: "Pausar #{id}"
+  dialog-resume: "Reanudar #{id}"
+  dialog-cancel: "Cancelar #{id}"
+  dialog-create-title: "Nueva orden permanente"
+  dialog-create-intro: "Intervalo como 12h, 1d o 2w (al menos {min}). Ejecuciones: 0 = hasta que la canceles."
+  dialog-interval: "Intervalo"
+  dialog-runs: "Número de ejecuciones (0 = sin límite)"
+  admin-info: "<gray>Órdenes permanentes: {count}."
+  error:
+    amount: "Escribe una cantidad entera de XP de al menos 1 (también 2.5k o 1m)."
+    interval: "Escribe un intervalo como 12h, 1d o 2w, de al menos {min} y como mucho un año."
+    runs: "Las ejecuciones deben ser un número entero de 0 (sin límite) a 1000."
+    capacity: "Puedes tener como máximo {max} órdenes permanentes."
+    insufficient: "no hay suficiente XP"
+    unknown: "No tienes ninguna orden permanente con ese número."
+    account: "una cuenta ya no se conoce"
+    permission: "ya no tienes el permiso"
+    payee-full: "el saldo del destinatario está lleno; tu XP se ha devuelto"
+    limit: "supera tu límite de pago personal"
+    review: "un error inesperado; un admin debería revisar el registro"
+    storage: "Las órdenes permanentes no están disponibles ahora mismo; no se ha pagado nada. Un admin debería revisar el registro del servidor."
+
+# Comandos mediante Vystorm Core: descripción, ayuda y autocompletado por jugador. Los "aliases" directamente bajo un comando son
+# comandos raíz adicionales (para todo el servidor, el admin elige los idiomas: config de Core commands.localized-aliases);
+# "name" y "aliases" de un subcomando se aceptan en todos los idiomas, el inglés siempre funciona.
+away:
+  summary: "<green>Mientras estabas fuera recibiste <yellow>{amount}</yellow> en {count} pagos de {players}."
+  summary-one: "<green>Mientras estabas fuera, {players} te pagó <yellow>{amount}</yellow>."
+
+commands:
+  money:
+    description: "Muestra tu saldo de XP (o el de otro jugador)"
+    aliases: []
+    usage: "[JUGADOR]"
+  pay:
+    description: "Paga a un jugador con puntos de XP"
+    aliases: []
+    usage: "[JUGADOR [XP]]"
+  baltop:
+    description: "Clasificación de XP de todas las cuentas"
+    aliases: []
+    usage: "[PÁGINA]"
+  economy:
+    description: "Cuenta de XP, pagos, bancos, órdenes permanentes y administración"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Abre el diálogo de tu cuenta"
+        usage: "[JUGADOR]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Muestra tu saldo o el de otro jugador"
+        usage: "[JUGADOR]"
+      web:
+        name: web
+        aliases: []
+        description: "Abre tu cuenta en la página web"
+      goal:
+        name: goal
+        aliases: []
+        description: "Muestra tu meta de ahorro"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Muestra tu meta de ahorro"
+          set:
+            name: set
+            aliases: []
+            description: "Fija una meta de ahorro"
+            usage: "XP [ETIQUETA]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Quita tu meta de ahorro"
+          notify:
+            name: notify
+            aliases: []
+            description: "Activa o desactiva el aviso al alcanzar la meta"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Oculta tu saldo a otros jugadores (on) o muéstralo (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Resume tus movimientos guardados por periodo y motivo"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Muestra un resumen privado en el chat de tus movimientos guardados"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Exporta un extracto personal con totales y movimientos"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Tus últimos movimientos"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "Exporta tus movimientos a un archivo"
+      pay:
+        name: pay
+        aliases: []
+        description: "Paga a un jugador con puntos de XP"
+        usage: "[JUGADOR [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Tus destinatarios favoritos"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus destinatarios favoritos"
+          add:
+            name: add
+            aliases: []
+            description: "Añade un destinatario favorito"
+            usage: "JUGADOR"
+          remove:
+            name: remove
+            aliases: []
+            description: "Quita un destinatario favorito"
+            usage: "JUGADOR"
+          pay:
+            name: pay
+            aliases: []
+            description: "Paga a un destinatario favorito"
+            usage: "DESTINATARIO XP"
+      request:
+        name: request
+        aliases: []
+        description: "Pide un pago a un jugador"
+        usage: "JUGADOR XP MOTIVO"
+      requests:
+        name: requests
+        aliases: []
+        description: "Tus solicitudes de pago abiertas"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus solicitudes de pago abiertas"
+          accept:
+            name: accept
+            aliases: []
+            description: "Paga una solicitud"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Rechaza una solicitud"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Cancela tu propia solicitud de pago abierta"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Reparte una cantidad entre varios jugadores como solicitudes de pago"
+        usage: "XP JUGADOR,JUGADOR... MOTIVO"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Bloquea o permite las solicitudes de pago de un jugador"
+        usage: "JUGADOR on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Muestra o fija tus límites de pago personales"
+        usage: "[POR_PAGO DIARIO]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Emite cheques de XP de tu saldo"
+        usage: "[XP [CANTIDAD]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Bancos de XP compartidos"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus bancos"
+          info:
+            name: info
+            aliases: []
+            description: "Saldo, miembros y movimientos de un banco"
+            usage: "BANCO"
+          create:
+            name: create
+            aliases: []
+            description: "Crea un banco"
+            usage: "NOMBRE"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Ingresa XP en un banco"
+            usage: "BANCO XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Saca XP de un banco"
+            usage: "BANCO XP"
+          add:
+            name: add
+            aliases: []
+            description: "Añade un miembro"
+            usage: "BANCO JUGADOR"
+          remove:
+            name: remove
+            aliases: []
+            description: "Quita un miembro"
+            usage: "BANCO JUGADOR"
+          delete:
+            name: delete
+            aliases: []
+            description: "Cierra un banco (el resto va al propietario)"
+            usage: "BANCO"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Permisos de la tesorería"
+          history:
+            name: "history"
+            aliases: []
+            description: "Historial de auditoría"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Metas de donación"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Todas las metas de donación abiertas"
+          create:
+            name: "create"
+            aliases: []
+            description: "Abre una meta de donación"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Cancela tu meta; los donantes recuperan su XP"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Depósitos a plazo"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Lista tus depósitos a plazo"
+          open:
+            name: "open"
+            aliases: []
+            description: "Bloquea XP durante un plazo con intereses"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Saca un depósito a plazo antes de tiempo"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Órdenes permanentes"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Lista tus órdenes permanentes"
+          add:
+            name: add
+            aliases: []
+            description: "Paga a un jugador una cantidad fija cada intervalo"
+            usage: "JUGADOR XP INTERVALO [EJECUCIONES]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Pausa una orden permanente"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Reanuda una orden permanente"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Cancela una orden permanente"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "Clasificación de XP"
+        usage: "[PÁGINA]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Administración de la economía"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "Importa saldos de EssentialsX o CMI"
+            usage: "essentials|cmi [TASA] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Da XP a un jugador"
+            usage: "JUGADOR XP"
+          take:
+            name: take
+            aliases: []
+            description: "Quita XP a un jugador"
+            usage: "JUGADOR XP"
+          set:
+            name: set
+            aliases: []
+            description: "Fija el saldo de un jugador"
+            usage: "JUGADOR XP"
+          migration:
+            name: migration
+            aliases: []
+            description: Muestra las carteras guardadas y verifica las copias de migración
+          review:
+            name: review
+            aliases: []
+            description: Revisa las solicitudes interrumpidas
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "Los últimos movimientos de un jugador"
+            usage: "JUGADOR [CANTIDAD]"
+          info:
+            name: info
+            aliases: []
+            description: "Cuentas, almacenamiento, cheques, bancos y órdenes permanentes"
+          reload:
+            name: reload
+            aliases: []
+            description: "Recarga la configuración y los archivos de idioma"
+
+statement:
+  earliest: "El movimiento guardado más antiguo es del {date}."
+  title: "Extracto de XP"
+  close: "Cerrar"
+  scope: "Solo movimientos económicos guardados: el diario guarda {max} entradas en todo el servidor. Faltan las entradas más antiguas y los cambios de XP vanilla; las entradas sin guardar pueden perderse en un fallo. Estos totales no son tu saldo ni un extracto completo de la cuenta."
+  period: "Periodo móvil (UTC): del {from} al {until}"
+  total: "{count} movimientos: entrada {incoming} XP, salida {outgoing} XP, neto {net} XP"
+  row: "{cause}: {count} movimientos, +{incoming} / -{outgoing} XP, neto {net} XP"
+  empty: "No hay movimientos guardados en este periodo."
+  days: "Últimos {days} días"
+  export: "Exportar esta instantánea"
+  back: "Volver a la cuenta"
+  exported: "Instantánea guardada en exports/{file}. Pide el archivo a un administrador."
+  usage: "Usa /economy statement [1|7|30], /economy statement summary [1|7|30] o /economy statement export [1|7|30]. Por defecto: 7 días."
+  summary-scope: "Últimos {days} días: solo movimientos económicos guardados (diario del servidor: {max} entradas). Pueden faltar movimientos antiguos y cambios de XP vanilla; esto no es tu saldo."
+
+treasury:
+  allowance: "Depositar: {deposit}. Retirar: {withdraw}. Hasta {single} XP por retirada, quedan {remaining} XP hasta las 00:00 UTC."
+  title: "Permisos de la tesorería"
+  intro: "Fija derechos independientes de depósito y retirada para los miembros existentes del banco. Los límites diarios se reinician a medianoche UTC; los propietarios y administradores conservan acceso total."
+  single: "Máximo por retirada (XP)"
+  daily: "Máximo por día UTC (XP)"
+  save: "Guardar política del miembro"
+  saved: "Política guardada para {player} en {bank}."
+  usage: "/economy bank policy BANCO JUGADOR on/off on/off POR_PAGO DIARIO; /economy bank history BANCO [PÁGINA]"
+  history-button: "Historial de auditoría"
+  history: "{bank}: página de auditoría {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP; saldo {balance}"
+  policy-change: "Cambio de política"
+  policy-detail: "{player}: depositar {deposit}, retirar {withdraw}; por pago {single}, diario {daily}"
+  "yes": "sí"
+  "no": "no"
+  deposit-denied: "No puedes depositar en esta tesorería."
+  spend-denied: "No puedes retirar de esta tesorería."
+  single-limit: "La retirada supera tu límite por pago."
+  daily-limit: "La retirada supera lo que te queda del límite diario."
+feature-off: "<red>Esta función está desactivada en este servidor."
+feature-needs: "<red>Esto necesita “{name}” ({switch}), que está desactivado en este servidor."
+switch-names:
+  bank-deposits: "Depósitos bancarios y bancos nuevos"
+  online-rewards: "Bonificación en línea"
+  reward-notifications: "Avisos de bonificación"
+  reward-status: "Estado de la bonificación en /money"
+  afk-pause: "Pausa AFK"
+  payments: "Pagos"
+  requests: "Solicitudes de pago"
+  limits: "Límites personales"
+  history: "Historial de movimientos"
+  privacy: "Privacidad del saldo"
+  statements: "Extractos de cuenta"
+  savings-goal: "Meta de ahorro"
+  cheques: "Cheques de XP"
+  banks: "Bancos de XP"
+  standing-orders: "Órdenes permanentes"
+  term-deposits: "Depósitos a plazo"
+  funds: "Metas de donación"
+  leaderboard: "Clasificación"
+  rankings: "Clasificaciones"
+  account-menu: "Menú de la cuenta"
+  away-summary: "Resumen de ausencia"
+  player-menu: "Entradas del menú de jugador"
+  web: "Página web"
+  tutorial: "Tutorial"
+switches:
+  bank-deposits: "Desactívalo para funcionar solo con retiradas. Comprueba la XP pendiente con /economy admin info."
+  online-rewards: "Bonificación en línea: XP por el tiempo conectado"
+  reward-notifications: "Un mensaje en cada pago de la bonificación en línea"
+  reward-status: "Estado de la bonificación en línea en /money"
+  afk-pause: "La bonificación en línea se pausa para los jugadores inactivos"
+  payments: "Pagos entre jugadores: /pay, favoritos y el formulario de pago"
+  requests: "Solicitudes de pago y reparto de cuentas"
+  limits: "Límites personales por pago y por día"
+  history: "Historial de movimientos propio con exportación"
+  privacy: "Los jugadores pueden ocultar su saldo"
+  statements: "Extractos de cuenta de 1, 7 o 30 días"
+  savings-goal: "Meta de ahorro personal con progreso"
+  cheques: "Cheques de XP nuevos (los existentes se pueden seguir cobrando)"
+  banks: "Bancos de XP compartidos"
+  standing-orders: "Órdenes permanentes que pagan a intervalos fijos"
+  term-deposits: "Depósitos a plazo con intereses"
+  funds: "Metas de donación con reembolso"
+  leaderboard: "Clasificación (/baltop)"
+  rankings: "Clasificación xpvault:balance para paneles y placeholders (necesita Vystorm Core 0.67.0)"
+  account-menu: "Menú de la cuenta (/economy, menú principal)"
+  away-summary: "Resumen de los pagos recibidos mientras estabas desconectado"
+  player-menu: "Entradas en el menú de jugador"
+  web: "Página web de la cuenta de XP"
+  tutorial: "Tutorial en el menú principal"
+placeholder:
+  balance: "Saldo de XP del jugador (número)"
+  balance_formatted: "Saldo de XP con separadores y nombre de la moneda"
+  level: "Nivel que alcanza el saldo"
+  rank: "Puesto en la clasificación, vacío si no aparece"
+  top: "Nombre o saldo en un puesto de la clasificación"
+  bank_total: "XP en los bancos del jugador"
+  banks_count: "Bancos a los que pertenece el jugador"
+  goal_percent: "Progreso de la meta de ahorro en porcentaje, vacío sin meta"
+  reward_streak: "Racha de la bonificación en línea"
+  reward_next_xp: "XP de la siguiente bonificación en línea"
+  reward_remaining: "Segundos hasta la siguiente bonificación en línea"
+  accounts: "Número de cuentas"
+config-error: "<red>config.yml no se cargó: error de YAML en {problem}. El archivo no se ha tocado y siguen activos los últimos ajustes correctos."
+rankings:
+  balance:
+    label: "Jugadores más ricos"
+    description: "Saldo de XP; los jugadores que ocultaron su saldo no aparecen"
+
+qol:
+  settings: "Ajustes de pago"
+  cheques: "Emitir cheques"
+  each: "XP por cheque"
+  count: "Número de cheques"
+  preview: "Vista previa"
+  cheque-preview: "{count} × {amount} XP. ¿Cargar {total} XP?"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Repartir cuenta"
+  total: "Total de la cuenta (XP)"
+  players: "Elegir pagadores"
+  remaining: "Restante hoy: {amount}"
+  block-name: "Nombre del jugador"
+  search: "Buscar jugadores bloqueados"
+  block: "Bloquear jugador"
+  unblock: "Desbloquear a {player}"
+  refund: "¿Cancelar “{title}” y reembolsar {amount} a {count} donantes?"
+  keep: "Conservar meta"
+  cancel: "Confirmar cancelación"
+  single: "Máximo por pago (XP)"
+  save-limits: "Guardar límites"
+  payer-names: "Pagadores (nombres separados por comas)"

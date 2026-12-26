@@ -437,6 +437,7 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
         Bukkit.getPluginManager().registerEvents(this, owner);
         rewardActivity = new RewardActivity(System::currentTimeMillis, this::afkGraceMillis);
         Bukkit.getPluginManager().registerEvents(rewardActivity, owner);
+        Bukkit.getPluginManager().registerEvents(RewardChat.create(this::onRewardChat), owner);
         rewardActivity.handleBlockEvents(owner, core.priority().stages());
         rewardActivity.handleActivityEvents(owner, core.priority().stages());
         // reads the final outcome only; as before it also runs for a death that another plugin cancelled
@@ -1062,9 +1063,8 @@ public final class XPVaultEconomy extends EconomyAccounts implements Listener, E
     }
     boolean rewardAfk(UUID id) { return rewardActivity != null && rewardActivity.afk(id); }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onRewardChat(org.bukkit.event.player.AsyncPlayerChatEvent event) {
-        UUID id = event.getPlayer().getUniqueId();
+    /** Chat runs off the main thread; the activity note is made on the main thread like every other one. */
+    private void onRewardChat(UUID id) {
         tasks().now(() -> { if (rewardActivity != null && Bukkit.getPlayer(id) != null) rewardActivity.action(id); });
     }
 

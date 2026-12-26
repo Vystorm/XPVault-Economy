@@ -1,3 +1,9 @@
+## 1.33.2-26.2 — 2026-12-26
+
+- Other plugins can now charge or pay amounts with decimals through Vault (a shop item for 9.99, a tax, a bet of 12.5). Before, every such amount failed with "not enough money". Costs are rounded up to the next whole XP point and payouts are rounded down, so nobody gains XP from rounding: 9.99 costs 10 XP, a payout of 12.5 gives 12 XP. The same applies to XP banks used through Vault.
+- Online bonus: only walking into another block, chatting, commands, clicks and block actions count as activity now. Turning the head, floating in a water stream or sitting in a minecart or boat no longer keeps a player active, so AFK pools and minecart loops stop earning the bonus. Swimming, wading on the ground and riding a horse or other mount that the player steers still count.
+- On Paper the chat activity check uses Paper's own chat event; Spigot keeps the old one.
+
 ## 1.33.1-26.2 — 2026-12-22
 
 - config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.

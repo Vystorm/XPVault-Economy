@@ -220,7 +220,7 @@ class RequestFormTest {
     }
 
     @Test void givenTheLanguageFiles_whenRead_thenEveryLanguageHasTheNewTextsAndTilesFit() throws Exception {
-        for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             String text = Files.readString(Path.of("lang/" + code + ".yml"));
             for (String key : List.of("panel-more-request:", "panel-request:", "panel-request-intro:", "panel-request-choose:",
                     "panel-request-player-chosen:", "panel-request-send:", "panel-request-missing-player:", "panel-request-pick-title:",

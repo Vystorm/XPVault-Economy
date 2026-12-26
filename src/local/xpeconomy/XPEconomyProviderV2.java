@@ -172,7 +172,7 @@ final class XPEconomyProviderV2 implements net.milkbowl.vault2.economy.Economy {
 
     @Override
     public boolean has(String pluginName, UUID uuid, BigDecimal amount) {
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, true);
         return points != null && plugin.balance(Bukkit.getOfflinePlayer(uuid)) >= points;
     }
 
@@ -189,7 +189,7 @@ final class XPEconomyProviderV2 implements net.milkbowl.vault2.economy.Economy {
     @Override
     public EconomyResponse withdraw(String pluginName, UUID uuid, BigDecimal amount) {
         OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, true);
         if (points == null) return invalidAmount(player);
         return response(plugin.withdraw(player, points));
     }
@@ -207,7 +207,7 @@ final class XPEconomyProviderV2 implements net.milkbowl.vault2.economy.Economy {
     @Override
     public EconomyResponse deposit(String pluginName, UUID uuid, BigDecimal amount) {
         OfflinePlayer player = Bukkit.getOfflinePlayer(uuid);
-        Long points = validateAmount(amount);
+        Long points = validateAmount(amount, false);
         if (points == null) return invalidAmount(player);
         return response(plugin.deposit(player, points));
     }
@@ -222,14 +222,11 @@ final class XPEconomyProviderV2 implements net.milkbowl.vault2.economy.Economy {
         return hasCurrency(currency) ? deposit(pluginName, uuid, amount) : unsupportedCurrency(uuid);
     }
 
-    private Long validateAmount(BigDecimal amount) {
+    /** Whole XP points: decimals are accepted, a cost (has/withdraw) rounds up, a payout rounds down. */
+    private Long validateAmount(BigDecimal amount, boolean cost) {
         if (amount == null || amount.signum() < 0 || amount.compareTo(BigDecimal.valueOf(plugin.maxBalance())) > 0)
             return null;
-        try {
-            return amount.longValueExact();
-        } catch (ArithmeticException exception) {
-            return null;
-        }
+        return amount.setScale(0, cost ? java.math.RoundingMode.CEILING : java.math.RoundingMode.FLOOR).longValueExact();
     }
 
     private long toDisplayLong(BigDecimal amount) {

@@ -71,7 +71,7 @@ class BrokenFilesTest {
         assertNotNull(YamlCheck.readConfig(plugin.owner(), false));
         assertTrue(logged.getLast().getMessage().contains("startup stopped"));
         assertArrayEquals(before, Files.readAllBytes(file));
-        for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn"))
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn"))
             assertTrue(YamlConfiguration.loadConfiguration(new File("lang/" + code + ".yml")).getString("config-error", "").contains("{problem}"), code);
     }
 

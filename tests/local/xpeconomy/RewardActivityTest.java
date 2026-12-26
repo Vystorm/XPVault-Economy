@@ -44,6 +44,67 @@ class RewardActivityTest {
         harness.fire(placing.get());
         assertFalse(activity.afk(id));
     }
+    @Test void givenMoves_whenOnlyTheHeadTurnsOrWaterPushes_thenThePlayerStaysAfk() {
+        AtomicLong now = new AtomicLong(1000); UUID id = UUID.randomUUID();
+        RewardActivity activity = new RewardActivity(now::get, () -> 10_000L);
+        org.bukkit.entity.Player player = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+        org.mockito.Mockito.when(player.getUniqueId()).thenReturn(id);
+        org.bukkit.Location from = new org.bukkit.Location(null, 0.5, 64, 0.5, 0f, 0f);
+        activity.action(id); now.set(30_000);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 0.5, 64, 0.5, 90f, 30f)));
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 0.9, 64, 0.9, 0f, 0f)));
+        assertTrue(activity.afk(id), "head turns and moves inside the same block are no activity");
+        org.mockito.Mockito.when(player.isInWater()).thenReturn(true);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 1.5, 64, 0.5)));
+        assertTrue(activity.afk(id), "drifting in water is no activity");
+        org.mockito.Mockito.when(player.isSwimming()).thenReturn(true);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 1.5, 64, 0.5)));
+        assertFalse(activity.afk(id), "swimming on purpose counts");
+        now.set(60_000);
+        org.mockito.Mockito.when(player.isInWater()).thenReturn(false);
+        org.mockito.Mockito.when(player.isInsideVehicle()).thenReturn(true);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 1.5, 64, 0.5)));
+        assertTrue(activity.afk(id), "riding a vehicle is no activity");
+        org.mockito.Mockito.when(player.isInsideVehicle()).thenReturn(false);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, new org.bukkit.Location(null, 0.5, 65, 0.5)));
+        assertFalse(activity.afk(id), "walking into the next block counts");
+    }
+    @Test void givenRidingOrWading_whenThePlayerSteersOrWalks_thenItCountsButMinecartsAndDriftingDoNot() {
+        AtomicLong now = new AtomicLong(1000); UUID id = UUID.randomUUID();
+        RewardActivity activity = new RewardActivity(now::get, () -> 10_000L);
+        org.bukkit.entity.Player player = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+        org.mockito.Mockito.when(player.getUniqueId()).thenReturn(id);
+        org.bukkit.Location from = new org.bukkit.Location(null, 0.5, 64, 0.5);
+        org.bukkit.Location next = new org.bukkit.Location(null, 1.5, 64, 0.5);
+        activity.action(id); now.set(30_000);
+        org.mockito.Mockito.when(player.isInsideVehicle()).thenReturn(true);
+        org.mockito.Mockito.when(player.getVehicle()).thenReturn(org.mockito.Mockito.mock(org.bukkit.entity.minecart.RideableMinecart.class));
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, next));
+        assertTrue(activity.afk(id), "a minecart on a loop moves without the player");
+        org.mockito.Mockito.when(player.getVehicle()).thenReturn(org.mockito.Mockito.mock(org.bukkit.entity.Horse.class));
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, next));
+        assertFalse(activity.afk(id), "a horse only walks when the rider steers it");
+        now.set(60_000);
+        org.mockito.Mockito.when(player.isInsideVehicle()).thenReturn(false);
+        org.mockito.Mockito.when(player.getVehicle()).thenReturn(null);
+        org.mockito.Mockito.when(player.isInWater()).thenReturn(true);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, next));
+        assertTrue(activity.afk(id), "floating in a water stream is no activity");
+        org.mockito.Mockito.when(player.isOnGround()).thenReturn(true);
+        activity.move(new org.bukkit.event.player.PlayerMoveEvent(player, from, next));
+        assertFalse(activity.afk(id), "wading through a river on the ground counts");
+    }
+    @Test void givenPaperChatApi_whenChatListenerIsCreated_thenPapersEventIsUsed() {
+        java.util.List<UUID> seen = new java.util.ArrayList<>(); UUID id = UUID.randomUUID();
+        org.bukkit.event.Listener listener = RewardChat.create(seen::add);
+        assertInstanceOf(RewardChat.Paper.class, listener);
+        org.bukkit.entity.Player player = org.mockito.Mockito.mock(org.bukkit.entity.Player.class);
+        org.mockito.Mockito.when(player.getUniqueId()).thenReturn(id);
+        io.papermc.paper.event.player.AsyncChatEvent event = org.mockito.Mockito.mock(io.papermc.paper.event.player.AsyncChatEvent.class);
+        org.mockito.Mockito.when(event.getPlayer()).thenReturn(player);
+        ((RewardChat.Paper) listener).chat(event);
+        assertEquals(java.util.List.of(id), seen);
+    }
     @Test void givenDisabledPolicy_whenIdle_thenExistingAccrualIsPreserved() {
         assertEquals(50_000, new RewardActivity(() -> 0, () -> 0).eligible(UUID.randomUUID(), 1, 50_001));
     }

@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'La XP como dinero'
+    text: |
+      La XP de la cartera sigue tu barra de experiencia. Morir puede costarte XP de la cartera. Cuando hay bancos disponibles, /economy bank deposit Savings 100 mueve 100 XP a tu banco llamado Savings, donde la muerte no puede quitártela.
+
+      1. Consigue o pierde XP como siempre.
+      2. Abre tu cuenta en el menú de Vystorm: /vmenu → Economía → Cuenta de XP (o /economy). En el chat: /money, /bal o /economy balance.
+      3. La primera vez que entras, la XP real que ya tienes pasa a tu cuenta.
+      4. El límite por defecto es de 2.000.000.000 puntos de XP; la configuración del servidor puede cambiar el nombre de la moneda y el límite.
+  - title: 'Tu saldo y el de otros'
+    text: |
+      1. Escribe /money o /bal para ver tu saldo.
+      2. Otra opción: /economy balance.
+      3. Para otra cuenta de jugador conocida: /money <player> o /economy balance <player>.
+      4. Consultar otras cuentas requiere xpeconomy.balance.others. Sin él solo ves tu propio saldo.
+  - title: 'Pagar a jugadores con XP'
+    permission: xpeconomy.pay
+    text: |
+      Los pagos mueven puntos de XP reales entre cuentas de jugador conocidas de inmediato.
+
+      1. Abre /vmenu → Economía → Cuenta de XP y elige "Enviar XP".
+      2. Escribe el jugador y la cantidad, haz clic en "Continuar" y confirma el pago.
+      3. Por comando: /pay <player> <XP points> (p. ej. /pay Alex 250) o /economy pay.
+      4. La cantidad debe ser un número entero positivo. No puedes pagarte a ti mismo. El destinatario ya debe tener una cuenta conocida; si algo falla, no se conserva ningún pago parcial.
+  - title: 'Bonificación en línea'
+    text: |
+      Por defecto, la bonificación en línea paga XP tras cada minuto completo conectado. El primer pago es de 2 XP; cada minuto completado sube el siguiente pago un 2 %.
+
+      1. Quédate conectado 60 segundos.
+      2. Por defecto, el pago se muestra en la barra de acción.
+      3. La cuenta de XP del menú de Vystorm y /money muestran tu racha, el siguiente pago y el tiempo restante.
+      4. Si vuelves en 30 minutos, se conservan tu racha, el minuto empezado y la XP fraccionaria. Estos valores pueden cambiarse en el servidor; la bonificación también puede estar desactivada.
+  - title: 'Clasificación de XP'
+    permission: xpeconomy.top
+    text: |
+      La clasificación muestra las cuentas con más puntos de XP: puesto, nombre, saldo y nivel.
+
+      1. Escribe /baltop (también /moneytop, /xptop o /economy top).
+      2. Pasa páginas con /baltop <page> o con los botones [Siguiente »] y [« Atrás].
+      3. Si no estás en la página, "Tu puesto" muestra tu posición. En la cuenta de XP, "Clasificación" abre la misma lista como diálogo.
+      4. Los jugadores conectados cuentan con su XP actual. La lista se guarda en caché un momento (30 segundos por defecto), así que puede ir algo por detrás.
+  - title: 'Administración de la economía'
+    permission: xpeconomy.admin
+    text: |
+      Los administradores gestionan las cuentas conocidas con /economy admin.
+
+      1. /economy admin info muestra el número de cuentas y el almacenamiento en uso. Fija el saldo inicial, la moneda, la bonificación en línea y la clasificación en /vsettings → Servidor → Economía de XP; /economy admin reload recarga config.yml y los archivos de idioma.
+      2. /economy admin give <player> <XP points> añade XP.
+      3. /economy admin take <player> <XP points> quita XP.
+      4. /economy admin set <player> <XP points> fija el saldo. Las cantidades son números enteros no negativos y no pueden superar el límite de la cuenta.
