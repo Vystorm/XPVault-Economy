@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: '돈으로서의 XP'
+    text: |
+      지갑 XP는 경험치 바를 따라갑니다. 죽으면 지갑 XP를 잃을 수 있습니다. 은행을 쓸 수 있다면 /economy bank deposit Savings 100으로 100 XP를 Savings라는 내 은행으로 옮길 수 있고, 죽어도 잃지 않습니다.
+
+      1. 평소처럼 XP를 모으거나 잃습니다.
+      2. Vystorm 메뉴에서 계정을 엽니다: /vmenu → 경제 → XP 계정 (또는 /economy). 채팅에서는 /money, /bal, /economy balance.
+      3. 처음 접속하면 이미 가진 실제 XP가 계정으로 넘어옵니다.
+      4. 기본 한도는 2,000,000,000 XP 포인트이며, 서버 설정에서 통화 이름과 한도를 바꿀 수 있습니다.
+  - title: '내 잔액과 다른 사람의 잔액'
+    text: |
+      1. /money 또는 /bal을 입력해 내 잔액을 봅니다.
+      2. 다른 방법: /economy balance.
+      3. 다른 플레이어 계정: /money <player> 또는 /economy balance <player>.
+      4. 다른 계정을 보려면 xpeconomy.balance.others 권한이 필요합니다. 없으면 내 잔액만 볼 수 있습니다.
+  - title: 'XP로 플레이어에게 지불'
+    permission: xpeconomy.pay
+    text: |
+      결제는 알려진 플레이어 계정 사이에서 실제 XP 포인트를 즉시 옮깁니다.
+
+      1. /vmenu → 경제 → XP 계정을 열고 "XP 보내기"를 선택합니다.
+      2. 플레이어와 금액을 입력하고 "계속"을 눌러 결제를 확인합니다.
+      3. 명령어로는 /pay <player> <XP points> (예: /pay Alex 250) 또는 /economy pay.
+      4. 금액은 양의 정수여야 합니다. 자신에게는 지불할 수 없습니다. 받는 사람은 이미 알려진 계정이 있어야 하며, 실패하면 일부만 결제된 상태로 남지 않습니다.
+  - title: '온라인 보너스'
+    text: |
+      기본적으로 온라인 보너스는 온라인 1분이 찰 때마다 XP를 지급합니다. 첫 지급은 2 XP이고, 1분이 지날 때마다 다음 지급이 2 % 늘어납니다.
+
+      1. 60초 동안 온라인에 머뭅니다.
+      2. 기본적으로 지급은 액션바에 표시됩니다.
+      3. Vystorm 메뉴의 XP 계정과 /money에 연속, 다음 지급, 남은 시간이 표시됩니다.
+      4. 30분 안에 돌아오면 연속, 시작한 분, 소수 XP가 유지됩니다. 이 기본값은 서버에서 바꿀 수 있으며 보너스가 꺼져 있을 수도 있습니다.
+  - title: 'XP 순위표'
+    permission: xpeconomy.top
+    text: |
+      순위표에는 XP 포인트가 가장 많은 계정이 순위, 이름, 잔액, 레벨과 함께 표시됩니다.
+
+      1. /baltop (/moneytop, /xptop, /economy top도 가능)을 입력합니다.
+      2. /baltop <page> 또는 [다음 »], [« 이전] 버튼으로 넘겨 봅니다.
+      3. 내가 그 페이지에 없으면 "내 순위"에 내 위치가 표시됩니다. XP 계정의 "순위표"는 같은 목록을 창으로 엽니다.
+      4. 온라인 플레이어는 현재 XP로 계산됩니다. 목록은 잠시(기본 30초) 캐시되므로 조금 늦을 수 있습니다.
+  - title: '경제 관리'
+    permission: xpeconomy.admin
+    text: |
+      관리자는 /economy admin으로 알려진 계정을 관리합니다.
+
+      1. /economy admin info는 계정 수와 사용 중인 저장소를 보여 줍니다. 시작 잔액, 통화, 온라인 보너스, 순위표는 /vsettings → 서버 → XP 경제에서 설정하며, /economy admin reload는 config.yml과 언어 파일을 다시 불러옵니다.
+      2. /economy admin give <player> <XP points>는 XP를 더합니다.
+      3. /economy admin take <player> <XP points>는 XP를 뺍니다.
+      4. /economy admin set <player> <XP points>는 잔액을 설정합니다. 금액은 0 이상의 정수여야 하며 계정 한도를 넘을 수 없습니다.

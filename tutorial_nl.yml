@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'XP als geld'
+    text: |
+      De XP in je portemonnee volgt je ervaringsbalk. Doodgaan kan XP uit je portemonnee kosten. Als er banken beschikbaar zijn, verplaatst /economy bank deposit Savings 100 100 XP naar je bank met de naam Savings, waar de dood er niet bij kan.
+
+      1. Verzamel of verlies XP zoals gewoonlijk.
+      2. Open je account in het Vystorm-menu: /vmenu → Economie → XP-account (of /economy). In de chat: /money, /bal of /economy balance.
+      3. Als je voor het eerst meedoet, wordt de echte XP die je al hebt overgenomen in je account.
+      4. De standaardlimiet is 2.000.000.000 XP-punten; de serverconfiguratie kan de valutanaam en de limiet wijzigen.
+  - title: 'Jouw saldo en dat van anderen'
+    text: |
+      1. Typ /money of /bal om je saldo te zien.
+      2. Of: /economy balance.
+      3. Voor een ander bekend spelersaccount: /money <player> of /economy balance <player>.
+      4. Om andere accounts te bekijken is xpeconomy.balance.others nodig. Zonder dit zie je alleen je eigen saldo.
+  - title: 'Spelers betalen met XP'
+    permission: xpeconomy.pay
+    text: |
+      Betalingen verplaatsen direct echte XP-punten tussen bekende spelersaccounts.
+
+      1. Open /vmenu → Economie → XP-account en kies "XP sturen".
+      2. Voer de speler en het bedrag in, klik op "Doorgaan" en bevestig de betaling.
+      3. Via commando: /pay <player> <XP points> (bijv. /pay Alex 250) of /economy pay.
+      4. Het bedrag moet een positief geheel getal zijn. Je kunt niet aan jezelf betalen. De ontvanger moet al een bekend account hebben; als er iets misgaat, blijft er geen deelbetaling staan.
+  - title: 'Online bonus'
+    text: |
+      Standaard betaalt de online bonus XP na elke volle minuut online. De eerste uitbetaling is 2 XP; elke voltooide minuut verhoogt de volgende uitbetaling met 2 %.
+
+      1. Blijf 60 seconden online.
+      2. Standaard wordt de uitbetaling in de actiebalk getoond.
+      3. Het XP-account in het Vystorm-menu en /money tonen je reeks, de volgende uitbetaling en de resterende tijd.
+      4. Als je binnen 30 minuten terugkomt, blijven je reeks, de begonnen minuut en gedeeltelijke XP behouden. Deze standaardwaarden kunnen op de server worden gewijzigd; de bonus kan ook zijn uitgeschakeld.
+  - title: 'XP-ranglijst'
+    permission: xpeconomy.top
+    text: |
+      De ranglijst toont de accounts met de meeste XP-punten: positie, naam, saldo en level.
+
+      1. Typ /baltop (ook /moneytop, /xptop of /economy top).
+      2. Blader met /baltop <page> of de knoppen [Volgende »] en [« Terug].
+      3. Als je niet op de pagina staat, toont "Jouw positie" waar je staat. In het XP-account opent "Ranglijst" dezelfde lijst als dialoog.
+      4. Online spelers tellen mee met hun huidige XP. De lijst wordt kort in de cache bewaard (standaard 30 seconden) en kan daardoor iets achterlopen.
+  - title: 'Economiebeheer'
+    permission: xpeconomy.admin
+    text: |
+      Beheerders beheren bekende accounts met /economy admin.
+
+      1. /economy admin info toont het aantal accounts en de gebruikte opslag. Stel het beginsaldo, de valuta, de online bonus en de ranglijst in onder /vsettings → Server → XP-economie; /economy admin reload herlaadt config.yml en de taalbestanden.
+      2. /economy admin give <player> <XP points> voegt XP toe.
+      3. /economy admin take <player> <XP points> haalt XP weg.
+      4. /economy admin set <player> <XP points> stelt het saldo in. Bedragen zijn niet-negatieve gehele getallen en mogen de accountlimiet niet overschrijden.

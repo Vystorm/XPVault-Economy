@@ -139,7 +139,8 @@ online-rewards:
     # The AFK pause. Off: idle players earn the bonus like active ones, whatever pause-after-seconds says.
     enabled: true
     # 0 preserves quiet play (no AFK pause). Otherwise pause accrual after this inactivity period.
-    # Movement/look, interaction, building, inventory actions, commands and chat count as activity.
+    # Moving into another block, interaction, building, inventory actions, commands and chat count as activity.
+    # Turning the head, small steps inside one block, drifting in water and riding a minecart or boat do not.
     pause-after-seconds: 0
   # Turns the whole system on/off. Applies immediately after /economy admin reload or in the settings menu.
   # Off: no bonus is paid; running streaks are kept for the reconnect grace time.

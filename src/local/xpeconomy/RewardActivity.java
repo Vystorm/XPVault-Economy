@@ -11,17 +11,19 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.plugin.Plugin;
 
-/** Main-thread activity windows. The grace is an AFK threshold, independent of reconnect grace. */
+/**
+ * Activity windows. The grace is an AFK threshold, independent of reconnect grace. On Folia move events arrive on
+ * several region threads at once, so the map is concurrent.
+ */
 final class RewardActivity implements Listener {
     private record Window(long lastAction, long resumedAt) {}
-    private final Map<UUID, Window> players = new HashMap<>();
+    private final Map<UUID, Window> players = new java.util.concurrent.ConcurrentHashMap<>();
     private final LongSupplier clock, grace;
     RewardActivity(LongSupplier clock, LongSupplier grace) { this.clock = clock; this.grace = grace; }
     void action(UUID id) {
         long now = clock.getAsLong(), timeout = grace.getAsLong();
-        Window before = players.get(id);
-        long resumed = before == null || (timeout > 0 && now - before.lastAction > timeout) ? now : before.resumedAt;
-        players.put(id, new Window(now, resumed));
+        players.compute(id, (key, before) -> new Window(now,
+                before == null || (timeout > 0 && now - before.lastAction > timeout) ? now : before.resumedAt));
     }
     long eligible(UUID id, long from, long to) {
         long timeout = grace.getAsLong();

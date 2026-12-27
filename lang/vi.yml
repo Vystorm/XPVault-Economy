@@ -1,0 +1,1165 @@
+# XPVaultEconomy – văn bản tiếng Việt (định dạng MiniMessage, ký hiệu giữ chỗ trong {ngoặc nhọn}).
+# Sao chép tệp này thành <code>.yml (ví dụ fr.yml) để thêm ngôn ngữ. Khóa thiếu sẽ dùng tiếng Anh.
+# Sau khi sửa, chạy /economy admin reload (hoặc /vadmin language reload).
+area-flag:
+  online-rewards: "Thưởng trực tuyến"
+  online-rewards-desc: "Từ chối cờ này sẽ tạm dừng thưởng XP trực tuyến trong khu vực này."
+  cheques: "Đổi séc"
+  cheques-desc: "Từ chối cờ này sẽ ngăn người chơi đổi séc XP trong khu vực này."
+currency:
+  singular: "điểm XP"
+  plural: "điểm XP"
+common:
+  no-permission: "<red>Bạn không có quyền làm việc đó."
+  unknown-account: "Tài khoản người chơi này chưa được biết đến."
+  players-only: "<red>Lệnh này chỉ người chơi mới dùng được."
+  usage: "<gray>Cách dùng: <yellow>{usage}"
+goal:
+  usage: "<yellow>Dùng /economy goal [show|set <XP> [nhãn]|clear|notify <on|off>]."
+  default-label: "Mục tiêu tiết kiệm"
+  none: "<gray>Chưa đặt mục tiêu tiết kiệm. Dùng /economy goal set <XP> [nhãn]."
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · thông báo {notify}"
+  set: "<green>Đã đặt mục tiêu tiết kiệm {label} là {target}. Việc này không giữ trước XP."
+  cleared: "<gray>Đã xóa mục tiêu tiết kiệm."
+  bad-target: "<red>Chọn mục tiêu XP là số nguyên từ 1 đến {max}."
+  notify-usage: "<yellow>Dùng /economy goal notify <on|off>."
+  notify-on: "<green>Đã bật thông báo mục tiêu. Nếu đã đạt mục tiêu, bạn sẽ được thông báo ngay."
+  notify-off: "<gray>Đã tắt thông báo mục tiêu."
+  notify-on-short: "bật"
+  notify-off-short: "tắt"
+  reached: "<green>Đã đạt mục tiêu tiết kiệm: {label} ({target})."
+favorite:
+  usage: "<yellow>Dùng /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Tối đa 20 người nhận."
+  empty: "<gray>Bạn chưa lưu người nhận nào. Thêm bằng /economy favorite add <player>."
+  header: "<gold>Người nhận đã lưu:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>Đã lưu {name} làm người nhận. Chọn họ trong bảng tài khoản hoặc hộp thoại chuyển; thanh toán vẫn cần xác nhận."
+  removed: "<gray>Đã xóa {name} khỏi người nhận đã lưu."
+  limit: "<red>Bạn chỉ có thể lưu tối đa {limit} người nhận."
+  not-saved: "<gray>{name} không phải người nhận đã lưu."
+  choose: "Trả cho {name}"
+  choose-hover: "Nhấp để điền người nhận này vào biểu mẫu; chưa gửi XP."
+button:
+  account: "Tài khoản"
+  account-hover: "Nhấp: mở tài khoản XP của bạn"
+  pay: "Trả"
+  pay-hover: "Nhấp: chuẩn bị /pay [người chơi [điểm XP]]"
+  pay-usage-hover: "Nhấp: chuẩn bị lệnh"
+  fix: "Sửa"
+  fix-hover: "Nhấp: chuẩn bị lại lệnh"
+  reply: "Trả lời"
+  reply-hover: "Nhấp: trả XP cho {player}"
+  admin-edit: "Sửa số dư"
+  admin-edit-hover: "Nhấp: chuẩn bị /economy admin <give|take|set>"
+  web: "Web"
+  web-hover: "Nhấp: mở tài khoản XP trong trình duyệt (hoặc lớp phủ với ứng dụng Vystorm)"
+balance:
+  console-usage: "<red>Bảng điều khiển: /economy balance <player>"
+  line: "<gold>{player} có {amount}."
+reward:
+  preview: "Bắt đầu với ví trống và phần thưởng không gián đoạn: {hour} sau một giờ, {eight} sau tám giờ."
+  status-full: "Ví đã đầy. Hãy tiêu XP để tiếp tục nhận thưởng."
+  status-area: "Thưởng bị tạm dừng trong khu vực này."
+  status-afk: "Thưởng trực tuyến tạm dừng do không hoạt động. Chuỗi {streak} được giữ; hoạt động trở lại sẽ tiếp tục tích lũy."
+  notification: "<green>Thưởng trực tuyến: +{xp} XP | Chuỗi: {streak} | Lần trả tiếp theo: {next_xp} XP"
+  status-disabled: "<gray>Thưởng trực tuyến: đã tắt trên máy chủ này."
+  status-none: "<gray>Thưởng trực tuyến: không có chuỗi đang chạy."
+  status-active: "<green>Thưởng trực tuyến: chuỗi {streak}, lần trả tiếp theo {next_xp} XP sau {seconds} giây."
+  status-paused: "<yellow>Thưởng trực tuyến tạm dừng: chuỗi {streak}, vào lại trong {minutes} phút để giữ."
+top:
+  bad-page: "<red>Trang phải là số nguyên dương: /baltop [trang]"
+  unavailable: "<red>Bảng xếp hạng hiện không khả dụng."
+  empty: "<gray>Bảng xếp hạng XP vẫn còn trống."
+  header: "<gold>Bảng xếp hạng XP – trang {page}/{pages} ({total} tài khoản{age})"
+  header-age: ", tính đến {seconds} giây trước"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (cấp {level})"
+  own: "<aqua>Hạng của bạn: </aqua>{line}"
+  previous: "« Quay lại"
+  next: "Tiếp »"
+  page-hover: "Nhấp: trang {page}"
+  dialog-title: "Bảng xếp hạng XP – trang {page}/{pages}"
+pay:
+  usage: "<red>Cách dùng: /pay [người chơi [điểm XP]] "
+  self: "Bạn không thể tự trả XP cho mình."
+  bad-amount: "Số tiền phải là số nguyên dương (ví dụ 500, 2.5k hoặc 1m)."
+  sent: "<green>Đã trả {amount} cho {player}."
+  received: "<green>{player} đã trả bạn {amount}."
+  reverted: "{error}. Khoản thanh toán đã được hoàn lại."
+error:
+  negative-amount: "Số tiền âm"
+  insufficient: "Không đủ {currency}"
+  maximum-exceeded: "Vượt quá số dư XP tối đa"
+  out-of-range: "Số tiền nằm ngoài phạm vi cho phép"
+admin:
+  import-usage: "Cách dùng: /economy admin import essentials|cmi [XP cho 1 tiền] [confirm]. Đọc số dư của EssentialsX (plugins/Essentials/userdata) hoặc CMI (plugins/CMI/cmi.sqlite.db) và cộng vào dưới dạng XP; tệp của chúng không bị thay đổi."
+  import-preview: "Nhập từ {source}: {accounts} người chơi, tổng {xp} ở mức {rate} XP cho 1 tiền (bỏ qua {skipped}: trống hoặc đã nhập trước đó). Chưa thay đổi gì. Để nhập: {command}"
+  import-done: "Đã nhập từ {source}: {xp} cho {accounts} người chơi. {capped} tài khoản đạt số dư tối đa và nhận ít hơn. Mỗi người chơi chỉ được nhập một lần từ {source}."
+  import-none: "Không có gì để nhập từ {source} (bỏ qua {skipped}: trống hoặc đã nhập trước đó)."
+  import-failed: "Không đọc được {source}: {reason}. Thư mục dữ liệu của plugin có ở đó không?"
+  migration-failed: "Không xác minh được bản sao lưu ví. Hãy kiểm tra nhật ký máy chủ."
+  migration-preview: "Ví đã lưu: {accounts}, tổng {xp} XP. Bản sao lưu đã xác minh: migration-backups/{backup}."
+  migration-empty: "Không tìm thấy tệp ví cục bộ đã lưu."
+  reloaded: "<green>Đã tải lại cài đặt XPVaultEconomy (bộ lưu trữ và giới hạn số dư cần khởi động lại)."
+  info: "<gold>XPVaultEconomy: {accounts} tài khoản, lưu trữ {storage}."
+  unknown-player: "<red>Máy chủ chưa biết người chơi này."
+  bad-amount: "<red>Số tiền phải là số nguyên không âm (ví dụ 500, 2.5k hoặc 1m)."
+  new-balance: "<green>Số dư mới của {player}: {amount}."
+  history-usage: "<yellow>Dùng: /economy admin history người_chơi [số lượng 1-50]"
+  history-empty: "<gray>Không có giao dịch nào được ghi cho {player}."
+  history-header: "<gold>{count} giao dịch mới nhất của {player} (mới nhất trước):"
+  history-row: "<gray>{time} · {cause} với {other}: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Trạng thái kinh tế"
+    balance: "Số dư người chơi"
+    top: "Bảng xếp hạng"
+    give: "Tặng XP"
+    take: "Lấy XP"
+    set: "Đặt số dư"
+    reload: "Tải lại cài đặt"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (bảng {table})"
+  loading: "<yellow>Tài khoản XP vẫn đang được tải từ cơ sở dữ liệu, vui lòng thử lại sau giây lát."
+vault:
+  bank-storage: "Kho lưu trữ ngân hàng XP không khả dụng"
+  bank-unknown: "Ngân hàng XP không xác định"
+  bank-name: "Tên ngân hàng cần 3-16 chữ cái, chữ số, _ hoặc - và chưa được dùng"
+  bank-not-empty: "Ngân hàng vẫn còn XP; hãy rút hết trước"
+  bank-amount: "Số XP phải là số nguyên không âm"
+  bank-insufficient: "Ngân hàng không đủ XP"
+  bank-full: "Ngân hàng sẽ vượt giới hạn số dư"
+  bank-not-owner: "Không phải chủ của ngân hàng này"
+  bank-not-member: "Không phải thành viên của ngân hàng này"
+  invalid-amount: "Số XP phải là số nguyên không âm"
+  invalid-amount-value: "Số XP phải là số nguyên không âm (nhận được: {amount})"
+  unknown-account: "Không biết tài khoản người chơi"
+  no-banks: "Tài khoản ngân hàng không được hỗ trợ"
+  unsupported-currency: "Tiền tệ được hỗ trợ: xp"
+menu:
+  title: "Tài khoản XP"
+  description: "Số dư, thanh toán và thưởng trực tuyến"
+account:
+  fund: "Mục tiêu quyên góp"
+  fund-hover: "Cùng nhau gom XP cho một mục tiêu"
+  term: "Tiền gửi có kỳ hạn"
+  term-hover: "Khóa XP một thời gian và nhận lại kèm lãi"
+  banks: "Ngân hàng XP"
+  banks-hover: "Quỹ XP chung, an toàn khi chết, cùng người chơi khác"
+  standing: "Lệnh trả định kỳ"
+  standing-hover: "Tự động trả cho một người chơi mỗi ngày, tuần hoặc giờ"
+  balance: "<gold>Số dư: {amount}"
+  info: "<gray>1 đơn vị tiền là 1 điểm XP thật. Giới hạn: {limit}."
+  transfer: "Gửi XP"
+  transfer-hover: "Trả XP cho một người chơi"
+  leaderboard: "Bảng xếp hạng"
+  leaderboard-hover: "Bảng xếp hạng XP của mọi tài khoản"
+  request: "Yêu cầu XP"
+  request-hover: "Hỏi xin XP từ người chơi; họ xác nhận trước khi có gì thay đổi"
+  refresh: "Làm mới"
+  web: "Mở trên web"
+  web-hover: "Tài khoản XP, thanh toán và bảng xếp hạng trong trình duyệt hoặc lớp phủ trong game"
+transfer:
+  title: "Gửi XP"
+  intro: "Số dư của bạn: {amount}. Bạn xác nhận ở bước tiếp theo."
+  target: "Người chơi"
+  amount: "Số tiền ({currency})"
+  continue: "Tiếp tục"
+  confirm-title: "Xác nhận thanh toán"
+  confirm-question: "<gold>Gửi {amount} cho {player}?"
+  confirm-note: "<gray>XP được trừ ngay từ thanh kinh nghiệm của bạn."
+  level-preview: "Cấp {current_level} → {projected_level} · Số dư {current_balance} → {projected_balance}"
+  preview: "Xem lại {amount} gửi cho {player}: cấp {current_level} ({current_progress}/{current_need} XP) → cấp {projected_level} ({projected_progress}/{projected_need} XP). Xác nhận ở màn hình tiếp theo để gửi."
+  preview-expired: "<red>Bản xem trước thanh toán đã hết hạn. Hãy bắt đầu lại."
+  preview-changed: "<yellow>Chi tiết thanh toán đã thay đổi. Hãy xem lại bản xem trước mới trước khi xác nhận."
+  confirm: "Xác nhận"
+  done: "<green>Đã trả {amount} cho {player}."
+settings:
+  first-join-grant-description: "XP cộng một lần vào kinh nghiệm đã nhập khi người chơi vào lần đầu."
+  first-join-grant: "Quà đăng nhập đầu tiên"
+  cheque-server-description: "Tên máy chủ in trên séc. Để trống sẽ dùng MOTD."
+  cheque-server: "Máy chủ phát hành"
+  banks-enabled: "Ngân hàng XP"
+  banks-enabled-description: "Ngân hàng XP chung (/economy bank); XP bên trong an toàn khi chết và không có trong /baltop"
+  banks-max: "Số ngân hàng mỗi người chơi"
+  banks-max-description: "Một người chơi được sở hữu bao nhiêu ngân hàng"
+  banks-members: "Số thành viên mỗi ngân hàng"
+  banks-members-description: "Thành viên ngoài chủ; họ có thể gửi và rút"
+  banks-vault-api: "API ngân hàng Vault"
+  banks-vault-api-description: "Cho plugin khác dùng ngân hàng XP qua Vault (tạo, gửi, rút)"
+  standing-enabled: "Lệnh trả định kỳ"
+  standing-enabled-description: "Thanh toán lặp lại cho người chơi (/economy standing)"
+  standing-max: "Số lệnh trả định kỳ mỗi người chơi"
+  standing-max-description: "Một người chơi được có bao nhiêu lệnh"
+  standing-interval: "Khoảng cách ngắn nhất (phút)"
+  standing-interval-description: "Lệnh không thể chạy thường xuyên hơn mức này"
+  standing-pause: "Tạm dừng sau khi thất bại"
+  standing-pause-description: "Tạm dừng một lệnh sau chừng này lần chạy thất bại liên tiếp (0 = không bao giờ)"
+  away-summary: "Tóm tắt khi vắng mặt"
+  away-summary-description: "Khi vào game, hiện các khoản đã nhận lúc ngoại tuyến (/pay và lệnh trả định kỳ) trong một dòng"
+  afk: "Tạm dừng AFK sau số giây (0 = tắt)"
+  afk-description: "Độc lập với thời gian chờ kết nối lại; cho phép chơi yên tĩnh với thời gian chờ rộng rãi hoặc 0."
+  section: "Kinh tế XP"
+  section-description: "Số dư ban đầu, tiền tệ, thưởng trực tuyến và bảng xếp hạng. Lưu trữ và giới hạn số dư chỉ trong config.yml (khởi động lại)."
+  starting-balance: "Số dư ban đầu"
+  starting-balance-description: "XP cho tài khoản tạo trước lần vào đầu tiên của người chơi (XP thật của người chơi được cộng khi họ vào)"
+  currency-singular: "Tiền tệ (số ít)"
+  currency-singular-description: "Tên cho đúng 1 điểm, ví dụ điểm XP (trống = văn bản từ tệp ngôn ngữ)"
+  currency-plural: "Tiền tệ (số nhiều)"
+  currency-plural-description: "Tên cho nhiều điểm, ví dụ điểm XP (trống = văn bản từ tệp ngôn ngữ)"
+  rewards-enabled: "Bật thưởng trực tuyến"
+  rewards-enabled-description: "Trả XP cho thời gian trực tuyến; có hiệu lực ngay"
+  base-xp: "Thưởng trực tuyến: lần trả đầu tiên"
+  base-xp-description: "XP của lần trả đầu tiên trong một chuỗi"
+  growth: "Thưởng trực tuyến: mức tăng"
+  growth-description: "Hệ số cho mỗi khoảng hoàn thành (1.02 = +2 %)"
+  interval: "Thưởng trực tuyến: khoảng cách (giây)"
+  interval-description: "Thời gian trực tuyến cho mỗi lần trả"
+  grace: "Thời gian chờ vào lại (phút)"
+  grace-description: "Chuỗi được giữ bao lâu sau khi thoát"
+  check-interval: "Khoảng cách kiểm tra (tick)"
+  check-interval-description: "Tần suất kiểm tra thưởng trực tuyến (20 tick = 1 giây)"
+  show-status: "Trạng thái trong /money"
+  show-status-description: "Hiện chuỗi và lần trả tiếp theo trong /money"
+  notifications: "Tin nhắn thưởng"
+  notifications-description: "Tin nhắn mỗi lần trả"
+  action-bar: "Tin nhắn trên thanh hành động"
+  action-bar-description: "Tắt = tin nhắn trò chuyện"
+  message: "Nội dung tin nhắn"
+  message-description: "Ký hiệu giữ chỗ: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (trống = văn bản từ tệp ngôn ngữ)"
+  top-page-size: "Bảng xếp hạng: số mục mỗi trang"
+  top-page-size-description: "Số hạng mỗi trang trong /baltop"
+  top-cache: "Bảng xếp hạng: bộ nhớ đệm (giây)"
+  top-cache-description: "Bảng xếp hạng đã sắp xếp được dùng lại bao lâu (0 = luôn tính lại)"
+  history-max: "Sổ giao dịch: số mục giữ lại"
+  history-max-description: "Giao dịch được giữ cho cả máy chủ để xem lịch sử và sao kê (cũ nhất mất trước; 500 đến 20.000)"
+command:
+  account: "tài_khoản"
+web:
+  unavailable: "<red>Trang web cần Vystorm Core 0.24.0 trở lên với nền tảng web được bật."
+  module:
+    title: "Tài khoản XP"
+    description: "Số dư, thanh toán, bảng xếp hạng và thưởng trực tuyến"
+  error:
+    offline: "Bạn cần ở trong game: XP được trừ từ thanh kinh nghiệm của bạn."
+    bad-action: "Hành động không xác định (cho phép: give, take, set)."
+    bad-request: "Yêu cầu không hợp lệ."
+    busy: "Yêu cầu này vẫn đang được xử lý. Vui lòng chờ giây lát."
+  # Văn bản của trang web (trình duyệt / lớp phủ ứng dụng Vystorm); ký hiệu giữ chỗ trong {ngoặc nhọn}.
+  ui:
+    goal:
+      title: "Mục tiêu XP"
+      progress: "{progress} / {target} XP"
+      remaining: "Còn {remaining} XP"
+    tab:
+      account: "Tài khoản"
+      pay: "Trả"
+      top: "Bảng xếp hạng"
+      admin: "Quản trị"
+    loading: "Đang tải…"
+    balance: "Số dư"
+    online: "Trong game"
+    offline: "Ngoại tuyến"
+    limit: "Giới hạn: {limit}"
+    info: "1 đơn vị tiền là 1 điểm XP thật. Số dư theo thanh kinh nghiệm của bạn trực tiếp."
+    no-account: "Bạn chưa có tài khoản XP. Nó được tạo khi bạn vào game."
+    reward:
+      afk: "Tạm dừng khi bạn không hoạt động. Chuỗi được giữ; hoạt động trở lại sẽ tiếp tục thưởng."
+      title: "Thưởng trực tuyến"
+      disabled: "Thưởng trực tuyến đã tắt trên máy chủ này."
+      none: "Không có chuỗi đang chạy. Ở lại trong game để bắt đầu."
+      active: "Chuỗi {streak} · lần trả tiếp theo {xp} XP"
+      next-in: "Lần trả tiếp theo sau {time}"
+      due: "Sắp đến lúc trả…"
+      paused: "Tạm dừng: vào lại trong {minutes} phút để giữ chuỗi {streak} (lần trả tiếp theo {xp} XP)."
+      rules: "Lần trả đầu tiên {base} XP sau {interval}; mỗi khoảng hoàn thành tăng lần trả tiếp theo thêm {growth} %. Thoát game vẫn giữ chuỗi trong {grace} phút."
+    pay:
+      intro: "Số dư của bạn: {amount}. XP được trừ ngay từ thanh kinh nghiệm của bạn."
+      target: "Người chơi"
+      amount: "Số tiền ({currency})"
+      submit: "Tiếp tục"
+      confirm-title: "Xác nhận thanh toán"
+      confirm: "Gửi {amount} cho {player}? XP được trừ ngay từ thanh kinh nghiệm của bạn."
+      confirm-button: "Trả"
+      offline: "Vào game để trả: XP được trừ từ thanh kinh nghiệm của bạn."
+      sending: "Đang gửi…"
+      unsure: "Máy chủ không phản hồi kịp. Hãy kiểm tra số dư – gửi lại cùng biểu mẫu sẽ không trả hai lần."
+    top:
+      empty: "Bảng xếp hạng XP vẫn còn trống."
+      rank: "Hạng"
+      player: "Người chơi"
+      amount: "Số dư"
+      level: "Cấp"
+      you: "bạn"
+      own: "Hạng của bạn: #{rank} – {amount}"
+      page: "Trang {page} / {pages} · {total} tài khoản"
+      age: "tính đến {seconds} giây trước"
+      previous: "« Quay lại"
+      next: "Tiếp »"
+      refresh: "Làm mới"
+      pay: "Trả"
+      pay-hint: "Trả XP cho {player}"
+    admin:
+      lookup-title: "Tra số dư"
+      lookup: "Tra cứu"
+      lookup-result: "{player}: {amount} (cấp {level})"
+      change-title: "Đổi số dư"
+      action: "Hành động"
+      give: "Tặng"
+      take: "Lấy"
+      set: "Đặt"
+      player: "Người chơi"
+      amount: "Điểm XP"
+      apply: "Áp dụng"
+      confirm-title: "Xác nhận thay đổi"
+      confirm-give: "Tặng {amount} cho {player}?"
+      confirm-take: "Lấy {amount} từ {player}?"
+      confirm-set: "Đặt số dư của {player} thành {amount}?"
+      settings: "Cài đặt máy chủ"
+      settings-hint: "Số dư ban đầu, tiền tệ, thưởng trực tuyến và bảng xếp hạng."
+      settings-open: "Mở cài đặt"
+      settings-game: "Trong game: /vsettings → Máy chủ → Kinh tế XP"
+# Mod ứng dụng Vystorm (HUD gốc, thông báo và bảng); người chơi không có mod vẫn dùng trò chuyện, thanh hành động và hộp thoại.
+client:
+  summary-paid: "Tổng thưởng trực tuyến: {amount}."
+  payment-popups: "Dùng thông báo nổi cho khoản trả đến"
+  notices: "Thông báo thưởng trực tuyến"
+  silent: "Im lặng"
+  summary: "Tóm tắt 15 phút"
+  each: "Mỗi lần trả"
+  settings-title: "Hiển thị tài khoản XP"
+  settings-description: "Hiển thị gốc của mod ứng dụng Vystorm (chỉ khi có mod)."
+  hud: "Số dư trong HUD"
+  hud-description: "Hiện số dư XP và đếm ngược thưởng trực tuyến ở góc trên bên phải."
+  hud-title: "Tài khoản XP"
+  hud-balance: "{amount}"
+  hud-level: "Cấp {level}"
+  hud-reward-active: "Thưởng +{next_xp} XP sau {seconds} giây"
+  hud-reward-none: "Không có chuỗi thưởng trực tuyến"
+  reward-title: "Thưởng trực tuyến +{xp} XP"
+  reward-text: "Chuỗi {streak} · lần trả tiếp theo {next_xp} XP"
+  payment-title: "Đã nhận {amount}"
+  payment-text: "từ {player}"
+  panel-balance: "Số dư"
+  panel-level: "Cấp"
+  panel-limit: "Giới hạn"
+  panel-account: "XP của bạn"
+  panel-reward: "Thưởng trực tuyến"
+  panel-reward-next: "Lần trả tiếp theo {next_xp} XP (chuỗi {streak})"
+  panel-goal: "Mục tiêu tiết kiệm"
+  panel-goal-notify: "Bạn sẽ được thông báo khi đạt mục tiêu."
+  panel-pay: "Gửi XP"
+  panel-pay-target: "Người chơi"
+  panel-pay-amount: "Điểm XP"
+  panel-pay-submit: "Xem trước thanh toán"
+  panel-pay-favorite: "Người nhận đã lưu"
+  panel-pay-favorite-none: "Chọn theo tên"
+  panel-pay-preview-title: "Xem lại thanh toán"
+  panel-pay-confirm: "Xác nhận thanh toán"
+  panel-pay-cancel: "Hủy"
+  panel-top: "Bảng xếp hạng"
+  panel-top-loading: "Đang tải bảng xếp hạng …"
+  panel-top-rank: "#"
+  panel-top-name: "Người chơi"
+  panel-top-amount: "Điểm XP"
+  panel-top-own: "Hạng của bạn: #{rank} – {amount}"
+  panel-refresh: "Làm mới"
+  panel-web: "Mở trên web"
+  panel-settings: "Cài đặt máy chủ"
+  hud-bonus: "Thưởng +{next_xp} XP sau {time}"
+  panel-hud-settings: "Hiển thị HUD"
+  panel-more: "Thêm"
+  panel-more-requests: "Yêu cầu thanh toán"
+  panel-more-request: "Yêu cầu XP"
+  panel-request: "Yêu cầu XP"
+  panel-request-intro: "Người chơi xác nhận yêu cầu trước khi có XP nào di chuyển. Hết hạn sau 24 giờ."
+  panel-request-choose: "Chọn người chơi"
+  panel-request-player-chosen: "Người chơi: {player}"
+  panel-request-player-hint: "Trực tuyến, gần đây, mới đây hoặc tìm theo tên"
+  panel-request-player: "Người chơi"
+  panel-request-player-type: "Tên người chơi"
+  panel-request-amount: "Điểm XP"
+  panel-request-purpose: "Mục đích"
+  panel-request-purpose-hint: "1 đến 80 ký tự; người chơi sẽ thấy"
+  panel-request-send: "Gửi yêu cầu"
+  panel-request-close: "Đóng"
+  panel-request-missing-player: "Hãy chọn người chơi trước."
+  panel-request-no-picker: "Nhập tên người chơi vào biểu mẫu."
+  panel-request-pick-title: "Yêu cầu XP từ"
+  panel-request-pick-subtitle: "Người chơi bạn chọn sẽ nhận được yêu cầu"
+
+privacy:
+  title: "Hiển thị tài khoản"
+  description: "Áp dụng trên máy chủ này bất kể backend số dư. Chế độ xem của bạn và truy vấn của quản trị viên được ủy quyền vẫn dùng được."
+  hidden: "Ẩn số dư và mục xếp hạng khỏi người chơi khác"
+  unavailable: "Số dư này không công khai."
+  save-failed: "Không lưu được chế độ hiển thị. Cài đặt trước đó vẫn có hiệu lực."
+  usage: "/economy privacy <on|off> — on sẽ ẩn tài khoản của bạn."
+  enabled: "Tài khoản của bạn hiện bị ẩn khỏi bảng xếp hạng công khai và truy vấn số dư của người chơi."
+  disabled: "Tài khoản của bạn có thể được hiển thị công khai trở lại."
+requests:
+  inbox-full: "Người nhận đã có 20 yêu cầu đang mở."
+  resolved: "Đã đánh dấu yêu cầu {id} là {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Giao dịch lưu giữ khớp: {rows}."
+  queue: "Yêu cầu đang chờ xem xét: {count}."
+  review-title: "Xử lý yêu cầu"
+  server-capacity: "Máy chủ đã đạt giới hạn yêu cầu đang hoạt động."
+  retry: "Bạn có thể thử lại yêu cầu này trước khi nó hết hạn."
+  join: "Bạn có {count} yêu cầu đang mở. Yêu cầu đầu tiên hết hạn sau {time}. Xem bằng /economy requests."
+  cancel: "[Hủy]"
+  cancelled: "Đã hủy yêu cầu. Không có XP nào di chuyển."
+  created: "Đã tạo {count} yêu cầu với tổng {amount}. Chưa có XP nào di chuyển."
+  received: "{player} yêu cầu {amount} cho: {purpose}. Xem bằng /economy requests."
+  empty: "Bạn không có yêu cầu thanh toán gần đây."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Xem lại thanh toán]"
+  decline: "[Từ chối]"
+  declined: "Đã từ chối yêu cầu."
+  saved: "Đã lưu tùy chọn yêu cầu."
+  limits: "Giới hạn thanh toán của bạn: {single} mỗi lần chuyển, {daily} mỗi ngày UTC (0 = không giới hạn). Đã dùng/giữ hôm nay: {spent}. Các giới hạn này áp dụng cho thanh toán giữa người chơi, không áp dụng cho cửa hàng/Vault hay thay đổi XP vanilla."
+  confirm: "Trả {amount} cho {player}? Mục đích: {purpose}"
+  preview: "Số dư: {before} → {after}; cấp: {levelBefore} → {levelAfter}."
+  paid: "Thanh toán hoàn tất."
+  review: "Kết quả thanh toán cần quản trị viên xem xét. Đừng gửi thanh toán khác cho đến khi được kiểm tra."
+  dialog-title: "Yêu cầu XP từ {player}"
+  dialog-intro: "{player} nhận yêu cầu và xác nhận trước khi có XP nào di chuyển. Hết hạn sau 24 giờ."
+  dialog-purpose: "Mục đích"
+  dialog-send: "Gửi yêu cầu"
+  state:
+    cancelled: "đã hủy"
+    open: "đang chờ bạn xác nhận (hết hạn sau 24 giờ)"
+    processing: "bị gián đoạn hoặc đang chờ xác minh; đừng lặp lại"
+    paid: "đã trả"
+    declined: "đã từ chối"
+    failed: "chưa hoàn tất"
+    expired: "đã hết hạn"
+  error:
+    usage: "Dùng /economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off hoặc limits [single daily]."
+    invalid: "Dùng ID người chơi/yêu cầu hợp lệ và giá trị XP nguyên từ 0 đến 2147483647. Yêu cầu cần ít nhất 1 XP cho mỗi người trả."
+    account: "Người chơi đó không có tài khoản nào được biết."
+    purpose: "Nhập mục đích dài 1–80 ký tự, không có ký tự điều khiển."
+    capacity: "Đã đạt giới hạn yêu cầu hoặc giữ chỗ. Hãy xử lý các mục hiện có trước."
+    rate: "Bạn chỉ có thể tạo tối đa 16 yêu cầu thanh toán mỗi phút."
+    blocked: "Người nhận đã chặn yêu cầu thanh toán từ bạn."
+    not-open: "Yêu cầu đó không khả dụng, đã hết hạn hoặc đã được xử lý."
+    single: "Khoản thanh toán này vượt giới hạn mỗi lần chuyển của bạn. Đổi bằng /economy limits."
+    daily: "Khoản thanh toán này vượt giới hạn còn lại trong ngày UTC của bạn."
+    storage: "Kho lưu yêu cầu thanh toán/giới hạn không khả dụng. Chưa có thanh toán mới nào được bắt đầu; hãy nhờ quản trị viên kiểm tra."
+history:
+  scope: "Các giao dịch kinh tế được ghi gần đây (tối đa {max} mục trên máy chủ này). Thay đổi XP vanilla không được tính; các mục gần đây có thể mất nếu sự cố xảy ra trước lần lưu tiếp theo."
+  empty: "Không có giao dịch nào được ghi cho tài khoản của bạn."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Đã lưu ảnh chụp tại exports/{file}. Hãy nhờ quản trị viên cung cấp tệp."
+  unavailable: "Không đọc hoặc lưu được lịch sử giao dịch. Số dư của bạn được quản lý riêng."
+  usage: "Dùng /economy history hoặc /economy history export."
+  cause:
+    fund: "Mục tiêu quyên góp"
+    term: "Tiền gửi có kỳ hạn"
+    bank: "Ngân hàng XP"
+    standing: "Lệnh trả định kỳ"
+    pay: "Thanh toán giữa người chơi"
+    debit: "Ghi nợ kinh tế/API"
+    credit: "Ghi có kinh tế/API"
+    set: "Điều chỉnh số dư"
+
+# Trình chỉnh sửa cấu hình Core (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Tệp cục bộ"
+  storage-mysql: "MySQL (cơ sở dữ liệu Vystorm dùng chung)"
+cheque:
+  origin: "Đổi tại máy chủ phát hành: {server}"
+  room: "Túi đồ của bạn còn chỗ cho {count} séc."
+  usage: "/economy cheque [XP] [1–64]. Ngồi xổm và nhấp chuột phải để đổi."
+  insufficient: "<red>Bạn cần {amount} cho việc đó."
+  no-space: "<red>Hãy giải phóng {count} ô túi đồ trước."
+  issued: "<green>{count} × {amount} ({total}). Ngồi xổm và nhấp chuột phải để đổi."
+  redeemed: "<green>Đã đổi một tờ séc trị giá {amount} (phát hành bởi {player})."
+  invalid: "<red>Séc này không hợp lệ hoặc đã được đổi."
+  full: "<red>Số dư XP của bạn quá đầy cho tờ séc này. Séc vẫn còn hiệu lực."
+  unavailable: "<red>Hiện không thể dùng séc. Quản trị viên nên kiểm tra nhật ký máy chủ."
+  item-name: "Séc XP · {amount}"
+  item-issuer: "Phát hành bởi {player}"
+  item-hint: "Ngồi xổm và nhấp chuột phải để đổi"
+  admin-info: "<gray>Séc XP chưa đổi: {count} tờ, tổng trị giá {amount}."
+playermenu:
+  standing: "<aqua>Lệnh trả định kỳ cho {player}"
+  standing-lore: "<gray>Tự động trả cho họ mỗi khoảng"
+  bank: "<light_purple>Thêm {player} vào ngân hàng XP của bạn"
+  bank-lore: "<gray>Họ sau đó có thể gửi và rút"
+  pay: "<green>Trả cho {player}"
+  pay-lore: "<gray>Số dư của bạn: {amount}"
+  request: "<yellow>Yêu cầu XP từ {player}"
+  request-lore: "<gray>Họ xác nhận trước khi có XP nào di chuyển"
+  history: "<gold>Lịch sử giao dịch của {player}"
+  history-lore: "<gray>Số dư: {amount} · 10 giao dịch gần nhất trong trò chuyện"
+bank:
+  disabled: "<red>Ngân hàng XP đã bị tắt trên máy chủ này."
+  usage: "<yellow>Dùng /economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK]."
+  created: "<green>Đã tạo ngân hàng XP {bank}. Thêm thành viên và gửi XP: /economy bank"
+  deposited: "<green>Đã gửi {amount} vào {bank}. Số dư ngân hàng: {balance}."
+  withdrawn: "<green>Đã rút {amount} từ {bank}. Số dư ngân hàng: {balance}."
+  member-added: "<green>{player} giờ là thành viên của {bank} và có thể gửi và rút."
+  member-removed: "<gray>{player} không còn là thành viên của {bank}."
+  closed: "<gray>Đã đóng ngân hàng XP {bank}; XP của nó thuộc về chủ."
+  close-title: "Đóng {bank}?"
+  close-question: "Đóng ngân hàng XP {bank}? {amount} của nó sẽ chuyển cho chủ {player}. Không thể hoàn tác."
+  none: "<gray>Bạn chưa thuộc ngân hàng XP nào. Tạo một cái bằng /economy bank create NAME"
+  list-header: "<gold>Ngân hàng XP ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · chủ {owner} · {members} thành viên"
+  button-open: "[Mở]"
+  button-open-hover: "Nhấp: hiện ngân hàng này"
+  button-manage: "[Quản lý]"
+  button-manage-hover: "Nhấp: gửi, rút và quản lý thành viên trong hộp thoại"
+  info-balance: "<gold>Ngân hàng XP {bank}: {amount}"
+  info-owner: "<gray>Chủ: {player}"
+  info-members: "<gray>Thành viên: {players}"
+  info-no-members: "không có"
+  log-empty: "<gray>Chưa có giao dịch."
+  log-header: "<gray>Giao dịch mới nhất:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "Ngân hàng XP"
+  dialog-intro: "XP trong ngân hàng được chia sẻ với các thành viên, an toàn khi bạn chết và không nằm trong thanh XP hay bảng xếp hạng."
+  dialog-none: "<gray>Bạn chưa thuộc ngân hàng XP nào."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Ngân hàng mới (3-16 chữ cái, chữ số, _ hoặc -)"
+  dialog-create: "Tạo ngân hàng"
+  dialog-bank-title: "Ngân hàng XP {bank}"
+  dialog-yours: "Số dư của riêng bạn: {amount}"
+  dialog-member: "Tên thành viên"
+  dialog-deposit: "Gửi"
+  dialog-withdraw: "Rút"
+  dialog-add: "Thêm thành viên"
+  dialog-remove: "Xóa thành viên"
+  dialog-close: "Đóng ngân hàng"
+  dialog-add-title: "Thêm {player} vào một ngân hàng"
+  dialog-add-intro: "Chọn ngân hàng mà {player} sẽ tham gia. Thành viên có thể gửi và rút."
+  admin-info: "<gray>Ngân hàng XP: {count}, tổng cộng {amount}."
+  error:
+    amount: "Nhập số XP nguyên ít nhất 1 (cũng có thể 2.5k hoặc 1m)."
+    unknown: "Ngân hàng XP đó không tồn tại hoặc bạn không phải thành viên."
+    not-member: "Chỉ chủ và thành viên mới dùng được ngân hàng này."
+    not-owner: "Chỉ chủ ngân hàng mới làm được việc đó."
+    full: "Ngân hàng không thể chứa nhiều XP như vậy."
+    insufficient: "Không đủ XP cho việc đó."
+    player-full: "Số dư của bạn không nhận được nhiều XP như vậy; ngân hàng giữ lại."
+    owner-full: "Số dư của chủ không nhận được XP của ngân hàng; ngân hàng vẫn mở."
+    name: "Tên ngân hàng cần 3-16 chữ cái, chữ số, _ hoặc -."
+    taken: "Tên ngân hàng đó đã có người dùng."
+    owned: "Bạn đã sở hữu {max} ngân hàng."
+    member: "Người chơi đó đã ở trong ngân hàng này (hoặc không phải thành viên để xóa)."
+    members: "Một ngân hàng có tối đa {max} thành viên."
+    account: "Chưa biết tài khoản người chơi đó."
+    invalid: "Số tiền đó không hợp lệ."
+    capacity: "Máy chủ đã đạt giới hạn ngân hàng."
+    storage: "Ngân hàng XP hiện không khả dụng; không có XP nào di chuyển. Quản trị viên nên kiểm tra nhật ký máy chủ."
+    deposit-denied: "Bạn không được gửi vào kho này."
+    spend-denied: "Bạn không được rút từ kho này."
+    single-limit: "Khoản rút vượt giới hạn một lần thanh toán của bạn."
+    daily-limit: "Khoản rút vượt giới hạn hằng ngày còn lại của bạn."
+fund:
+  digest: "{title} đã nhận được {amount} đóng góp."
+  waiting: "Đang chờ chi trả"
+  refunding: "Hoàn tiền đang chờ"
+  refund-wait: "Hãy để trống {space} XP trong ví để nhận hoàn tiền từ {title}."
+  awaiting: "Đang chờ chi trả. Hãy để trống {space} XP trong ví cho {title}."
+  title: "🎯 Mục tiêu quyên góp"
+  close: "Đóng"
+  intro: "Cùng gom XP: nếu đạt mục tiêu, chủ sẽ nhận; nếu hết hạn trước, mọi người nhận lại XP của mình."
+  none: "<gray>Không có mục tiêu quyên góp nào đang mở."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>bởi {owner} · {raised}/{target} ({percent} %) · còn {time}"
+  button-create: "＋ Mở mục tiêu"
+  button-donate: "Quyên góp cho #{id} {title}"
+  button-cancel: "Hủy #{id}"
+  button-open: "Mở mục tiêu"
+  button-give: "Quyên góp"
+  create-title: "Mục tiêu quyên góp mới"
+  create-intro: "Một tiêu đề, một mục tiêu (ít nhất {min}) và thời hạn tối đa {days} ngày."
+  input-title: "Tiêu đề"
+  input-target: "Mục tiêu"
+  input-days: "Ngày"
+  donate-title: "Quyên góp: {title}"
+  opened: "<green>✔ Mục tiêu quyên góp của bạn đã mở."
+  donated: "<green>✔ Bạn đã quyên góp {amount} cho \"{title}\"."
+  donation-received: "<green>{player} đã quyên góp {amount} cho \"{title}\"."
+  reached: "<gold>🎯 \"{title}\" đã đạt mục tiêu: {amount} đã vào tài khoản của bạn."
+  reached-inbox: "Mục tiêu quyên góp \"{title}\" của bạn đã đạt: {amount} XP đã được chuyển vào tài khoản của bạn."
+  expired: "<gray>\"{title}\" đã hết hạn mà không đạt mục tiêu; {amount} của bạn đã được trả lại."
+  expired-inbox: "Mục tiêu quyên góp \"{title}\" đã hết hạn; {amount} XP của bạn đã được hoàn lại."
+  cancelled: "<gray>\"{title}\" đã bị hủy; {amount} của bạn đã được trả lại."
+  cancelled-inbox: "Mục tiêu quyên góp \"{title}\" đã bị hủy; {amount} XP của bạn đã được hoàn lại."
+  cancel-done: "<green>Đã hủy \"{title}\", mọi khoản quyên góp đã được hoàn lại."
+  disabled: "<gray>Mục tiêu quyên góp đã bị tắt trên máy chủ này."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Mục tiêu quyên góp: {count}"
+  error:
+    title: "<red>Nhập tiêu đề (tối đa 48 ký tự)."
+    target: "<red>Mục tiêu phải ít nhất {min}."
+    days: "<red>Chọn từ 1 đến {days} ngày."
+    capacity: "<red>Bạn đã có {max} mục tiêu đang mở."
+    amount: "<red>Nhập một số nguyên dương."
+    insufficient: "<red>Bạn không có nhiều XP như vậy."
+    unknown: "<red>Mục tiêu đó không tồn tại hoặc đã đầy."
+    closed: "<red>Mục tiêu đó đã kết thúc."
+    storage: "<red>Mục tiêu quyên góp bị khóa vì không đọc hoặc lưu được tệp của chúng. Hãy báo quản trị viên."
+term:
+  instalment: "Chi trả một phần cho khoản gửi #{id}. Còn lại: {remaining} XP."
+  title: "🏦 Tiền gửi có kỳ hạn"
+  close: "Đóng"
+  intro: "Khóa XP trong một kỳ hạn cố định và nhận lại kèm lãi khi kết thúc – cả khi bạn ngoại tuyến. Rút sớm sẽ trả lại XP không có lãi."
+  offer: "<gray>• {days} ngày: <green>+{rate}"
+  none: "<gray>Bạn không có khoản gửi có kỳ hạn nào."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · kết thúc sau {time}"
+  button-new: "＋ Khoản gửi có kỳ hạn mới"
+  button-early: "Rút sớm #{id}"
+  button-term: "{days} ngày · +{rate}"
+  create-title: "Khoản gửi có kỳ hạn mới"
+  create-intro: "Bạn muốn khóa bao nhiêu XP? Ít nhất {min}. Số dư của bạn: {balance}. Sau đó chọn kỳ hạn."
+  confirm-title: "Mở khoản gửi có kỳ hạn?"
+  confirm: "Khóa {amount} trong {days} ngày? Bạn nhận {interest} tiền lãi ({rate}) khi kết thúc."
+  opened: "<green>✔ Đã khóa {amount} trong {days} ngày."
+  early-title: "Rút sớm?"
+  early-question: "Rút #{id} ({amount}) ngay bây giờ? Bạn mất tiền lãi {interest}."
+  withdrawn: "<green>✔ #{id}: {amount} đã về lại tài khoản của bạn."
+  matured: "<green>🏦 Khoản gửi có kỳ hạn #{id} đã kết thúc: {amount} + {interest} tiền lãi đã về lại tài khoản của bạn."
+  matured-inbox: "Khoản gửi có kỳ hạn #{id} đã kết thúc: {amount} XP + {interest} XP tiền lãi đã được chuyển vào tài khoản của bạn."
+  payout-blocked: "<red>Không thể chi trả khoản gửi có kỳ hạn #{id} vì số dư của bạn đã tối đa. Sẽ được chi trả ngay khi có chỗ."
+  disabled: "<gray>Tiền gửi có kỳ hạn đã bị tắt trên máy chủ này."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Tiền gửi có kỳ hạn: {count} ({amount})"
+  error:
+    amount: "<red>Nhập một số nguyên dương."
+    minimum: "<red>Khoản gửi có kỳ hạn cần ít nhất {min}."
+    capacity: "<red>Bạn đã có {max} khoản gửi có kỳ hạn."
+    insufficient: "<red>Bạn không có nhiều XP như vậy."
+    storage: "<red>Tiền gửi có kỳ hạn bị khóa vì không đọc hoặc lưu được tệp của chúng. Hãy báo quản trị viên."
+    unknown: "<red>Không có khoản gửi có kỳ hạn nào như vậy."
+    full: "<red>Số dư của bạn đã tối đa; khoản chi trả phải chờ."
+    early: "<red>Rút sớm đã bị tắt trên máy chủ này."
+standing:
+  missed-summary: "Các khoản trả định kỳ bị lỡ: {count} ({first} đến {last}). Lệnh bị tạm dừng: {pauses}. Xem bằng /economy standing."
+  edit-preview: "Trả {player} {amount} XP từ {date}, mỗi {interval}."
+  edit: "Sửa #{id}"
+  cancel-preview: "Hủy khoản trả {amount} XP cho {player}? Ngày dự kiến tiếp theo: {date}."
+  disabled: "<red>Lệnh trả định kỳ đã bị tắt trên máy chủ này."
+  usage: "<yellow>Dùng /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Khoảng như 12h, 1d hoặc 1w; runs 0 = đến khi hủy."
+  created: "<green>Đã lưu lệnh trả định kỳ #{id}: {amount} cho {player} mỗi {interval}. Khoản trả đầu tiên chạy ngay bây giờ."
+  paid: "<gray>Lệnh trả định kỳ #{id}: đã trả {amount} cho {player}."
+  paid-last: "<gray>Lệnh trả định kỳ #{id}: đã trả {amount} cho {player}. Đó là lần chạy cuối; lệnh đã kết thúc."
+  received: "<green>{player} đã trả bạn {amount} (lệnh trả định kỳ)."
+  failed: "Không thể trả lệnh trả định kỳ #{id} cho {player}: {reason}"
+  failed-paused: "Lệnh trả định kỳ #{id} cho {player} lại thất bại và hiện bị tạm dừng: {reason}"
+  join-paused: "<yellow>{count} lệnh trả định kỳ của bạn đã bị tạm dừng sau các khoản thanh toán thất bại."
+  confirm-title: "Xác nhận lệnh trả định kỳ"
+  confirm: "Trả {amount} cho {player} mỗi {interval} ({runs})? Khoản đầu tiên chạy ngay, các khoản sau cũng chạy khi bạn ngoại tuyến. Tạm dừng hoặc hủy bất cứ lúc nào bằng /economy standing."
+  runs-unlimited: "đến khi hủy"
+  runs-count: "còn {runs} lần chạy"
+  cancelled: "<gray>Đã hủy lệnh trả định kỳ #{id}."
+  paused: "<gray>Đã tạm dừng lệnh trả định kỳ #{id}."
+  resumed: "<green>Đã tiếp tục lệnh trả định kỳ #{id}."
+  state-paused: "đã tạm dừng"
+  state-active: "đang hoạt động"
+  state-next: "tiếp theo sau {time}"
+  row: "<yellow>#{id}</yellow> → {player}: {amount} mỗi {interval} · {runs} · {state}"
+  last-error: "<red>(lần chạy cuối thất bại: {reason})"
+  none: "<gray>Bạn không có lệnh trả định kỳ nào."
+  list-header: "<gold>Lệnh trả định kỳ của bạn ({count}/{max}):"
+  button-pause: "[Tạm dừng]"
+  button-resume: "[Tiếp tục]"
+  button-cancel: "[Hủy]"
+  button-hover: "Nhấp: thay đổi lệnh này"
+  button-list: "[Lệnh trả định kỳ]"
+  button-list-hover: "Nhấp: hiện lệnh trả định kỳ của bạn"
+  incoming-header: "<gold>Trả cho bạn ({count}):"
+  incoming-row: "<gray>{player}: {amount} mỗi {interval} · {state}"
+  dialog-title: "Lệnh trả định kỳ"
+  dialog-intro: "Trả cho một người chơi cùng số tiền mỗi khoảng, ví dụ tiền thuê hoặc lương. Chạy cả khi bạn ngoại tuyến; giới hạn thanh toán của bạn vẫn áp dụng."
+  dialog-incoming: "{count} lệnh trả định kỳ đang hoạt động trả cho bạn."
+  dialog-new: "Lệnh trả định kỳ mới"
+  dialog-pause: "Tạm dừng #{id}"
+  dialog-resume: "Tiếp tục #{id}"
+  dialog-cancel: "Hủy #{id}"
+  dialog-create-title: "Lệnh trả định kỳ mới"
+  dialog-create-intro: "Khoảng như 12h, 1d hoặc 2w (ít nhất {min}). Số lần chạy: 0 = đến khi bạn hủy."
+  dialog-interval: "Khoảng cách"
+  dialog-runs: "Số lần chạy (0 = không giới hạn)"
+  admin-info: "<gray>Lệnh trả định kỳ: {count}."
+  error:
+    amount: "Nhập số XP nguyên ít nhất 1 (cũng có thể 2.5k hoặc 1m)."
+    interval: "Nhập khoảng như 12h, 1d hoặc 2w, ít nhất {min} và nhiều nhất một năm."
+    runs: "Số lần chạy phải là số nguyên từ 0 (không giới hạn) đến 1000."
+    capacity: "Bạn có thể có tối đa {max} lệnh trả định kỳ."
+    insufficient: "không đủ XP"
+    unknown: "Bạn không có lệnh trả định kỳ với số đó."
+    account: "không còn biết một tài khoản"
+    permission: "bạn không còn quyền"
+    payee-full: "số dư của người nhận đã đầy; XP của bạn đã được trả lại"
+    limit: "vượt giới hạn thanh toán cá nhân của bạn"
+    review: "lỗi bất ngờ; quản trị viên nên kiểm tra nhật ký"
+    storage: "Lệnh trả định kỳ hiện không khả dụng; chưa có gì được trả. Quản trị viên nên kiểm tra nhật ký máy chủ."
+
+# Lệnh qua Vystorm Core: mô tả, trợ giúp và tự hoàn thành bằng Tab cho từng người chơi. "aliases" ngay dưới một lệnh là
+# các lệnh gốc bổ sung (toàn máy chủ, quản trị viên chọn ngôn ngữ: config Core commands.localized-aliases); "name" và
+# "aliases" của lệnh con được chấp nhận ở mọi ngôn ngữ, tiếng Anh luôn dùng được.
+away:
+  summary: "<green>Khi bạn vắng mặt, bạn đã nhận <yellow>{amount}</yellow> trong {count} khoản thanh toán từ {players}."
+  summary-one: "<green>Khi bạn vắng mặt, {players} đã trả bạn <yellow>{amount}</yellow>."
+
+commands:
+  money:
+    description: "Hiện số dư XP của bạn (hoặc của người chơi khác)"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "Trả cho một người chơi bằng điểm XP"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "Bảng xếp hạng XP của mọi tài khoản"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "Tài khoản XP, thanh toán, ngân hàng, lệnh trả định kỳ và quản trị"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Mở hộp thoại tài khoản của bạn"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Hiện số dư của bạn hoặc của người chơi khác"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "Mở tài khoản của bạn trên trang web"
+      goal:
+        name: goal
+        aliases: []
+        description: "Hiện mục tiêu tiết kiệm của bạn"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Hiện mục tiêu tiết kiệm của bạn"
+          set:
+            name: set
+            aliases: []
+            description: "Đặt mục tiêu tiết kiệm"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Xóa mục tiêu tiết kiệm của bạn"
+          notify:
+            name: notify
+            aliases: []
+            description: "Bật hoặc tắt thông báo khi đạt mục tiêu"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Ẩn số dư khỏi người chơi khác (on) hoặc hiện (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Tóm tắt các giao dịch được giữ theo kỳ và nguyên nhân"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Hiện bản tóm tắt riêng tư trong trò chuyện về các giao dịch được giữ"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Xuất sao kê cá nhân với tổng và giao dịch"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Giao dịch mới nhất của bạn"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "Xuất giao dịch của bạn ra tệp"
+      pay:
+        name: pay
+        aliases: []
+        description: "Trả cho một người chơi bằng điểm XP"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Người nhận yêu thích của bạn"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê người nhận yêu thích của bạn"
+          add:
+            name: add
+            aliases: []
+            description: "Thêm người nhận yêu thích"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Xóa người nhận yêu thích"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "Trả cho người nhận yêu thích"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "Yêu cầu một người chơi thanh toán"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "Yêu cầu thanh toán đang mở của bạn"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê yêu cầu thanh toán đang mở của bạn"
+          accept:
+            name: accept
+            aliases: []
+            description: "Trả một yêu cầu"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Từ chối một yêu cầu"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Hủy yêu cầu thanh toán đang mở của chính bạn"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Chia một số tiền cho nhiều người chơi dưới dạng yêu cầu thanh toán"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Chặn hoặc cho phép yêu cầu thanh toán từ một người chơi"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Hiện hoặc đặt giới hạn thanh toán cá nhân của bạn"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Viết séc XP từ số dư của bạn"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Ngân hàng XP chung"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê ngân hàng của bạn"
+          info:
+            name: info
+            aliases: []
+            description: "Số dư, thành viên và giao dịch của một ngân hàng"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "Tạo ngân hàng"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Gửi XP vào ngân hàng"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Rút XP khỏi ngân hàng"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "Thêm thành viên"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Xóa thành viên"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "Đóng ngân hàng (phần còn lại thuộc về chủ)"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Quyền của kho"
+          history:
+            name: "history"
+            aliases: []
+            description: "Lịch sử kiểm toán"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Mục tiêu quyên góp"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Mọi mục tiêu quyên góp đang mở"
+          create:
+            name: "create"
+            aliases: []
+            description: "Mở một mục tiêu quyên góp"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Hủy mục tiêu của bạn; người quyên góp nhận lại XP"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Tiền gửi có kỳ hạn"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Liệt kê tiền gửi có kỳ hạn của bạn"
+          open:
+            name: "open"
+            aliases: []
+            description: "Khóa XP theo kỳ hạn có lãi"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Rút sớm một khoản gửi có kỳ hạn"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Lệnh trả định kỳ"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Liệt kê lệnh trả định kỳ của bạn"
+          add:
+            name: add
+            aliases: []
+            description: "Trả cho một người chơi số tiền cố định mỗi khoảng"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Tạm dừng một lệnh trả định kỳ"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Tiếp tục một lệnh trả định kỳ"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Hủy một lệnh trả định kỳ"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "Bảng xếp hạng XP"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Quản trị kinh tế"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "Nhập số dư từ EssentialsX hoặc CMI"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Tặng XP cho người chơi"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "Lấy XP từ người chơi"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "Đặt số dư của người chơi"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "Xem trước ví đã lưu và xác minh bản sao lưu di chuyển"
+          review:
+            name: review
+            aliases: []
+            description: "Xem xét các yêu cầu bị gián đoạn"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "Giao dịch mới nhất của người chơi"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "Tài khoản, lưu trữ, séc, ngân hàng và lệnh trả định kỳ"
+          reload:
+            name: reload
+            aliases: []
+            description: "Tải lại tệp cấu hình và ngôn ngữ"
+
+statement:
+  earliest: "Giao dịch được giữ sớm nhất là {date}."
+  title: "Sao kê XP"
+  close: "Đóng"
+  scope: "Chỉ các giao dịch kinh tế được giữ: sổ giữ {max} mục cho cả máy chủ. Mục cũ hơn và thay đổi XP vanilla không có; mục chưa lưu có thể mất khi sự cố. Các tổng này không phải số dư của bạn hay sao kê tài khoản đầy đủ."
+  period: "Kỳ cuốn chiếu (UTC): {from} đến {until}"
+  total: "{count} giao dịch: vào {incoming} XP, ra {outgoing} XP, ròng {net} XP"
+  row: "{cause}: {count} giao dịch, +{incoming} / -{outgoing} XP, ròng {net} XP"
+  empty: "Không có giao dịch được giữ trong kỳ này."
+  days: "{days} ngày qua"
+  export: "Xuất ảnh chụp này"
+  back: "Quay lại tài khoản"
+  exported: "Đã lưu ảnh chụp tại exports/{file}. Hãy nhờ quản trị viên cung cấp tệp."
+  usage: "Dùng /economy statement [1|7|30], /economy statement summary [1|7|30] hoặc /economy statement export [1|7|30]. Mặc định: 7 ngày."
+  summary-scope: "{days} ngày qua: chỉ các giao dịch kinh tế được giữ (sổ máy chủ: {max} mục). Giao dịch cũ hơn và thay đổi XP vanilla có thể không có; đây không phải số dư của bạn."
+
+treasury:
+  allowance: "Gửi: {deposit}. Rút: {withdraw}. Tối đa {single} XP mỗi lần rút, còn {remaining} XP đến 00:00 UTC."
+  title: "Quyền của kho"
+  intro: "Đặt quyền gửi và rút độc lập cho các thành viên ngân hàng hiện có. Giới hạn hằng ngày đặt lại lúc nửa đêm UTC; chủ và quản trị viên giữ toàn quyền."
+  single: "Tối đa mỗi lần rút (XP)"
+  daily: "Tối đa mỗi ngày UTC (XP)"
+  save: "Lưu chính sách thành viên"
+  saved: "Đã lưu chính sách cho {player} trong {bank}."
+  usage: "/economy bank policy BANK NGƯỜI_CHƠI on/off on/off MỘT_LẦN HẰNG_NGÀY; /economy bank history BANK [TRANG]"
+  history-button: "Lịch sử kiểm toán"
+  history: "{bank}: trang kiểm toán {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP; số dư {balance}"
+  policy-change: "Thay đổi chính sách"
+  policy-detail: "{player}: gửi {deposit}, rút {withdraw}; một lần {single}, hằng ngày {daily}"
+  "yes": "có"
+  "no": "không"
+  deposit-denied: "Bạn không được gửi vào kho này."
+  spend-denied: "Bạn không được rút từ kho này."
+  single-limit: "Khoản rút vượt giới hạn một lần thanh toán của bạn."
+  daily-limit: "Khoản rút vượt giới hạn hằng ngày còn lại của bạn."
+feature-off: "<red>Tính năng này đã bị tắt trên máy chủ này."
+feature-needs: "<red>Việc này cần “{name}” ({switch}), vốn đã bị tắt trên máy chủ này."
+switch-names:
+  bank-deposits: "Gửi ngân hàng và ngân hàng mới"
+  online-rewards: "Thưởng trực tuyến"
+  reward-notifications: "Thông báo thưởng"
+  reward-status: "Trạng thái thưởng trong /money"
+  afk-pause: "Tạm dừng AFK"
+  payments: "Thanh toán"
+  requests: "Yêu cầu thanh toán"
+  limits: "Giới hạn cá nhân"
+  history: "Lịch sử giao dịch"
+  privacy: "Quyền riêng tư số dư"
+  statements: "Sao kê tài khoản"
+  savings-goal: "Mục tiêu tiết kiệm"
+  cheques: "Séc XP"
+  banks: "Ngân hàng XP"
+  standing-orders: "Lệnh trả định kỳ"
+  term-deposits: "Tiền gửi có kỳ hạn"
+  funds: "Mục tiêu quyên góp"
+  leaderboard: "Bảng xếp hạng"
+  rankings: "Xếp hạng"
+  account-menu: "Menu tài khoản"
+  away-summary: "Tóm tắt khi vắng mặt"
+  player-menu: "Mục trong menu người chơi"
+  web: "Trang web"
+  tutorial: "Hướng dẫn"
+switches:
+  bank-deposits: "Tắt để chỉ cho phép rút. Kiểm tra XP chưa xử lý bằng /economy admin info."
+  online-rewards: "Thưởng trực tuyến: XP cho thời gian trực tuyến"
+  reward-notifications: "Một tin nhắn cho mỗi lần trả thưởng trực tuyến"
+  reward-status: "Trạng thái thưởng trực tuyến trong /money"
+  afk-pause: "Thưởng trực tuyến tạm dừng với người chơi không hoạt động"
+  payments: "Thanh toán người chơi: /pay, mục yêu thích và biểu mẫu trả"
+  requests: "Yêu cầu thanh toán và chia hóa đơn"
+  limits: "Giới hạn cá nhân theo từng khoản và theo ngày"
+  history: "Lịch sử giao dịch của riêng bạn kèm xuất tệp"
+  privacy: "Người chơi có thể ẩn số dư"
+  statements: "Sao kê tài khoản trong 1, 7 hoặc 30 ngày"
+  savings-goal: "Mục tiêu tiết kiệm cá nhân kèm tiến độ"
+  cheques: "Séc XP mới (séc đã có vẫn đổi được)"
+  banks: "Ngân hàng XP chung"
+  standing-orders: "Lệnh trả định kỳ theo khoảng cố định"
+  term-deposits: "Tiền gửi có kỳ hạn có lãi"
+  funds: "Mục tiêu quyên góp có hoàn tiền"
+  leaderboard: "Bảng xếp hạng (/baltop)"
+  rankings: "Xếp hạng xpvault:balance cho bảng và ký hiệu giữ chỗ (cần Vystorm Core 0.67.0)"
+  account-menu: "Menu tài khoản (/economy, menu chính)"
+  away-summary: "Tóm tắt các khoản đã nhận khi ngoại tuyến"
+  player-menu: "Các mục trong menu người chơi"
+  web: "Trang web Tài khoản XP"
+  tutorial: "Hướng dẫn trong menu chính"
+placeholder:
+  balance: "Số dư XP của người chơi (số)"
+  balance_formatted: "Số dư XP có dấu phân cách và tên tiền tệ"
+  level: "Cấp mà số dư đạt được"
+  rank: "Vị trí trên bảng xếp hạng, trống khi không có trong danh sách"
+  top: "Tên hoặc số dư ở một vị trí bảng xếp hạng"
+  bank_total: "XP trong các ngân hàng của người chơi"
+  banks_count: "Số ngân hàng người chơi tham gia"
+  goal_percent: "Tiến độ mục tiêu tiết kiệm theo phần trăm, trống khi không có mục tiêu"
+  reward_streak: "Chuỗi thưởng trực tuyến"
+  reward_next_xp: "XP của thưởng trực tuyến tiếp theo"
+  reward_remaining: "Số giây đến thưởng trực tuyến tiếp theo"
+  accounts: "Số tài khoản"
+config-error: "<red>config.yml chưa được tải: lỗi YAML tại {problem}. Tệp được giữ nguyên và cài đặt tốt gần nhất vẫn có hiệu lực."
+rankings:
+  balance:
+    label: "Người chơi giàu nhất"
+    description: "Số dư XP; người chơi đã ẩn số dư sẽ không được liệt kê"
+
+qol:
+  settings: "Cài đặt thanh toán"
+  cheques: "Phát hành séc"
+  each: "XP mỗi séc"
+  count: "Số lượng séc"
+  preview: "Xem trước"
+  cheque-preview: "{count} × {amount} XP. Ghi nợ {total} XP?"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Chia hóa đơn"
+  total: "Tổng hóa đơn (XP)"
+  players: "Chọn người trả"
+  remaining: "Còn lại hôm nay: {amount}"
+  block-name: "Tên người chơi"
+  search: "Tìm người chơi bị chặn"
+  block: "Chặn người chơi"
+  unblock: "Bỏ chặn {player}"
+  refund: "Hủy “{title}” và hoàn {amount} cho {count} người quyên góp?"
+  keep: "Giữ mục tiêu"
+  cancel: "Xác nhận hủy"
+  single: "Tối đa mỗi khoản thanh toán (XP)"
+  save-limits: "Lưu giới hạn"
+  payer-names: "Người trả (tên cách nhau bằng dấu phẩy)"

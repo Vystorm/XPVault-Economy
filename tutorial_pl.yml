@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'XP jako pieniądze'
+    text: |
+      XP w portfelu podąża za twoim paskiem doświadczenia. Śmierć może kosztować XP z portfela. Gdy banki są dostępne, /economy bank deposit Savings 100 przenosi 100 XP do twojego banku o nazwie Savings, gdzie śmierć go nie zabierze.
+
+      1. Zbieraj lub trać XP jak zwykle.
+      2. Otwórz swoje konto w menu Vystorm: /vmenu → Ekonomia → Konto XP (lub /economy). Na czacie: /money, /bal lub /economy balance.
+      3. Gdy dołączasz po raz pierwszy, prawdziwe XP, które już masz, zostaje przejęte na twoje konto.
+      4. Domyślny limit to 2 000 000 000 punktów XP; konfiguracja serwera może zmienić nazwę waluty i limit.
+  - title: 'Twoje saldo i salda innych'
+    text: |
+      1. Wpisz /money lub /bal, aby zobaczyć swoje saldo.
+      2. Alternatywnie: /economy balance.
+      3. Dla innego znanego konta gracza: /money <player> lub /economy balance <player>.
+      4. Sprawdzanie innych kont wymaga xpeconomy.balance.others. Bez niego widzisz tylko własne saldo.
+  - title: 'Płacenie graczom XP'
+    permission: xpeconomy.pay
+    text: |
+      Płatności od razu przenoszą prawdziwe punkty XP między znanymi kontami graczy.
+
+      1. Otwórz /vmenu → Ekonomia → Konto XP i wybierz "Wyślij XP".
+      2. Wpisz gracza i kwotę, kliknij "Dalej" i potwierdź płatność.
+      3. Komendą: /pay <player> <XP points> (np. /pay Alex 250) lub /economy pay.
+      4. Kwota musi być dodatnią liczbą całkowitą. Nie możesz zapłacić samemu sobie. Odbiorca musi mieć już znane konto; jeśli coś się nie powiedzie, żadna częściowa płatność nie zostaje.
+  - title: 'Bonus online'
+    text: |
+      Domyślnie bonus online wypłaca XP po każdej pełnej minucie online. Pierwsza wypłata to 2 XP; każda ukończona minuta podnosi następną wypłatę o 2 %.
+
+      1. Zostań online przez 60 sekund.
+      2. Domyślnie wypłata pojawia się na pasku akcji.
+      3. Konto XP w menu Vystorm i /money pokazują twoją serię, następną wypłatę i pozostały czas.
+      4. Jeśli wrócisz w ciągu 30 minut, seria, rozpoczęta minuta i ułamkowe XP zostają zachowane. Te wartości domyślne można zmienić na serwerze; bonus może też być wyłączony.
+  - title: 'Ranking XP'
+    permission: xpeconomy.top
+    text: |
+      Ranking pokazuje konta z największą liczbą punktów XP: miejsce, nazwę, saldo i poziom.
+
+      1. Wpisz /baltop (także /moneytop, /xptop lub /economy top).
+      2. Przeglądaj przez /baltop <page> lub przyciski [Dalej »] i [« Wstecz].
+      3. Jeśli nie ma cię na stronie, "Twoje miejsce" pokazuje twoją pozycję. W koncie XP "Ranking" otwiera tę samą listę jako okno.
+      4. Gracze online liczą się z aktualnym XP. Lista jest krótko buforowana (domyślnie 30 sekund), więc może się nieco spóźniać.
+  - title: 'Administracja ekonomii'
+    permission: xpeconomy.admin
+    text: |
+      Administratorzy zarządzają znanymi kontami przez /economy admin.
+
+      1. /economy admin info pokazuje liczbę kont i używany magazyn danych. Saldo początkowe, walutę, bonus online i ranking ustawisz w /vsettings → Serwer → Ekonomia XP; /economy admin reload przeładowuje config.yml i pliki językowe.
+      2. /economy admin give <player> <XP points> dodaje XP.
+      3. /economy admin take <player> <XP points> odbiera XP.
+      4. /economy admin set <player> <XP points> ustawia saldo. Kwoty są nieujemnymi liczbami całkowitymi i nie mogą przekraczać limitu konta.

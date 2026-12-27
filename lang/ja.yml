@@ -1,0 +1,1165 @@
+# XPVaultEconomy – 日本語テキスト（MiniMessage書式、プレースホルダーは {波括弧}）。
+# 言語を追加するには、このファイルを <code>.yml（例: fr.yml）にコピーします。無いキーは英語になります。
+# 編集後は /economy admin reload（または /vadmin language reload）を実行してください。
+area-flag:
+  online-rewards: "オンライン報酬"
+  online-rewards-desc: "このフラグを拒否すると、この範囲ではオンラインXP報酬が止まります。"
+  cheques: "小切手の換金"
+  cheques-desc: "このフラグを拒否すると、この範囲ではXP小切手を換金できません。"
+currency:
+  singular: "XPポイント"
+  plural: "XPポイント"
+common:
+  no-permission: "<red>その権限がありません。"
+  unknown-account: "このプレイヤーのアカウントはまだ不明です。"
+  players-only: "<red>このコマンドはプレイヤーのみ使えます。"
+  usage: "<gray>使い方: <yellow>{usage}"
+goal:
+  usage: "<yellow>/economy goal [show|set <XP> [label]|clear|notify <on|off>] を使ってください。"
+  default-label: "貯金目標"
+  none: "<gray>貯金目標が未設定です。/economy goal set <XP> [label] を使ってください。"
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · 通知 {notify}"
+  set: "<green>貯金目標 {label} を {target} に設定しました。XPは確保されません。"
+  cleared: "<gray>貯金目標を削除しました。"
+  bad-target: "<red>1～{max}の整数でXP目標を指定してください。"
+  notify-usage: "<yellow>/economy goal notify <on|off> を使ってください。"
+  notify-on: "<green>目標通知をオンにしました。すでに達成済みなら今すぐ通知します。"
+  notify-off: "<gray>目標通知をオフにしました。"
+  notify-on-short: "オン"
+  notify-off-short: "オフ"
+  reached: "<green>貯金目標を達成: {label} ({target})"
+favorite:
+  usage: "<yellow>/economy favorite [list|add <player>|remove <player>|pay <player> <XP>] を使ってください。最大20人。"
+  empty: "<gray>保存済みの送金先がありません。/economy favorite add <player> で追加できます。"
+  header: "<gold>保存済みの送金先:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>{name} を送金先に保存しました。アカウント画面か送金画面で選べます。支払いには確認が必要です。"
+  removed: "<gray>{name} を送金先から削除しました。"
+  limit: "<red>送金先は最大{limit}人まで保存できます。"
+  not-saved: "<gray>{name} は保存済みの送金先ではありません。"
+  choose: "{name} に支払う"
+  choose-hover: "クリックでこの送金先をフォームに入力します。XPはまだ送られません。"
+button:
+  account: "アカウント"
+  account-hover: "クリック: XPアカウントを開く"
+  pay: "支払う"
+  pay-hover: "クリック: /pay [プレイヤー [XPポイント]] を準備"
+  pay-usage-hover: "クリック: コマンドを準備"
+  fix: "修正"
+  fix-hover: "クリック: コマンドを再び準備"
+  reply: "返信"
+  reply-hover: "クリック: {player} にXPを支払う"
+  admin-edit: "残高を編集"
+  admin-edit-hover: "クリック: /economy admin <give|take|set> を準備"
+  web: "Web"
+  web-hover: "クリック: XPアカウントをブラウザで開く（Vystormクライアントならオーバーレイ）"
+balance:
+  console-usage: "<red>コンソール: /economy balance <player>"
+  line: "<gold>{player} の残高は {amount} です。"
+reward:
+  preview: "空の財布で報酬が途切れない場合: 1時間後に{hour}、8時間後に{eight}。"
+  status-full: "財布がいっぱいです。XPを使うとボーナスが再開します。"
+  status-area: "この範囲ではボーナスが停止中です。"
+  status-afk: "放置のためオンラインボーナスが停止中です。連続 {streak} は保持され、操作すると再開します。"
+  notification: "<green>オンラインボーナス: +{xp} XP | 連続: {streak} | 次回: {next_xp} XP"
+  status-disabled: "<gray>オンラインボーナス: このサーバーでは無効です。"
+  status-none: "<gray>オンラインボーナス: 連続記録なし。"
+  status-active: "<green>オンラインボーナス: 連続 {streak}、次回 {next_xp} XP（{seconds}秒後）。"
+  status-paused: "<yellow>オンラインボーナス停止中: 連続 {streak}、{minutes}分以内に再参加で保持。"
+top:
+  bad-page: "<red>ページは正の整数で指定してください: /baltop [ページ]"
+  unavailable: "<red>ランキングは現在使えません。"
+  empty: "<gray>XPランキングはまだ空です。"
+  header: "<gold>XPランキング – {page}/{pages}ページ ({total}アカウント{age})"
+  header-age: "、{seconds}秒前時点"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (レベル{level})"
+  own: "<aqua>あなたの順位: </aqua>{line}"
+  previous: "« 戻る"
+  next: "次へ »"
+  page-hover: "クリック: {page}ページ"
+  dialog-title: "XPランキング – {page}/{pages}ページ"
+pay:
+  usage: "<red>使い方: /pay [プレイヤー [XPポイント]] "
+  self: "自分にXPは支払えません。"
+  bad-amount: "金額は正の整数で指定してください（例: 500、2.5k、1m）。"
+  sent: "<green>{player} に {amount} を支払いました。"
+  received: "<green>{player} から {amount} を受け取りました。"
+  reverted: "{error}。支払いは取り消されました。"
+error:
+  negative-amount: "金額がマイナスです"
+  insufficient: "{currency}が足りません"
+  maximum-exceeded: "XP残高の上限を超えます"
+  out-of-range: "許可された範囲外の金額です"
+admin:
+  import-usage: "使い方: /economy admin import essentials|cmi [1マネーあたりのXP] [confirm]。EssentialsX (plugins/Essentials/userdata) または CMI (plugins/CMI/cmi.sqlite.db) の残高を読み取り、XPとして加算します。元のファイルは変更しません。"
+  import-preview: "{source} から取り込み: {accounts}人、合計{xp}（1マネー={rate} XP、{skipped}件はスキップ: 空または取込済み）。まだ変更していません。取り込むには: {command}"
+  import-done: "{source} から取り込みました: {accounts}人に{xp}。{capped}アカウントは上限に達し、減額されました。各プレイヤーは{source}から1回だけ取り込まれます。"
+  import-none: "{source} から取り込むものがありません（{skipped}件はスキップ: 空または取込済み）。"
+  import-failed: "{source} を読めません: {reason}。プラグインのデータフォルダはありますか？"
+  migration-failed: "財布のバックアップを確認できません。サーバーログを確認してください。"
+  migration-preview: "保存済みの財布: {accounts}件、合計{xp} XP。確認済みバックアップ: migration-backups/{backup}。"
+  migration-empty: "保存済みのローカル財布ファイルが見つかりません。"
+  reloaded: "<green>XPVaultEconomyの設定を再読み込みしました（保存方式と残高上限は再起動が必要）。"
+  info: "<gold>XPVaultEconomy: {accounts}アカウント、保存方式 {storage}。"
+  unknown-player: "<red>このプレイヤーはまだサーバーに知られていません。"
+  bad-amount: "<red>金額は0以上の整数で指定してください（例: 500、2.5k、1m）。"
+  new-balance: "<green>{player} の新しい残高: {amount}"
+  history-usage: "<yellow>使い方: /economy admin history プレイヤー [件数 1-50]"
+  history-empty: "<gray>{player} の記録された取引はありません。"
+  history-header: "<gold>{player} の最新{count}件の取引（新しい順）:"
+  history-row: "<gray>{time} · {cause}（{other}）: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "経済の状態"
+    balance: "プレイヤーの残高"
+    top: "ランキング"
+    give: "XPを付与"
+    take: "XPを回収"
+    set: "残高を設定"
+    reload: "設定を再読み込み"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (テーブル {table})"
+  loading: "<yellow>XPアカウントをデータベースから読み込み中です。少し待ってからもう一度どうぞ。"
+vault:
+  bank-storage: "XP銀行のストレージが使えません"
+  bank-unknown: "不明なXP銀行"
+  bank-name: "銀行名は3～16文字の英数字、_、- で、未使用である必要があります"
+  bank-not-empty: "銀行にまだXPがあります。先に空にしてください"
+  bank-amount: "XP額は0以上の整数にしてください"
+  bank-insufficient: "銀行のXPが足りません"
+  bank-full: "銀行の残高上限を超えます"
+  bank-not-owner: "この銀行の所有者ではありません"
+  bank-not-member: "この銀行のメンバーではありません"
+  invalid-amount: "XP額は0以上の整数にしてください"
+  invalid-amount-value: "XP額は0以上の整数にしてください（入力: {amount}）"
+  unknown-account: "プレイヤーのアカウントが不明です"
+  no-banks: "銀行口座には対応していません"
+  unsupported-currency: "対応通貨: xp"
+menu:
+  title: "XPアカウント"
+  description: "残高、支払い、オンラインボーナス"
+account:
+  fund: "寄付目標"
+  fund-hover: "みんなでXPを集めて目標を目指す"
+  term: "定期預金"
+  term-hover: "XPをしばらく預けて、利息付きで受け取る"
+  banks: "XP銀行"
+  banks-hover: "他のプレイヤーと共有する、死亡しても安全なXPの貯め場"
+  standing: "定期支払い"
+  standing-hover: "毎日・毎週・毎時にプレイヤーへ自動で支払う"
+  balance: "<gold>残高: {amount}"
+  info: "<gray>1マネー = 実XP 1ポイント。上限: {limit}。"
+  transfer: "XPを送る"
+  transfer-hover: "プレイヤーにXPを支払う"
+  leaderboard: "ランキング"
+  leaderboard-hover: "全アカウントのXPランキング"
+  request: "XPを依頼"
+  request-hover: "プレイヤーにXPを依頼。承認されるまで何も動きません"
+  refresh: "更新"
+  web: "Webで開く"
+  web-hover: "XPアカウント、支払い、ランキングをブラウザまたはゲーム内オーバーレイで見る"
+transfer:
+  title: "XPを送る"
+  intro: "あなたの残高: {amount}。次の手順で確認します。"
+  target: "プレイヤー"
+  amount: "金額 ({currency})"
+  continue: "続ける"
+  confirm-title: "支払いの確認"
+  confirm-question: "<gold>{player} に {amount} を送りますか？"
+  confirm-note: "<gray>XPは経験値バーからすぐに引かれます。"
+  level-preview: "レベル {current_level} → {projected_level} · 残高 {current_balance} → {projected_balance}"
+  preview: "{player} へ {amount} を確認: レベル {current_level} ({current_progress}/{current_need} XP) → レベル {projected_level} ({projected_progress}/{projected_need} XP)。次の画面で確認すると送られます。"
+  preview-expired: "<red>支払いプレビューの期限が切れました。最初からやり直してください。"
+  preview-changed: "<yellow>支払い内容が変わりました。更新されたプレビューを確認してください。"
+  confirm: "確認"
+  done: "<green>{player} に {amount} を支払いました。"
+settings:
+  first-join-grant-description: "プレイヤーの初参加時に、取り込んだ経験値へ一度だけ加算されるXP。"
+  first-join-grant: "初ログイン特典"
+  cheque-server-description: "小切手に印字するサーバー名。空欄ならMOTDを使います。"
+  cheque-server: "発行サーバー"
+  banks-enabled: "XP銀行"
+  banks-enabled-description: "共有XP銀行 (/economy bank)。中のXPは死亡しても安全で、/baltopに載りません"
+  banks-max: "プレイヤーあたりの銀行数"
+  banks-max-description: "1人が所有できる銀行の数"
+  banks-members: "銀行あたりのメンバー数"
+  banks-members-description: "所有者以外のメンバー。預け入れと引き出しができます"
+  banks-vault-api: "Vault銀行API"
+  banks-vault-api-description: "他のプラグインがVault経由でXP銀行を使えるようにします（作成・預入・引出）"
+  standing-enabled: "定期支払い"
+  standing-enabled-description: "プレイヤーへの繰り返し支払い (/economy standing)"
+  standing-max: "プレイヤーあたりの定期支払い数"
+  standing-max-description: "1人が持てる定期支払いの数"
+  standing-interval: "最短間隔（分）"
+  standing-interval-description: "これより短い間隔では実行できません"
+  standing-pause: "失敗後に停止"
+  standing-pause-description: "この回数だけ連続で失敗したら停止します（0 = 停止しない）"
+  away-summary: "不在中のまとめ"
+  away-summary-description: "参加時に、オフライン中に受け取った支払い（/payと定期支払い）を1行で表示します"
+  afk: "AFK停止までの秒数（0 = 無効）"
+  afk-description: "再接続の猶予とは別です。長めの時間か0にすると静かに遊べます。"
+  section: "XP経済"
+  section-description: "初期残高、通貨、オンラインボーナス、ランキング。保存方式と残高上限はconfig.ymlのみ（再起動）。"
+  starting-balance: "初期残高"
+  starting-balance-description: "プレイヤーの初参加前に作られたアカウントのXP（参加時に実際のXPが加算されます）"
+  currency-singular: "通貨名（単数）"
+  currency-singular-description: "ちょうど1ポイントの名前。例: XPポイント（空 = 言語ファイルの文）"
+  currency-plural: "通貨名（複数）"
+  currency-plural-description: "複数ポイントの名前。例: XPポイント（空 = 言語ファイルの文）"
+  rewards-enabled: "オンラインボーナスを有効化"
+  rewards-enabled-description: "オンライン時間に応じてXPを支払います。すぐ反映されます"
+  base-xp: "オンラインボーナス: 初回支払い"
+  base-xp-description: "連続の最初の支払いのXP"
+  growth: "オンラインボーナス: 増加率"
+  growth-description: "区間を達成するごとの倍率（1.02 = +2 %）"
+  interval: "オンラインボーナス: 間隔（秒）"
+  interval-description: "1回の支払いに必要なオンライン時間"
+  grace: "再参加の猶予（分）"
+  grace-description: "退出後に連続を保持する時間"
+  check-interval: "確認間隔（tick）"
+  check-interval-description: "オンラインボーナスの確認頻度（20 tick = 1秒）"
+  show-status: "/moneyでの状態表示"
+  show-status-description: "/moneyに連続と次回支払いを表示します"
+  notifications: "ボーナスメッセージ"
+  notifications-description: "支払いごとのメッセージ"
+  action-bar: "アクションバーに表示"
+  action-bar-description: "オフ = チャット表示"
+  message: "メッセージ文"
+  message-description: "プレースホルダー: {xp}, {streak}, {next_xp}, {multiplier}, {balance}（空 = 言語ファイルの文）"
+  top-page-size: "ランキング: 1ページの件数"
+  top-page-size-description: "/baltopの1ページあたりの順位数"
+  top-cache: "ランキング: キャッシュ（秒）"
+  top-cache-description: "並べ替えたランキングを再利用する時間（0 = 毎回再計算）"
+  history-max: "取引ジャーナル: 保持件数"
+  history-max-description: "履歴と明細用にサーバー全体で保持する取引（古い順に削除。500～20,000）"
+command:
+  account: "アカウント"
+web:
+  unavailable: "<red>Webページには、Webプラットフォームを有効にしたVystorm Core 0.24.0以降が必要です。"
+  module:
+    title: "XPアカウント"
+    description: "残高、支払い、ランキング、オンラインボーナス"
+  error:
+    offline: "ゲーム内にいる必要があります。XPは経験値バーから引かれます。"
+    bad-action: "不明な操作です（使えるもの: give, take, set）。"
+    bad-request: "無効なリクエストです。"
+    busy: "このリクエストは処理中です。少し待ってください。"
+  # Webページ（ブラウザ / Vystormクライアントのオーバーレイ）のテキスト。プレースホルダーは {波括弧}。
+  ui:
+    goal:
+      title: "XP目標"
+      progress: "{progress} / {target} XP"
+      remaining: "あと {remaining} XP"
+    tab:
+      account: "アカウント"
+      pay: "支払う"
+      top: "ランキング"
+      admin: "管理"
+    loading: "読み込み中…"
+    balance: "残高"
+    online: "ゲーム内"
+    offline: "オフライン"
+    limit: "上限: {limit}"
+    info: "1マネー = 実XP 1ポイント。残高は経験値バーにリアルタイムで連動します。"
+    no-account: "XPアカウントがまだありません。ゲームに参加すると作成されます。"
+    reward:
+      afk: "放置中は停止します。連続は保持され、操作するとボーナスが再開します。"
+      title: "オンラインボーナス"
+      disabled: "このサーバーではオンラインボーナスが無効です。"
+      none: "連続記録なし。ゲームに残ると始まります。"
+      active: "連続 {streak} · 次回 {xp} XP"
+      next-in: "次回まで {time}"
+      due: "まもなく支払い…"
+      paused: "停止中: {minutes}分以内に再参加で連続 {streak} を保持（次回 {xp} XP）。"
+      rules: "最初の支払いは{interval}後に{base} XP。間隔を達成するごとに次回が{growth} %増えます。退出後{grace}分は連続を保持します。"
+    pay:
+      intro: "あなたの残高: {amount}。XPは経験値バーからすぐに引かれます。"
+      target: "プレイヤー"
+      amount: "金額 ({currency})"
+      submit: "続ける"
+      confirm-title: "支払いの確認"
+      confirm: "{player} に {amount} を送りますか？XPは経験値バーからすぐに引かれます。"
+      confirm-button: "支払う"
+      offline: "支払うにはゲームに参加してください。XPは経験値バーから引かれます。"
+      sending: "送信中…"
+      unsure: "サーバーが時間内に応答しませんでした。残高を確認してください。同じフォームを再送信しても二重払いにはなりません。"
+    top:
+      empty: "XPランキングはまだ空です。"
+      rank: "順位"
+      player: "プレイヤー"
+      amount: "残高"
+      level: "レベル"
+      you: "あなた"
+      own: "あなたの順位: #{rank} – {amount}"
+      page: "{page} / {pages}ページ · {total}アカウント"
+      age: "{seconds}秒前時点"
+      previous: "« 戻る"
+      next: "次へ »"
+      refresh: "更新"
+      pay: "支払う"
+      pay-hint: "{player} にXPを支払う"
+    admin:
+      lookup-title: "残高を検索"
+      lookup: "検索"
+      lookup-result: "{player}: {amount} (レベル{level})"
+      change-title: "残高を変更"
+      action: "操作"
+      give: "付与"
+      take: "回収"
+      set: "設定"
+      player: "プレイヤー"
+      amount: "XPポイント"
+      apply: "適用"
+      confirm-title: "変更の確認"
+      confirm-give: "{player} に {amount} を付与しますか？"
+      confirm-take: "{player} から {amount} を回収しますか？"
+      confirm-set: "{player} の残高を {amount} に設定しますか？"
+      settings: "サーバー設定"
+      settings-hint: "初期残高、通貨、オンラインボーナス、ランキング。"
+      settings-open: "設定を開く"
+      settings-game: "ゲーム内: /vsettings → サーバー → XP経済"
+# Vystormクライアントmod（ネイティブHUD、トースト、パネル）。modが無いプレイヤーはチャット、アクションバー、ダイアログを使います。
+client:
+  summary-paid: "オンラインボーナス合計: {amount}"
+  payment-popups: "受け取った支払いをトーストで表示"
+  notices: "オンラインボーナス通知"
+  silent: "通知なし"
+  summary: "15分ごとのまとめ"
+  each: "支払いごと"
+  settings-title: "XPアカウント表示"
+  settings-description: "Vystormクライアントmodのネイティブ表示（modがある場合のみ）。"
+  hud: "HUDに残高を表示"
+  hud-description: "XP残高とオンラインボーナスのカウントダウンを右上に表示します。"
+  hud-title: "XPアカウント"
+  hud-balance: "{amount}"
+  hud-level: "レベル {level}"
+  hud-reward-active: "ボーナス +{next_xp} XP（{seconds}秒後）"
+  hud-reward-none: "オンラインボーナスの連続なし"
+  reward-title: "オンラインボーナス +{xp} XP"
+  reward-text: "連続 {streak} · 次回 {next_xp} XP"
+  payment-title: "{amount} を受け取り"
+  payment-text: "{player} から"
+  panel-balance: "残高"
+  panel-level: "レベル"
+  panel-limit: "上限"
+  panel-account: "あなたのXP"
+  panel-reward: "オンラインボーナス"
+  panel-reward-next: "次回 {next_xp} XP（連続 {streak}）"
+  panel-goal: "貯金目標"
+  panel-goal-notify: "目標を達成すると通知されます。"
+  panel-pay: "XPを送る"
+  panel-pay-target: "プレイヤー"
+  panel-pay-amount: "XPポイント"
+  panel-pay-submit: "支払いをプレビュー"
+  panel-pay-favorite: "保存済みの送金先"
+  panel-pay-favorite-none: "名前で選ぶ"
+  panel-pay-preview-title: "支払いを確認"
+  panel-pay-confirm: "支払いの確認"
+  panel-pay-cancel: "キャンセル"
+  panel-top: "ランキング"
+  panel-top-loading: "ランキングを読み込み中 …"
+  panel-top-rank: "#"
+  panel-top-name: "プレイヤー"
+  panel-top-amount: "XPポイント"
+  panel-top-own: "あなたの順位: #{rank} – {amount}"
+  panel-refresh: "更新"
+  panel-web: "Webで開く"
+  panel-settings: "サーバー設定"
+  hud-bonus: "ボーナス +{next_xp} XP（{time}後）"
+  panel-hud-settings: "HUD表示"
+  panel-more: "その他"
+  panel-more-requests: "支払い依頼"
+  panel-more-request: "XPを依頼"
+  panel-request: "XPを依頼"
+  panel-request-intro: "XPが動く前に、相手が依頼を承認します。24時間で期限切れになります。"
+  panel-request-choose: "プレイヤーを選ぶ"
+  panel-request-player-chosen: "プレイヤー: {player}"
+  panel-request-player-hint: "オンライン、近く、最近、または名前で検索"
+  panel-request-player: "プレイヤー"
+  panel-request-player-type: "プレイヤー名"
+  panel-request-amount: "XPポイント"
+  panel-request-purpose: "目的"
+  panel-request-purpose-hint: "1～80文字。相手に表示されます"
+  panel-request-send: "依頼を送る"
+  panel-request-close: "閉じる"
+  panel-request-missing-player: "先にプレイヤーを選んでください。"
+  panel-request-no-picker: "フォームにプレイヤー名を入力してください。"
+  panel-request-pick-title: "XPを依頼する相手"
+  panel-request-pick-subtitle: "選んだプレイヤーに依頼が届きます"
+
+privacy:
+  title: "アカウントの公開設定"
+  description: "残高の保存方式に関係なく、このサーバーで有効です。自分の表示と権限のある管理者の照会は使えます。"
+  hidden: "他のプレイヤーに残高とランキング掲載を隠す"
+  unavailable: "この残高は公開されていません。"
+  save-failed: "公開設定を保存できませんでした。以前の設定のままです。"
+  usage: "/economy privacy <on|off> — onでアカウントを隠します。"
+  enabled: "アカウントを公開ランキングとプレイヤーの残高照会から隠しました。"
+  disabled: "アカウントを再び公開できるようになりました。"
+requests:
+  inbox-full: "相手にはすでに20件の未処理の依頼があります。"
+  resolved: "依頼 {id} を「{result}」にしました。"
+  evidence: "{id}: {payer} → {payee}、{amount} XP。一致する保持済み取引: {rows}件。"
+  queue: "確認待ちの依頼: {count}件。"
+  review-title: "依頼を処理"
+  server-capacity: "サーバーの有効な依頼数が上限に達しました。"
+  retry: "期限が切れる前にこの依頼を再試行できます。"
+  join: "未処理の依頼が{count}件あります。最初の期限は{time}後。/economy requests で確認してください。"
+  cancel: "[キャンセル]"
+  cancelled: "依頼をキャンセルしました。XPは動いていません。"
+  created: "{count}件の依頼を合計{amount}で作成しました。XPはまだ動いていません。"
+  received: "{player} が {amount} を依頼しています（{purpose}）。/economy requests で確認してください。"
+  empty: "最近の支払い依頼はありません。"
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[支払いを確認]"
+  decline: "[拒否]"
+  declined: "依頼を拒否しました。"
+  saved: "依頼の設定を保存しました。"
+  limits: "支払い上限: 1回{single}、UTC1日{daily}（0 = 無制限）。今日の使用/予約: {spent}。この上限はプレイヤー間の支払いに適用され、ショップ/VaultやバニラのXP変化には適用されません。"
+  confirm: "{player} に {amount} を支払いますか？ 目的: {purpose}"
+  preview: "残高: {before} → {after}、レベル: {levelBefore} → {levelAfter}。"
+  paid: "支払いが完了しました。"
+  review: "支払い結果は管理者の確認が必要です。確認が済むまで、別の支払いをしないでください。"
+  dialog-title: "{player} にXPを依頼"
+  dialog-intro: "{player} に依頼が届き、XPが動く前に承認されます。24時間で期限切れになります。"
+  dialog-purpose: "目的"
+  dialog-send: "依頼を送る"
+  state:
+    cancelled: "キャンセル済み"
+    open: "あなたの承認待ち（24時間で期限切れ）"
+    processing: "中断または確認待ち。繰り返さないでください"
+    paid: "支払い済み"
+    declined: "拒否"
+    failed: "未完了"
+    expired: "期限切れ"
+  error:
+    usage: "/economy request <player> <XP> <purpose>、split <total XP> <player,player> <purpose>、requests [accept|decline|cancel <ID>]、requestblock <player> on|off、limits [single daily] を使ってください。"
+    invalid: "有効なプレイヤー/依頼IDと、0～2147483647の整数XPを使ってください。依頼は支払う人ごとに1 XP以上が必要です。"
+    account: "そのプレイヤーのアカウントは不明です。"
+    purpose: "制御文字なしの1～80文字で目的を入力してください。"
+    capacity: "依頼または予約の上限に達しました。先に既存の項目を処理してください。"
+    rate: "支払い依頼は1分あたり最大16件まで作成できます。"
+    blocked: "相手があなたからの支払い依頼をブロックしています。"
+    not-open: "その依頼は利用できないか、期限切れか、処理済みです。"
+    single: "この支払いは1回あたりの上限を超えています。/economy limits で変更してください。"
+    daily: "この支払いはUTC1日の残り上限を超えています。"
+    storage: "支払い依頼/上限の保存先が使えません。新しい支払いは開始されていません。管理者に確認を依頼してください。"
+history:
+  scope: "最近記録された経済取引（このサーバー全体で最大{max}件）。バニラのXP変化は含まれません。直近の項目は次の保存前にクラッシュすると失われる場合があります。"
+  empty: "あなたのアカウントに記録された取引はありません。"
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "スナップショットを exports/{file} に保存しました。ファイルは管理者に依頼してください。"
+  unavailable: "取引履歴を読み込めないか保存できませんでした。残高は別に管理されています。"
+  usage: "/economy history または /economy history export を使ってください。"
+  cause:
+    fund: "寄付目標"
+    term: "定期預金"
+    bank: "XP銀行"
+    standing: "定期支払い"
+    pay: "プレイヤー間の支払い"
+    debit: "経済/APIの引き落とし"
+    credit: "経済/APIの入金"
+    set: "残高調整"
+
+# Core設定エディター (/vadmin config XPVaultEconomy、Core 0.27.0以降)
+config-editor:
+  storage-yaml: "ローカルファイル"
+  storage-mysql: "MySQL（共有Vystormデータベース）"
+cheque:
+  origin: "発行サーバーで換金してください: {server}"
+  room: "インベントリに小切手{count}枚分の空きがあります。"
+  usage: "/economy cheque [XP] [1–64]。スニーク+右クリックで換金します。"
+  insufficient: "<red>それには{amount}が必要です。"
+  no-space: "<red>先にインベントリの空きを{count}枠作ってください。"
+  issued: "<green>{count} × {amount} ({total})。スニーク+右クリックで換金します。"
+  redeemed: "<green>{amount}の小切手を換金しました（発行: {player}）。"
+  invalid: "<red>この小切手は無効か、すでに換金されています。"
+  full: "<red>XP残高がいっぱいで、この小切手を換金できません。小切手は有効なままです。"
+  unavailable: "<red>小切手は現在使えません。管理者がサーバーログを確認してください。"
+  item-name: "XP小切手 · {amount}"
+  item-issuer: "発行者: {player}"
+  item-hint: "スニーク+右クリックで換金"
+  admin-info: "<gray>未換金のXP小切手: {count}枚、合計{amount}。"
+playermenu:
+  standing: "<aqua>{player} への定期支払い"
+  standing-lore: "<gray>間隔ごとに自動で支払います"
+  bank: "<light_purple>{player} を自分のXP銀行に追加"
+  bank-lore: "<gray>預け入れと引き出しができるようになります"
+  pay: "<green>{player} に支払う"
+  pay-lore: "<gray>あなたの残高: {amount}"
+  request: "<yellow>{player} にXPを依頼"
+  request-lore: "<gray>XPが動く前に相手が承認します"
+  history: "<gold>{player} の取引履歴"
+  history-lore: "<gray>残高: {amount} · 直近10件をチャットに表示"
+bank:
+  disabled: "<red>このサーバーではXP銀行が無効です。"
+  usage: "<yellow>/economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK] を使ってください。"
+  created: "<green>XP銀行 {bank} を作成しました。メンバーを追加してXPを預けましょう: /economy bank"
+  deposited: "<green>{bank} に {amount} を預けました。銀行残高: {balance}。"
+  withdrawn: "<green>{bank} から {amount} を引き出しました。銀行残高: {balance}。"
+  member-added: "<green>{player} が {bank} のメンバーになりました。預け入れと引き出しができます。"
+  member-removed: "<gray>{player} は {bank} のメンバーではなくなりました。"
+  closed: "<gray>XP銀行 {bank} を閉鎖しました。XPは所有者に渡りました。"
+  close-title: "{bank} を閉鎖しますか？"
+  close-question: "XP銀行 {bank} を閉鎖しますか？ {amount} は所有者 {player} に渡ります。元に戻せません。"
+  none: "<gray>まだXP銀行に所属していません。/economy bank create NAME で作成できます"
+  list-header: "<gold>XP銀行 ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · 所有者 {owner} · メンバー{members}人"
+  button-open: "[開く]"
+  button-open-hover: "クリック: この銀行を表示"
+  button-manage: "[管理]"
+  button-manage-hover: "クリック: ダイアログで預け入れ・引き出し・メンバー管理"
+  info-balance: "<gold>XP銀行 {bank}: {amount}"
+  info-owner: "<gray>所有者: {player}"
+  info-members: "<gray>メンバー: {players}"
+  info-no-members: "なし"
+  log-empty: "<gray>取引はまだありません。"
+  log-header: "<gray>最新の取引:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "XP銀行"
+  dialog-intro: "銀行のXPはメンバーと共有され、死亡しても安全で、XPバーやランキングには含まれません。"
+  dialog-none: "<gray>まだXP銀行に所属していません。"
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "新しい銀行（3～16文字の英数字、_、-）"
+  dialog-create: "銀行を作成"
+  dialog-bank-title: "XP銀行 {bank}"
+  dialog-yours: "自分の残高: {amount}"
+  dialog-member: "メンバー名"
+  dialog-deposit: "預け入れ"
+  dialog-withdraw: "引き出し"
+  dialog-add: "メンバーを追加"
+  dialog-remove: "メンバーを削除"
+  dialog-close: "銀行を閉鎖"
+  dialog-add-title: "{player} を銀行に追加"
+  dialog-add-intro: "{player} を参加させる銀行を選んでください。メンバーは預け入れと引き出しができます。"
+  admin-info: "<gray>XP銀行: {count}件、合計{amount}。"
+  error:
+    amount: "1以上の整数でXP額を入力してください（2.5kや1mも可）。"
+    unknown: "そのXP銀行は存在しないか、メンバーではありません。"
+    not-member: "この銀行を使えるのは所有者とメンバーのみです。"
+    not-owner: "銀行の所有者のみ実行できます。"
+    full: "銀行はそれだけのXPを保持できません。"
+    insufficient: "XPが足りません。"
+    player-full: "あなたの残高ではそのXPを受け取れません。銀行が保持します。"
+    owner-full: "所有者の残高が銀行のXPを受け取れません。銀行は開いたままです。"
+    name: "銀行名は3～16文字の英数字、_、- にしてください。"
+    taken: "その銀行名はすでに使われています。"
+    owned: "すでに{max}個の銀行を所有しています。"
+    member: "そのプレイヤーはすでにこの銀行にいます（または削除するメンバーではありません）。"
+    members: "1つの銀行のメンバーは最大{max}人です。"
+    account: "そのプレイヤーのアカウントはまだ不明です。"
+    invalid: "その金額は無効です。"
+    capacity: "サーバーの銀行数が上限に達しました。"
+    storage: "XP銀行は現在使えません。XPは動いていません。管理者がサーバーログを確認してください。"
+    deposit-denied: "この金庫には預け入れできません。"
+    spend-denied: "この金庫からは引き出せません。"
+    single-limit: "引き出しが1回あたりの上限を超えています。"
+    daily-limit: "引き出しが1日の残り上限を超えています。"
+fund:
+  digest: "{title} に {amount} の寄付が集まりました。"
+  waiting: "支払い待ち"
+  refunding: "返金待ち"
+  refund-wait: "{title} の返金のため、財布に{space} XP分の空きを作ってください。"
+  awaiting: "支払い待ち。{title} のため、財布に{space} XP分の空きを作ってください。"
+  title: "🎯 寄付目標"
+  close: "閉じる"
+  intro: "みんなでXPを集めます。目標に届けば所有者が受け取り、期限までに届かなければ全員に返金されます。"
+  none: "<gray>開いている寄付目標はありません。"
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>作成: {owner} · {raised}/{target} ({percent} %) · 残り{time}"
+  button-create: "＋ 目標を作成"
+  button-donate: "#{id} {title} に寄付"
+  button-cancel: "#{id} をキャンセル"
+  button-open: "目標を作成"
+  button-give: "寄付"
+  create-title: "新しい寄付目標"
+  create-intro: "タイトル、目標額（{min}以上）、最長{days}日の期間。"
+  input-title: "タイトル"
+  input-target: "目標額"
+  input-days: "日数"
+  donate-title: "寄付: {title}"
+  opened: "<green>✔ 寄付目標を作成しました。"
+  donated: "<green>✔ 「{title}」に {amount} を寄付しました。"
+  donation-received: "<green>{player} が「{title}」に {amount} を寄付しました。"
+  reached: "<gold>🎯 「{title}」が目標に達しました: {amount} がアカウントに入りました。"
+  reached-inbox: "寄付目標「{title}」が達成されました: {amount} XPがアカウントに支払われました。"
+  expired: "<gray>「{title}」は目標に届かず終了しました。{amount} が戻りました。"
+  expired-inbox: "寄付目標「{title}」は終了しました。{amount} XPが返金されました。"
+  cancelled: "<gray>「{title}」はキャンセルされました。{amount} が戻りました。"
+  cancelled-inbox: "寄付目標「{title}」はキャンセルされました。{amount} XPが返金されました。"
+  cancel-done: "<green>「{title}」をキャンセルし、すべての寄付を返金しました。"
+  disabled: "<gray>このサーバーでは寄付目標が無効です。"
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>寄付目標: {count}件"
+  error:
+    title: "<red>タイトルを入力してください（48文字まで）。"
+    target: "<red>目標額は{min}以上にしてください。"
+    days: "<red>1～{days}日で選んでください。"
+    capacity: "<red>すでに{max}件の目標を開いています。"
+    amount: "<red>正の整数を入力してください。"
+    insufficient: "<red>そのXPを持っていません。"
+    unknown: "<red>その目標は存在しないか、すでに満額です。"
+    closed: "<red>その目標は終了しています。"
+    storage: "<red>ファイルの読み込みか保存に失敗したため、寄付目標はロックされています。管理者に伝えてください。"
+term:
+  instalment: "預金 #{id} の一部払い出し。残り: {remaining} XP。"
+  title: "🏦 定期預金"
+  close: "閉じる"
+  intro: "XPを一定期間預けて、満期に利息付きで受け取ります（オフライン中も可）。途中で引き出すと利息なしで戻ります。"
+  offer: "<gray>• {days}日: <green>+{rate}"
+  none: "<gray>定期預金がありません。"
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · 満期まで{time}"
+  button-new: "＋ 新しい定期預金"
+  button-early: "#{id} を途中解約"
+  button-term: "{days}日 · +{rate}"
+  create-title: "新しい定期預金"
+  create-intro: "いくらXPを預けますか？ {min}以上。残高: {balance}。次に期間を選びます。"
+  confirm-title: "定期預金を開きますか？"
+  confirm: "{amount} を{days}日預けますか？ 満期に利息{interest} ({rate}) を受け取れます。"
+  opened: "<green>✔ {amount} を{days}日預けました。"
+  early-title: "途中解約しますか？"
+  early-question: "#{id} ({amount}) を今引き出しますか？ 利息{interest}は失われます。"
+  withdrawn: "<green>✔ #{id}: {amount} がアカウントに戻りました。"
+  matured: "<green>🏦 定期預金 #{id} が満期: {amount} と利息{interest}がアカウントに戻りました。"
+  matured-inbox: "定期預金 #{id} が満期: {amount} XPと利息{interest} XPがアカウントに支払われました。"
+  payout-blocked: "<red>残高が上限のため、定期預金 #{id} を払い出せませんでした。空きができ次第、支払われます。"
+  disabled: "<gray>このサーバーでは定期預金が無効です。"
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>定期預金: {count}件 ({amount})"
+  error:
+    amount: "<red>正の整数を入力してください。"
+    minimum: "<red>定期預金には{min}以上が必要です。"
+    capacity: "<red>すでに{max}件の定期預金があります。"
+    insufficient: "<red>そのXPを持っていません。"
+    storage: "<red>ファイルの読み込みか保存に失敗したため、定期預金はロックされています。管理者に伝えてください。"
+    unknown: "<red>その定期預金はありません。"
+    full: "<red>残高が上限です。払い出しは待つ必要があります。"
+    early: "<red>このサーバーでは途中解約が無効です。"
+standing:
+  missed-summary: "未実行の定期支払い: {count}件（{first}～{last}）。停止した定期支払い: {pauses}件。/economy standing で確認してください。"
+  edit-preview: "{date}から{interval}ごとに {player} へ {amount} XPを支払う。"
+  edit: "#{id} を編集"
+  cancel-preview: "{player} への{amount} XPの支払いをキャンセルしますか？ 次回予定: {date}。"
+  disabled: "<red>このサーバーでは定期支払いが無効です。"
+  usage: "<yellow>/economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID] を使ってください。間隔は12h、1d、1wなど。runs 0 = キャンセルまで。"
+  created: "<green>定期支払い #{id} を保存しました: {player} へ{interval}ごとに{amount}。最初の支払いは今すぐ実行されます。"
+  paid: "<gray>定期支払い #{id}: {player} に {amount} を支払いました。"
+  paid-last: "<gray>定期支払い #{id}: {player} に {amount} を支払いました。これが最後の実行で、定期支払いは終了しました。"
+  received: "<green>{player} から {amount} を受け取りました（定期支払い）。"
+  failed: "{player} への定期支払い #{id} を支払えませんでした: {reason}"
+  failed-paused: "{player} への定期支払い #{id} がまた失敗し、停止しました: {reason}"
+  join-paused: "<yellow>支払いの失敗により、定期支払い{count}件が停止しました。"
+  confirm-title: "定期支払いの確認"
+  confirm: "{interval}ごとに {player} へ {amount} を支払いますか？（{runs}）最初の支払いはすぐに実行され、以降はオフライン中も実行されます。/economy standing でいつでも停止・キャンセルできます。"
+  runs-unlimited: "キャンセルまで"
+  runs-count: "残り{runs}回"
+  cancelled: "<gray>定期支払い #{id} をキャンセルしました。"
+  paused: "<gray>定期支払い #{id} を停止しました。"
+  resumed: "<green>定期支払い #{id} を再開しました。"
+  state-paused: "停止中"
+  state-active: "有効"
+  state-next: "次回まで{time}"
+  row: "<yellow>#{id}</yellow> → {player}: {interval}ごとに{amount} · {runs} · {state}"
+  last-error: "<red>（前回の実行に失敗: {reason}）"
+  none: "<gray>定期支払いがありません。"
+  list-header: "<gold>あなたの定期支払い ({count}/{max}):"
+  button-pause: "[停止]"
+  button-resume: "[再開]"
+  button-cancel: "[キャンセル]"
+  button-hover: "クリック: この定期支払いを変更"
+  button-list: "[定期支払い]"
+  button-list-hover: "クリック: 定期支払いを表示"
+  incoming-header: "<gold>あなたへの支払い ({count}):"
+  incoming-row: "<gray>{player}: {interval}ごとに{amount} · {state}"
+  dialog-title: "定期支払い"
+  dialog-intro: "家賃や給料のように、間隔ごとに同じ額をプレイヤーへ支払います。オフライン中も実行され、支払い上限が適用されます。"
+  dialog-incoming: "有効な定期支払い{count}件があなたに支払っています。"
+  dialog-new: "新しい定期支払い"
+  dialog-pause: "#{id} を停止"
+  dialog-resume: "#{id} を再開"
+  dialog-cancel: "#{id} をキャンセル"
+  dialog-create-title: "新しい定期支払い"
+  dialog-create-intro: "間隔は12h、1d、2wなど（{min}以上）。実行回数: 0 = キャンセルするまで。"
+  dialog-interval: "間隔"
+  dialog-runs: "実行回数（0 = 無制限）"
+  admin-info: "<gray>定期支払い: {count}件。"
+  error:
+    amount: "1以上の整数でXP額を入力してください（2.5kや1mも可）。"
+    interval: "12h、1d、2wなどの間隔を、{min}以上1年以内で入力してください。"
+    runs: "実行回数は0（無制限）～1000の整数にしてください。"
+    capacity: "定期支払いは最大{max}件まで持てます。"
+    insufficient: "XPが足りません"
+    unknown: "その番号の定期支払いはありません。"
+    account: "アカウントが不明になりました"
+    permission: "権限がなくなりました"
+    payee-full: "相手の残高がいっぱいです。XPは返されました"
+    limit: "個人の支払い上限を超えています"
+    review: "予期しないエラー。管理者がログを確認してください"
+    storage: "定期支払いは現在使えません。何も支払われていません。管理者がサーバーログを確認してください。"
+
+# Vystorm Core経由のコマンド: プレイヤーごとの説明、ヘルプ、タブ補完。コマンド直下の "aliases" は
+# 追加のルートコマンド（サーバー全体。管理者が言語を選びます: Coreのconfig commands.localized-aliases）。サブコマンドの "name" と
+# "aliases" はすべての言語で使え、英語も常に使えます。
+away:
+  summary: "<green>不在中に、{players} から {count}件の支払いで <yellow>{amount}</yellow> を受け取りました。"
+  summary-one: "<green>不在中に、{players} から <yellow>{amount}</yellow> を受け取りました。"
+
+commands:
+  money:
+    description: "自分（または他のプレイヤー）のXP残高を表示"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "プレイヤーにXPポイントを支払う"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "全アカウントのXPランキング"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "XPアカウント、支払い、銀行、定期支払い、管理"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "アカウントのダイアログを開く"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "自分（または他のプレイヤー）の残高を表示"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "アカウントをWebページで開く"
+      goal:
+        name: goal
+        aliases: []
+        description: "貯金目標を表示"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "貯金目標を表示"
+          set:
+            name: set
+            aliases: []
+            description: "貯金目標を設定"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "貯金目標を削除"
+          notify:
+            name: notify
+            aliases: []
+            description: "目標達成の通知をオン/オフ"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "残高を他のプレイヤーから隠す (on) / 表示する (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "保持している取引を期間と原因ごとに集計"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "保持している取引のまとめを自分だけにチャット表示"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "合計と取引を含む個人明細を出力"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "最新の取引"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "取引をファイルに出力"
+      pay:
+        name: pay
+        aliases: []
+        description: "プレイヤーにXPポイントを支払う"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "お気に入りの送金先"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "お気に入りの送金先を一覧表示"
+          add:
+            name: add
+            aliases: []
+            description: "お気に入りの送金先を追加"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "お気に入りの送金先を削除"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "お気に入りの送金先に支払う"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "プレイヤーに支払いを依頼"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "未処理の支払い依頼"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "未処理の支払い依頼を一覧表示"
+          accept:
+            name: accept
+            aliases: []
+            description: "依頼を支払う"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "依頼を拒否"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "自分の未処理の支払い依頼をキャンセル"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "金額を複数のプレイヤーに支払い依頼として分割"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "プレイヤーからの支払い依頼をブロック/許可"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "個人の支払い上限を表示または設定"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "残高からXP小切手を作成"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "共有XP銀行"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "自分の銀行を一覧表示"
+          info:
+            name: info
+            aliases: []
+            description: "銀行の残高、メンバー、取引"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "銀行を作成"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "銀行にXPを預ける"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "銀行からXPを引き出す"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "メンバーを追加"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "メンバーを削除"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "銀行を閉鎖（残りは所有者へ）"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "金庫の権限"
+          history:
+            name: "history"
+            aliases: []
+            description: "監査履歴"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "寄付目標"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "開いているすべての寄付目標"
+          create:
+            name: "create"
+            aliases: []
+            description: "寄付目標を作成"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "目標をキャンセル。寄付者にXPが戻ります"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "定期預金"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "定期預金を一覧表示"
+          open:
+            name: "open"
+            aliases: []
+            description: "XPを期間と利息付きで預ける"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "定期預金を途中解約"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "定期支払い"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "定期支払いを一覧表示"
+          add:
+            name: add
+            aliases: []
+            description: "間隔ごとに一定額をプレイヤーへ支払う"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "定期支払いを停止"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "定期支払いを再開"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "定期支払いをキャンセル"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "XPランキング"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "経済の管理"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "EssentialsXまたはCMIから残高を取り込む"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "プレイヤーにXPを付与"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "プレイヤーからXPを回収"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "プレイヤーの残高を設定"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "保存済みの財布をプレビューし、移行バックアップを確認"
+          review:
+            name: review
+            aliases: []
+            description: "中断された依頼を確認"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "プレイヤーの最新の取引"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "アカウント、保存方式、小切手、銀行、定期支払い"
+          reload:
+            name: reload
+            aliases: []
+            description: "configと言語ファイルを再読み込み"
+
+statement:
+  earliest: "保持している最古の取引は{date}です。"
+  title: "XP明細"
+  close: "閉じる"
+  scope: "保持されている経済取引のみ: ジャーナルはサーバー全体で{max}件を保持します。古い項目とバニラのXP変化は含まれず、未保存の項目はクラッシュで失われる場合があります。この合計は残高や完全な口座明細ではありません。"
+  period: "直近の期間 (UTC): {from}～{until}"
+  total: "{count}件の取引: 入金{incoming} XP、出金{outgoing} XP、差引{net} XP"
+  row: "{cause}: {count}件、+{incoming} / -{outgoing} XP、差引{net} XP"
+  empty: "この期間に保持されている取引はありません。"
+  days: "直近{days}日"
+  export: "このスナップショットを出力"
+  back: "アカウントに戻る"
+  exported: "スナップショットを exports/{file} に保存しました。ファイルは管理者に依頼してください。"
+  usage: "/economy statement [1|7|30]、/economy statement summary [1|7|30]、/economy statement export [1|7|30] を使ってください。初期値: 7日。"
+  summary-scope: "直近{days}日: 保持されている経済取引のみ（サーバーのジャーナル: {max}件）。古い取引やバニラのXP変化は含まれない場合があります。これは残高ではありません。"
+
+treasury:
+  allowance: "預け入れ: {deposit}。引き出し: {withdraw}。1回{single} XPまで、UTC 00:00まで残り{remaining} XP。"
+  title: "金庫の権限"
+  intro: "既存の銀行メンバーごとに、預け入れと引き出しの権限を個別に設定します。1日の上限はUTC 0時にリセットされ、所有者と管理者は常に全権限を持ちます。"
+  single: "1回の引き出し上限 (XP)"
+  daily: "UTC1日の上限 (XP)"
+  save: "メンバーの設定を保存"
+  saved: "{bank} の {player} の設定を保存しました。"
+  usage: "/economy bank policy BANK プレイヤー on/off on/off 1回 1日; /economy bank history BANK [ページ]"
+  history-button: "監査履歴"
+  history: "{bank}: 監査 {page}/{pages}ページ"
+  entry: "{time} {player}: {kind}、{delta} XP、残高 {balance}"
+  policy-change: "設定変更"
+  policy-detail: "{player}: 預入 {deposit}、引出 {withdraw}、1回 {single}、1日 {daily}"
+  "yes": "はい"
+  "no": "いいえ"
+  deposit-denied: "この金庫には預け入れできません。"
+  spend-denied: "この金庫からは引き出せません。"
+  single-limit: "引き出しが1回あたりの上限を超えています。"
+  daily-limit: "引き出しが1日の残り上限を超えています。"
+feature-off: "<red>この機能はこのサーバーで無効です。"
+feature-needs: "<red>これには「{name}」({switch}) が必要ですが、このサーバーでは無効です。"
+switch-names:
+  bank-deposits: "銀行への預け入れと新規銀行"
+  online-rewards: "オンラインボーナス"
+  reward-notifications: "ボーナス通知"
+  reward-status: "/moneyのボーナス状態"
+  afk-pause: "AFK停止"
+  payments: "支払い"
+  requests: "支払い依頼"
+  limits: "個人の上限"
+  history: "取引履歴"
+  privacy: "残高の公開設定"
+  statements: "口座明細"
+  savings-goal: "貯金目標"
+  cheques: "XP小切手"
+  banks: "XP銀行"
+  standing-orders: "定期支払い"
+  term-deposits: "定期預金"
+  funds: "寄付目標"
+  leaderboard: "ランキング"
+  rankings: "順位表"
+  account-menu: "アカウントメニュー"
+  away-summary: "不在中のまとめ"
+  player-menu: "プレイヤーメニューの項目"
+  web: "Webページ"
+  tutorial: "チュートリアル"
+switches:
+  bank-deposits: "引き出し専用にするにはオフにします。未換金のXPは /economy admin info で確認できます。"
+  online-rewards: "オンラインボーナス: オンライン時間に応じたXP"
+  reward-notifications: "オンラインボーナスの支払いごとのメッセージ"
+  reward-status: "/moneyのオンラインボーナス状態"
+  afk-pause: "放置中のプレイヤーはオンラインボーナスが停止します"
+  payments: "プレイヤー間の支払い: /pay、お気に入り、支払いフォーム"
+  requests: "支払い依頼と割り勘"
+  limits: "支払いごと・1日ごとの個人上限"
+  history: "エクスポート付きの自分の取引履歴"
+  privacy: "プレイヤーが残高を隠せます"
+  statements: "1、7、30日間の口座明細"
+  savings-goal: "進捗付きの個人貯金目標"
+  cheques: "新しいXP小切手（発行済みのものは引き続き換金可）"
+  banks: "共有XP銀行"
+  standing-orders: "一定間隔で支払う定期支払い"
+  term-deposits: "利息付きの定期預金"
+  funds: "返金付きの寄付目標"
+  leaderboard: "ランキング (/baltop)"
+  rankings: "ボード/プレースホルダー用ランキング xpvault:balance（Vystorm Core 0.67.0が必要）"
+  account-menu: "アカウントメニュー (/economy、メインメニュー)"
+  away-summary: "オフライン中に受け取った支払いのまとめ"
+  player-menu: "プレイヤーメニューの項目"
+  web: "XPアカウントのWebページ"
+  tutorial: "メインメニューのチュートリアル"
+placeholder:
+  balance: "プレイヤーのXP残高（数値）"
+  balance_formatted: "区切り文字と通貨名付きのXP残高"
+  level: "残高に対応するレベル"
+  rank: "ランキングの順位。掲載されていなければ空"
+  top: "ランキングの順位にある名前または残高"
+  bank_total: "プレイヤーの銀行にあるXP"
+  banks_count: "プレイヤーが所属する銀行の数"
+  goal_percent: "貯金目標の進捗（%）。目標が無ければ空"
+  reward_streak: "オンラインボーナスの連続"
+  reward_next_xp: "次のオンラインボーナスのXP"
+  reward_remaining: "次のオンラインボーナスまでの秒数"
+  accounts: "アカウント数"
+config-error: "<red>config.ymlを読み込めませんでした: {problem} でYAMLエラー。ファイルは変更せず、直前の正常な設定が有効です。"
+rankings:
+  balance:
+    label: "大富豪ランキング"
+    description: "XP残高。残高を隠したプレイヤーは載りません"
+
+qol:
+  settings: "支払い設定"
+  cheques: "小切手を発行"
+  each: "小切手1枚あたりのXP"
+  count: "小切手の枚数"
+  preview: "プレビュー"
+  cheque-preview: "{count} × {amount} XP。{total} XPを引き落としますか？"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "割り勘"
+  total: "請求の合計 (XP)"
+  players: "支払う人を選ぶ"
+  remaining: "今日の残り: {amount}"
+  block-name: "プレイヤー名"
+  search: "ブロック中のプレイヤーを検索"
+  block: "プレイヤーをブロック"
+  unblock: "{player} のブロックを解除"
+  refund: "「{title}」をキャンセルし、{count}人の寄付者に{amount}を返金しますか？"
+  keep: "目標を維持"
+  cancel: "キャンセルを確定"
+  single: "1回の支払い上限 (XP)"
+  save-limits: "上限を保存"
+  payer-names: "支払う人（名前をカンマ区切り）"

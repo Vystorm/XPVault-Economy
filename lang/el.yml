@@ -1,0 +1,1165 @@
+# XPVaultEconomy – ελληνικά κείμενα (μορφοποίηση MiniMessage, μεταβλητές σε {άγκιστρα}).
+# Αντίγραψε αυτό το αρχείο ως <code>.yml (π.χ. fr.yml) για να προσθέσεις γλώσσα. Τα κλειδιά που λείπουν πέφτουν στα αγγλικά.
+# Μετά την επεξεργασία εκτέλεσε /economy admin reload (ή /vadmin language reload).
+area-flag:
+  online-rewards: "Online ανταμοιβές"
+  online-rewards-desc: "Η άρνηση αυτής της σημαίας σταματά τις online ανταμοιβές XP σε αυτήν την περιοχή."
+  cheques: "Εξαργύρωση επιταγών"
+  cheques-desc: "Η άρνηση αυτής της σημαίας εμποδίζει τους παίκτες να εξαργυρώνουν επιταγές XP σε αυτήν την περιοχή."
+currency:
+  singular: "πόντος XP"
+  plural: "πόντοι XP"
+common:
+  no-permission: "<red>Δεν έχεις άδεια να το κάνεις αυτό."
+  unknown-account: "Αυτός ο λογαριασμός παίκτη δεν είναι ακόμα γνωστός."
+  players-only: "<red>Αυτή η εντολή μπορεί να χρησιμοποιηθεί μόνο από παίκτες."
+  usage: "<gray>Χρήση: <yellow>{usage}"
+goal:
+  usage: "<yellow>Χρησιμοποίησε /economy goal [show|set <XP> [ετικέτα]|clear|notify <on|off>]."
+  default-label: "Στόχος αποταμίευσης"
+  none: "<gray>Δεν έχει οριστεί στόχος αποταμίευσης. Χρησιμοποίησε /economy goal set <XP> [ετικέτα]."
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · ειδοποίηση {notify}"
+  set: "<green>Ο στόχος αποταμίευσης {label} ορίστηκε σε {target}. Αυτό δεν δεσμεύει XP."
+  cleared: "<gray>Ο στόχος αποταμίευσης διαγράφηκε."
+  bad-target: "<red>Επίλεξε έναν ακέραιο στόχο XP από 1 έως {max}."
+  notify-usage: "<yellow>Χρησιμοποίησε /economy goal notify <on|off>."
+  notify-on: "<green>Η ειδοποίηση στόχου ενεργοποιήθηκε. Αν ο στόχος έχει ήδη επιτευχθεί, θα ειδοποιηθείς τώρα."
+  notify-off: "<gray>Η ειδοποίηση στόχου απενεργοποιήθηκε."
+  notify-on-short: "ενεργή"
+  notify-off-short: "ανενεργή"
+  reached: "<green>Ο στόχος αποταμίευσης επιτεύχθηκε: {label} ({target})."
+favorite:
+  usage: "<yellow>Χρησιμοποίησε /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Έως 20 παραλήπτες."
+  empty: "<gray>Δεν έχεις αποθηκευμένους παραλήπτες. Πρόσθεσε έναν με /economy favorite add <player>."
+  header: "<gold>Αποθηκευμένοι παραλήπτες:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>Ο/Η {name} αποθηκεύτηκε ως παραλήπτης. Επίλεξέ τον στον πίνακα λογαριασμού ή στο παράθυρο μεταφοράς· η πληρωμή απαιτεί ακόμα επιβεβαίωση."
+  removed: "<gray>Ο/Η {name} αφαιρέθηκε από τους αποθηκευμένους παραλήπτες."
+  limit: "<red>Μπορείς να αποθηκεύσεις έως {limit} παραλήπτες."
+  not-saved: "<gray>Ο/Η {name} δεν είναι αποθηκευμένος παραλήπτης."
+  choose: "Πλήρωσε {name}"
+  choose-hover: "Κάνε κλικ για να συμπληρωθεί αυτός ο παραλήπτης στη φόρμα· δεν στέλνεται XP ακόμα."
+button:
+  account: "Λογαριασμός"
+  account-hover: "Κλικ: άνοιγμα του λογαριασμού XP"
+  pay: "Πληρωμή"
+  pay-hover: "Κλικ: προετοιμασία του /pay [παίκτης [πόντοι XP]]"
+  pay-usage-hover: "Κλικ: προετοιμασία της εντολής"
+  fix: "Διόρθωση"
+  fix-hover: "Κλικ: προετοιμασία της εντολής ξανά"
+  reply: "Απάντηση"
+  reply-hover: "Κλικ: πλήρωσε XP στον/στην {player}"
+  admin-edit: "Επεξεργασία υπολοίπου"
+  admin-edit-hover: "Κλικ: προετοιμασία του /economy admin <give|take|set>"
+  web: "Ιστός"
+  web-hover: "Κλικ: άνοιγμα του λογαριασμού XP στον περιηγητή (ή στο overlay με τον πελάτη Vystorm)"
+balance:
+  console-usage: "<red>Κονσόλα: /economy balance <player>"
+  line: "<gold>Ο/Η {player} έχει {amount}."
+reward:
+  preview: "Με άδειο πορτοφόλι και αδιάκοπες ανταμοιβές: {hour} μετά από μία ώρα, {eight} μετά από οκτώ ώρες."
+  status-full: "Το πορτοφόλι είναι γεμάτο. Ξόδεψε XP για να συνεχιστεί το μπόνους."
+  status-area: "Το μπόνους είναι σε παύση σε αυτήν την περιοχή."
+  status-afk: "Το online μπόνους σταμάτησε λόγω αδράνειας. Η σειρά {streak} διατηρείται· η δραστηριότητα συνεχίζει τη συσσώρευση."
+  notification: "<green>Online μπόνους: +{xp} XP | Σειρά: {streak} | Επόμενη πληρωμή: {next_xp} XP"
+  status-disabled: "<gray>Online μπόνους: απενεργοποιημένο σε αυτόν τον διακομιστή."
+  status-none: "<gray>Online μπόνους: καμία ενεργή σειρά."
+  status-active: "<green>Online μπόνους: σειρά {streak}, επόμενη πληρωμή {next_xp} XP σε {seconds} δ."
+  status-paused: "<yellow>Το online μπόνους σταμάτησε: σειρά {streak}, μπες ξανά μέσα σε {minutes} λ για να τη διατηρήσεις."
+top:
+  bad-page: "<red>Η σελίδα πρέπει να είναι θετικός ακέραιος: /baltop [σελίδα]"
+  unavailable: "<red>Η κατάταξη δεν είναι διαθέσιμη αυτή τη στιγμή."
+  empty: "<gray>Η κατάταξη XP είναι ακόμα άδεια."
+  header: "<gold>Κατάταξη XP – σελίδα {page}/{pages} ({total} λογαριασμοί{age})"
+  header-age: ", από {seconds} δ πριν"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (επίπεδο {level})"
+  own: "<aqua>Η θέση σου: </aqua>{line}"
+  previous: "« Πίσω"
+  next: "Επόμενο »"
+  page-hover: "Κλικ: σελίδα {page}"
+  dialog-title: "Κατάταξη XP – σελίδα {page}/{pages}"
+pay:
+  usage: "<red>Χρήση: /pay [παίκτης [πόντοι XP]] "
+  self: "Δεν μπορείς να πληρώσεις XP στον εαυτό σου."
+  bad-amount: "Το ποσό πρέπει να είναι θετικός ακέραιος (π.χ. 500, 2.5k ή 1m)."
+  sent: "<green>Πληρώθηκαν {amount} στον/στην {player}."
+  received: "<green>Ο/Η {player} σε πλήρωσε {amount}."
+  reverted: "{error}. Η πληρωμή αναιρέθηκε."
+error:
+  negative-amount: "Αρνητικό ποσό"
+  insufficient: "Δεν υπάρχουν αρκετά {currency}"
+  maximum-exceeded: "Υπέρβαση του μέγιστου υπολοίπου XP"
+  out-of-range: "Ποσό εκτός του επιτρεπόμενου εύρους"
+admin:
+  import-usage: "Χρήση: /economy admin import essentials|cmi [XP ανά 1 χρήμα] [confirm]. Διαβάζει τα υπόλοιπα του EssentialsX (plugins/Essentials/userdata) ή του CMI (plugins/CMI/cmi.sqlite.db) και τα προσθέτει ως XP· τα αρχεία τους μένουν αμετάβλητα."
+  import-preview: "Εισαγωγή από {source}: {accounts} παίκτες, συνολικά {xp} με {rate} XP ανά 1 χρήμα ({skipped} παραλείφθηκαν: κενοί ή εισήχθησαν ήδη). Δεν άλλαξε τίποτα ακόμα. Για εισαγωγή: {command}"
+  import-done: "Εισήχθησαν από {source}: {xp} για {accounts} παίκτες. {capped} λογαριασμοί έφτασαν το μέγιστο υπόλοιπο και πήραν λιγότερα. Κάθε παίκτης εισάγεται μόνο μία φορά από {source}."
+  import-none: "Δεν υπάρχει τίποτα για εισαγωγή από {source} ({skipped} παραλείφθηκαν: κενοί ή εισήχθησαν ήδη)."
+  import-failed: "Δεν ήταν δυνατή η ανάγνωση του {source}: {reason}. Υπάρχει ο φάκελος δεδομένων του plugin;"
+  migration-failed: "Δεν ήταν δυνατή η επαλήθευση του αντιγράφου ασφαλείας των πορτοφολιών. Έλεγξε το αρχείο καταγραφής του διακομιστή."
+  migration-preview: "Αποθηκευμένα πορτοφόλια: {accounts}, συνολικά {xp} XP. Επαληθευμένο αντίγραφο: migration-backups/{backup}."
+  migration-empty: "Δεν βρέθηκε αποθηκευμένο τοπικό αρχείο πορτοφολιών."
+  reloaded: "<green>Οι ρυθμίσεις του XPVaultEconomy φορτώθηκαν ξανά (η αποθήκευση και το όριο υπολοίπου χρειάζονται επανεκκίνηση)."
+  info: "<gold>XPVaultEconomy: {accounts} λογαριασμοί, αποθήκευση {storage}."
+  unknown-player: "<red>Αυτός ο παίκτης δεν είναι ακόμα γνωστός στον διακομιστή."
+  bad-amount: "<red>Το ποσό πρέπει να είναι μη αρνητικός ακέραιος (π.χ. 500, 2.5k ή 1m)."
+  new-balance: "<green>Νέο υπόλοιπο του/της {player}: {amount}."
+  history-usage: "<yellow>Χρήση: /economy admin history παίκτης [πλήθος 1-50]"
+  history-empty: "<gray>Δεν υπάρχουν καταγεγραμμένες κινήσεις για τον/την {player}."
+  history-header: "<gold>Οι τελευταίες {count} κινήσεις του/της {player} (πρώτα οι νεότερες):"
+  history-row: "<gray>{time} · {cause} με {other}: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Κατάσταση οικονομίας"
+    balance: "Υπόλοιπο παίκτη"
+    top: "Κατάταξη"
+    give: "Δώσε XP"
+    take: "Πάρε XP"
+    set: "Όρισε υπόλοιπο"
+    reload: "Επαναφόρτωση ρυθμίσεων"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (πίνακας {table})"
+  loading: "<yellow>Οι λογαριασμοί XP φορτώνονται ακόμα από τη βάση δεδομένων, δοκίμασε ξανά σε λίγο."
+vault:
+  bank-storage: "Η αποθήκευση των τραπεζών XP δεν είναι διαθέσιμη"
+  bank-unknown: "Άγνωστη τράπεζα XP"
+  bank-name: "Τα ονόματα τραπεζών χρειάζονται 3-16 γράμματα, ψηφία, _ ή - και δεν πρέπει να χρησιμοποιούνται ήδη"
+  bank-not-empty: "Η τράπεζα έχει ακόμα XP· άδειασέ την πρώτα"
+  bank-amount: "Τα ποσά XP πρέπει να είναι μη αρνητικοί ακέραιοι"
+  bank-insufficient: "Δεν υπάρχουν αρκετά XP στην τράπεζα"
+  bank-full: "Η τράπεζα θα ξεπερνούσε το όριο υπολοίπου"
+  bank-not-owner: "Δεν είσαι ο ιδιοκτήτης αυτής της τράπεζας"
+  bank-not-member: "Δεν είσαι μέλος αυτής της τράπεζας"
+  invalid-amount: "Τα ποσά XP πρέπει να είναι μη αρνητικοί ακέραιοι"
+  invalid-amount-value: "Τα ποσά XP πρέπει να είναι μη αρνητικοί ακέραιοι (δόθηκε: {amount})"
+  unknown-account: "Ο λογαριασμός παίκτη δεν είναι γνωστός"
+  no-banks: "Οι τραπεζικοί λογαριασμοί δεν υποστηρίζονται"
+  unsupported-currency: "Υποστηριζόμενο νόμισμα: xp"
+menu:
+  title: "Λογαριασμός XP"
+  description: "Υπόλοιπο, πληρωμές και online μπόνους"
+account:
+  fund: "Στόχοι δωρεών"
+  fund-hover: "Μαζέψτε XP μαζί για έναν στόχο"
+  term: "Προθεσμιακές καταθέσεις"
+  term-hover: "Κλείδωσε XP για λίγο και πάρ' τα πίσω με τόκο"
+  banks: "Τράπεζες XP"
+  banks-hover: "Κοινά αποθέματα XP με άλλους παίκτες, ασφαλή από τον θάνατο"
+  standing: "Πάγιες εντολές"
+  standing-hover: "Πλήρωσε έναν παίκτη αυτόματα κάθε μέρα, εβδομάδα ή ώρα"
+  balance: "<gold>Υπόλοιπο: {amount}"
+  info: "<gray>1 μονάδα χρήματος είναι 1 πραγματικός πόντος XP. Όριο: {limit}."
+  transfer: "Αποστολή XP"
+  transfer-hover: "Πλήρωσε XP σε έναν παίκτη"
+  leaderboard: "Κατάταξη"
+  leaderboard-hover: "Η κατάταξη XP όλων των λογαριασμών"
+  request: "Αίτημα XP"
+  request-hover: "Ζήτα XP από έναν παίκτη· επιβεβαιώνει πριν μετακινηθεί οτιδήποτε"
+  refresh: "Ανανέωση"
+  web: "Άνοιγμα στον ιστό"
+  web-hover: "Ο λογαριασμός XP, οι πληρωμές και η κατάταξή σου στον περιηγητή ή στο overlay του παιχνιδιού"
+transfer:
+  title: "Αποστολή XP"
+  intro: "Το υπόλοιπό σου: {amount}. Επιβεβαιώνεις στο επόμενο βήμα."
+  target: "Παίκτης"
+  amount: "Ποσό ({currency})"
+  continue: "Συνέχεια"
+  confirm-title: "Επιβεβαίωση πληρωμής"
+  confirm-question: "<gold>Να σταλούν {amount} στον/στην {player};"
+  confirm-note: "<gray>Τα XP αφαιρούνται αμέσως από τη μπάρα εμπειρίας σου."
+  level-preview: "Επίπεδο {current_level} → {projected_level} · Υπόλοιπο {current_balance} → {projected_balance}"
+  preview: "Έλεγχος {amount} προς {player}: επίπεδο {current_level} ({current_progress}/{current_need} XP) → επίπεδο {projected_level} ({projected_progress}/{projected_need} XP). Επιβεβαίωσε στην επόμενη οθόνη για αποστολή."
+  preview-expired: "<red>Η προεπισκόπηση πληρωμής έληξε. Ξεκίνα ξανά."
+  preview-changed: "<yellow>Τα στοιχεία της πληρωμής άλλαξαν. Έλεγξε την ενημερωμένη προεπισκόπηση πριν επιβεβαιώσεις."
+  confirm: "Επιβεβαίωση"
+  done: "<green>Πληρώθηκαν {amount} στον/στην {player}."
+settings:
+  first-join-grant-description: "XP που προστίθενται μία φορά στην εισαγόμενη εμπειρία όταν ένας παίκτης μπαίνει για πρώτη φορά."
+  first-join-grant: "Δώρο πρώτης σύνδεσης"
+  cheque-server-description: "Όνομα διακομιστή που τυπώνεται στις επιταγές. Κενό χρησιμοποιεί το MOTD."
+  cheque-server: "Διακομιστής έκδοσης"
+  banks-enabled: "Τράπεζες XP"
+  banks-enabled-description: "Κοινές τράπεζες XP (/economy bank)· τα XP μέσα είναι ασφαλή από τον θάνατο και δεν εμφανίζονται στο /baltop"
+  banks-max: "Τράπεζες ανά παίκτη"
+  banks-max-description: "Πόσες τράπεζες μπορεί να έχει ένας παίκτης"
+  banks-members: "Μέλη ανά τράπεζα"
+  banks-members-description: "Μέλη εκτός από τον ιδιοκτήτη· μπορούν να καταθέτουν και να αναλαμβάνουν"
+  banks-vault-api: "API τραπεζών Vault"
+  banks-vault-api-description: "Άσε άλλα plugins να χρησιμοποιούν τις τράπεζες XP μέσω Vault (δημιουργία, κατάθεση, ανάληψη)"
+  standing-enabled: "Πάγιες εντολές"
+  standing-enabled-description: "Επαναλαμβανόμενες πληρωμές σε παίκτες (/economy standing)"
+  standing-max: "Πάγιες εντολές ανά παίκτη"
+  standing-max-description: "Πόσες εντολές μπορεί να έχει ένας παίκτης"
+  standing-interval: "Συντομότερο διάστημα (λεπτά)"
+  standing-interval-description: "Οι εντολές δεν μπορούν να τρέχουν πιο συχνά από αυτό"
+  standing-pause: "Παύση μετά από αποτυχίες"
+  standing-pause-description: "Παύση εντολής μετά από τόσες διαδοχικές αποτυχημένες εκτελέσεις (0 = ποτέ)"
+  away-summary: "Σύνοψη απουσίας"
+  away-summary-description: "Κατά την είσοδο, εμφάνιση των πληρωμών που ελήφθησαν εκτός σύνδεσης (/pay και πάγιες εντολές) σε μία γραμμή"
+  afk: "Παύση AFK μετά από δευτερόλεπτα (0 = απενεργοποιημένη)"
+  afk-description: "Ανεξάρτητη από την περίοδο χάριτος επανασύνδεσης· επίτρεψε ήρεμο παιχνίδι με γενναιόδωρο χρονικό όριο ή 0."
+  section: "Οικονομία XP"
+  section-description: "Αρχικό υπόλοιπο, νόμισμα, online μπόνους και κατάταξη. Η αποθήκευση και το όριο υπολοίπου μόνο στο config.yml (επανεκκίνηση)."
+  starting-balance: "Αρχικό υπόλοιπο"
+  starting-balance-description: "XP για λογαριασμούς που δημιουργήθηκαν πριν την πρώτη είσοδο του παίκτη (τα πραγματικά XP του παίκτη προστίθενται όταν μπει)"
+  currency-singular: "Νόμισμα (ενικός)"
+  currency-singular-description: "Όνομα για ακριβώς 1 πόντο, π.χ. πόντος XP (κενό = κείμενο από το αρχείο γλώσσας)"
+  currency-plural: "Νόμισμα (πληθυντικός)"
+  currency-plural-description: "Όνομα για πολλούς πόντους, π.χ. πόντοι XP (κενό = κείμενο από το αρχείο γλώσσας)"
+  rewards-enabled: "Ενεργό online μπόνους"
+  rewards-enabled-description: "Πληρώνει XP για χρόνο σε σύνδεση· ισχύει αμέσως"
+  base-xp: "Online μπόνους: πρώτη πληρωμή"
+  base-xp-description: "XP της πρώτης πληρωμής μιας σειράς"
+  growth: "Online μπόνους: αύξηση"
+  growth-description: "Συντελεστής ανά ολοκληρωμένο διάστημα (1.02 = +2 %)"
+  interval: "Online μπόνους: διάστημα (δ)"
+  interval-description: "Χρόνος σε σύνδεση ανά πληρωμή"
+  grace: "Περίοδος χάριτος επανεισόδου (λ)"
+  grace-description: "Πόσο διατηρείται η σειρά μετά την αποχώρηση"
+  check-interval: "Διάστημα ελέγχου (ticks)"
+  check-interval-description: "Πόσο συχνά ελέγχεται το online μπόνους (20 ticks = 1 δ)"
+  show-status: "Κατάσταση στο /money"
+  show-status-description: "Εμφάνιση σειράς και επόμενης πληρωμής στο /money"
+  notifications: "Μήνυμα μπόνους"
+  notifications-description: "Μήνυμα σε κάθε πληρωμή"
+  action-bar: "Μήνυμα στη γραμμή ενεργειών"
+  action-bar-description: "Όχι = μήνυμα στο chat"
+  message: "Κείμενο μηνύματος"
+  message-description: "Μεταβλητές: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (κενό = κείμενο από το αρχείο γλώσσας)"
+  top-page-size: "Κατάταξη: εγγραφές ανά σελίδα"
+  top-page-size-description: "Θέσεις ανά σελίδα στο /baltop"
+  top-cache: "Κατάταξη: προσωρινή μνήμη (δ)"
+  top-cache-description: "Πόσο επαναχρησιμοποιείται η ταξινομημένη κατάταξη (0 = πάντα επανυπολογισμός)"
+  history-max: "Ημερολόγιο κινήσεων: εγγραφές που κρατιούνται"
+  history-max-description: "Κινήσεις που κρατιούνται για όλον τον διακομιστή για ιστορικό και αντίγραφα (οι παλαιότερες φεύγουν πρώτες· 500 έως 20.000)"
+command:
+  account: "λογαριασμός"
+web:
+  unavailable: "<red>Η ιστοσελίδα χρειάζεται Vystorm Core 0.24.0 ή νεότερο με ενεργή την πλατφόρμα ιστού."
+  module:
+    title: "Λογαριασμός XP"
+    description: "Υπόλοιπο, πληρωμές, κατάταξη και online μπόνους"
+  error:
+    offline: "Πρέπει να είσαι στο παιχνίδι: τα XP αφαιρούνται από τη μπάρα εμπειρίας σου."
+    bad-action: "Άγνωστη ενέργεια (επιτρέπονται: give, take, set)."
+    bad-request: "Μη έγκυρο αίτημα."
+    busy: "Αυτό το αίτημα επεξεργάζεται ακόμα. Περίμενε λίγο."
+  # Κείμενα της ιστοσελίδας (περιηγητής / overlay του πελάτη Vystorm)· μεταβλητές σε {άγκιστρα}.
+  ui:
+    goal:
+      title: "Στόχος XP"
+      progress: "{progress} / {target} XP"
+      remaining: "Απομένουν {remaining} XP"
+    tab:
+      account: "Λογαριασμός"
+      pay: "Πληρωμή"
+      top: "Κατάταξη"
+      admin: "Διαχειριστής"
+    loading: "Φόρτωση…"
+    balance: "Υπόλοιπο"
+    online: "Στο παιχνίδι"
+    offline: "Εκτός σύνδεσης"
+    limit: "Όριο: {limit}"
+    info: "1 μονάδα χρήματος είναι 1 πραγματικός πόντος XP. Το υπόλοιπο ακολουθεί ζωντανά τη μπάρα εμπειρίας σου."
+    no-account: "Δεν έχεις ακόμα λογαριασμό XP. Δημιουργείται όταν μπεις στο παιχνίδι."
+    reward:
+      afk: "Σε παύση όσο είσαι αδρανής. Η σειρά διατηρείται· η δραστηριότητα συνεχίζει το μπόνους."
+      title: "Online μπόνους"
+      disabled: "Το online μπόνους είναι απενεργοποιημένο σε αυτόν τον διακομιστή."
+      none: "Καμία ενεργή σειρά. Μείνε στο παιχνίδι για να ξεκινήσεις μία."
+      active: "Σειρά {streak} · επόμενη πληρωμή {xp} XP"
+      next-in: "Επόμενη πληρωμή σε {time}"
+      due: "Η πληρωμή οφείλεται…"
+      paused: "Σε παύση: μπες ξανά μέσα σε {minutes} λ για να κρατήσεις τη σειρά {streak} (επόμενη πληρωμή {xp} XP)."
+      rules: "Πρώτη πληρωμή {base} XP μετά από {interval}· κάθε ολοκληρωμένο διάστημα αυξάνει την επόμενη πληρωμή κατά {growth} %. Αν φύγεις, η σειρά διατηρείται για {grace} λ."
+    pay:
+      intro: "Το υπόλοιπό σου: {amount}. Τα XP αφαιρούνται αμέσως από τη μπάρα εμπειρίας σου."
+      target: "Παίκτης"
+      amount: "Ποσό ({currency})"
+      submit: "Συνέχεια"
+      confirm-title: "Επιβεβαίωση πληρωμής"
+      confirm: "Να σταλούν {amount} στον/στην {player}; Τα XP αφαιρούνται αμέσως από τη μπάρα εμπειρίας σου."
+      confirm-button: "Πληρωμή"
+      offline: "Μπες στο παιχνίδι για να πληρώσεις: τα XP αφαιρούνται από τη μπάρα εμπειρίας σου."
+      sending: "Αποστολή…"
+      unsure: "Ο διακομιστής δεν απάντησε εγκαίρως. Έλεγξε το υπόλοιπό σου – η νέα αποστολή της ίδιας φόρμας δεν μπορεί να πληρώσει δύο φορές."
+    top:
+      empty: "Η κατάταξη XP είναι ακόμα άδεια."
+      rank: "Θέση"
+      player: "Παίκτης"
+      amount: "Υπόλοιπο"
+      level: "Επίπεδο"
+      you: "εσύ"
+      own: "Η θέση σου: #{rank} – {amount}"
+      page: "Σελίδα {page} από {pages} · {total} λογαριασμοί"
+      age: "από {seconds} δ πριν"
+      previous: "« Πίσω"
+      next: "Επόμενο »"
+      refresh: "Ανανέωση"
+      pay: "Πληρωμή"
+      pay-hint: "Πλήρωσε XP στον/στην {player}"
+    admin:
+      lookup-title: "Αναζήτηση υπολοίπου"
+      lookup: "Αναζήτηση"
+      lookup-result: "{player}: {amount} (επίπεδο {level})"
+      change-title: "Αλλαγή υπολοίπου"
+      action: "Ενέργεια"
+      give: "Δώσε"
+      take: "Πάρε"
+      set: "Όρισε"
+      player: "Παίκτης"
+      amount: "Πόντοι XP"
+      apply: "Εφαρμογή"
+      confirm-title: "Επιβεβαίωση αλλαγής"
+      confirm-give: "Να δοθούν {amount} στον/στην {player};"
+      confirm-take: "Να αφαιρεθούν {amount} από τον/την {player};"
+      confirm-set: "Να οριστεί το υπόλοιπο του/της {player} σε {amount};"
+      settings: "Ρυθμίσεις διακομιστή"
+      settings-hint: "Αρχικό υπόλοιπο, νόμισμα, online μπόνους και κατάταξη."
+      settings-open: "Άνοιγμα ρυθμίσεων"
+      settings-game: "Στο παιχνίδι: /vsettings → Διακομιστής → Οικονομία XP"
+# Mod πελάτη Vystorm (εγγενές HUD, ειδοποιήσεις και πάνελ)· οι παίκτες χωρίς το mod κρατούν chat, γραμμή ενεργειών και παράθυρα.
+client:
+  summary-paid: "Σύνολο online μπόνους: {amount}"
+  payment-popups: "Ειδοποίηση για εισερχόμενες πληρωμές"
+  notices: "Ειδοποιήσεις online μπόνους"
+  silent: "Σιωπηλό"
+  summary: "Σύνοψη 15 λεπτών"
+  each: "Κάθε πληρωμή"
+  settings-title: "Εμφάνιση λογαριασμού XP"
+  settings-description: "Εγγενείς εμφανίσεις του mod πελάτη Vystorm (μόνο με το mod)."
+  hud: "Υπόλοιπο στο HUD"
+  hud-description: "Δείχνει το υπόλοιπο XP και την αντίστροφη μέτρηση του online μπόνους πάνω δεξιά."
+  hud-title: "Λογαριασμός XP"
+  hud-balance: "{amount}"
+  hud-level: "Επίπεδο {level}"
+  hud-reward-active: "Μπόνους +{next_xp} XP σε {seconds} δ"
+  hud-reward-none: "Καμία σειρά online μπόνους"
+  reward-title: "Online μπόνους +{xp} XP"
+  reward-text: "Σειρά {streak} · επόμενη πληρωμή {next_xp} XP"
+  payment-title: "Λήψη {amount}"
+  payment-text: "από {player}"
+  panel-balance: "Υπόλοιπο"
+  panel-level: "Επίπεδο"
+  panel-limit: "Όριο"
+  panel-account: "Τα XP σου"
+  panel-reward: "Online μπόνους"
+  panel-reward-next: "Επόμενη πληρωμή {next_xp} XP (σειρά {streak})"
+  panel-goal: "Στόχος αποταμίευσης"
+  panel-goal-notify: "Θα ειδοποιηθείς όταν επιτευχθεί ο στόχος."
+  panel-pay: "Αποστολή XP"
+  panel-pay-target: "Παίκτης"
+  panel-pay-amount: "Πόντοι XP"
+  panel-pay-submit: "Προεπισκόπηση πληρωμής"
+  panel-pay-favorite: "Αποθηκευμένος παραλήπτης"
+  panel-pay-favorite-none: "Επιλογή με όνομα"
+  panel-pay-preview-title: "Έλεγχος πληρωμής"
+  panel-pay-confirm: "Επιβεβαίωση πληρωμής"
+  panel-pay-cancel: "Ακύρωση"
+  panel-top: "Κατάταξη"
+  panel-top-loading: "Φόρτωση κατάταξης …"
+  panel-top-rank: "#"
+  panel-top-name: "Παίκτης"
+  panel-top-amount: "Πόντοι XP"
+  panel-top-own: "Η θέση σου: #{rank} – {amount}"
+  panel-refresh: "Ανανέωση"
+  panel-web: "Άνοιγμα στον ιστό"
+  panel-settings: "Ρυθμίσεις διακομιστή"
+  hud-bonus: "Μπόνους +{next_xp} XP σε {time}"
+  panel-hud-settings: "Εμφάνιση HUD"
+  panel-more: "Περισσότερα"
+  panel-more-requests: "Αιτήματα πληρωμής"
+  panel-more-request: "Αίτημα XP"
+  panel-request: "Αίτημα XP"
+  panel-request-intro: "Ο παίκτης επιβεβαιώνει το αίτημα πριν μετακινηθούν XP. Λήγει μετά από 24 ώρες."
+  panel-request-choose: "Επιλογή παίκτη"
+  panel-request-player-chosen: "Παίκτης: {player}"
+  panel-request-player-hint: "Online, κοντά, πρόσφατοι ή αναζήτηση με όνομα"
+  panel-request-player: "Παίκτης"
+  panel-request-player-type: "Όνομα παίκτη"
+  panel-request-amount: "Πόντοι XP"
+  panel-request-purpose: "Σκοπός"
+  panel-request-purpose-hint: "1 έως 80 χαρακτήρες· τους βλέπει ο παίκτης"
+  panel-request-send: "Αποστολή αιτήματος"
+  panel-request-close: "Κλείσιμο"
+  panel-request-missing-player: "Επίλεξε πρώτα έναν παίκτη."
+  panel-request-no-picker: "Γράψε το όνομα του παίκτη στη φόρμα."
+  panel-request-pick-title: "Αίτημα XP από"
+  panel-request-pick-subtitle: "Ο παίκτης που επιλέγεις λαμβάνει το αίτημα"
+
+privacy:
+  title: "Ορατότητα λογαριασμού"
+  description: "Ισχύει σε αυτόν τον διακομιστή ανεξάρτητα από το backend υπολοίπου. Η δική σου προβολή και τα εξουσιοδοτημένα ερωτήματα διαχειριστών παραμένουν διαθέσιμα."
+  hidden: "Απόκρυψη υπολοίπου και καταχώρισης κατάταξης από άλλους παίκτες"
+  unavailable: "Αυτό το υπόλοιπο δεν είναι δημόσια διαθέσιμο."
+  save-failed: "Δεν ήταν δυνατή η αποθήκευση της ορατότητας. Η προηγούμενη ρύθμιση παραμένει ενεργή."
+  usage: "/economy privacy <on|off> — το on κρύβει τον λογαριασμό σου."
+  enabled: "Ο λογαριασμός σου είναι τώρα κρυμμένος από τις δημόσιες κατατάξεις και τα ερωτήματα υπολοίπου παικτών."
+  disabled: "Ο λογαριασμός σου μπορεί να εμφανίζεται ξανά δημόσια."
+requests:
+  inbox-full: "Ο παραλήπτης έχει ήδη 20 ανοιχτά αιτήματα."
+  resolved: "Το αίτημα {id} σημειώθηκε ως {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Αντίστοιχες κινήσεις που κρατούνται: {rows}."
+  queue: "Αιτήματα σε αναμονή ελέγχου: {count}."
+  review-title: "Επίλυση αιτήματος"
+  server-capacity: "Ο διακομιστής έφτασε το όριο ενεργών αιτημάτων."
+  retry: "Μπορείς να ξαναδοκιμάσεις αυτό το αίτημα πριν λήξει."
+  join: "Έχεις {count} ανοιχτά αιτήματα. Το πρώτο λήγει σε {time}. Έλεγξέ τα με /economy requests."
+  cancel: "[Ακύρωση]"
+  cancelled: "Το αίτημα ακυρώθηκε. Δεν μετακινήθηκαν XP."
+  created: "Δημιουργήθηκαν {count} αιτήματα συνολικού ποσού {amount}. Δεν έχουν μετακινηθεί XP ακόμα."
+  received: "Ο/Η {player} ζητά {amount} για: {purpose}. Έλεγξέ το με /economy requests."
+  empty: "Δεν έχεις πρόσφατα αιτήματα πληρωμής."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Έλεγχος πληρωμής]"
+  decline: "[Απόρριψη]"
+  declined: "Το αίτημα απορρίφθηκε."
+  saved: "Η προτίμηση αιτημάτων αποθηκεύτηκε."
+  limits: "Τα όριά σου πληρωμής: {single} ανά μεταφορά, {daily} ανά ημέρα UTC (0 = απεριόριστο). Χρησιμοποιημένα/δεσμευμένα σήμερα: {spent}. Αυτά τα όρια ισχύουν για πληρωμές παικτών, όχι για αλλαγές shop/Vault ή vanilla XP."
+  confirm: "Να πληρωθούν {amount} στον/στην {player}; Σκοπός: {purpose}"
+  preview: "Υπόλοιπο: {before} → {after}· επίπεδο: {levelBefore} → {levelAfter}."
+  paid: "Η πληρωμή ολοκληρώθηκε."
+  review: "Το αποτέλεσμα της πληρωμής χρειάζεται έλεγχο από διαχειριστή. Μην στείλεις άλλη πληρωμή μέχρι να ελεγχθεί."
+  dialog-title: "Αίτημα XP από τον/την {player}"
+  dialog-intro: "Ο/Η {player} λαμβάνει αίτημα και το επιβεβαιώνει πριν μετακινηθούν XP. Λήγει μετά από 24 ώρες."
+  dialog-purpose: "Σκοπός"
+  dialog-send: "Αποστολή αιτήματος"
+  state:
+    cancelled: "ακυρώθηκε"
+    open: "αναμένει την επιβεβαίωσή σου (λήξη σε 24 ώρες)"
+    processing: "διακόπηκε ή αναμένει επαλήθευση· μην το επαναλάβεις"
+    paid: "πληρώθηκε"
+    declined: "απορρίφθηκε"
+    failed: "δεν ολοκληρώθηκε"
+    expired: "έληξε"
+  error:
+    usage: "Χρησιμοποίησε /economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off ή limits [single daily]."
+    invalid: "Χρησιμοποίησε έγκυρα ID παικτών/αιτημάτων και ακέραιες τιμές XP από 0 έως 2147483647. Τα αιτήματα απαιτούν τουλάχιστον 1 XP ανά πληρωτή."
+    account: "Αυτός ο παίκτης δεν έχει γνωστό λογαριασμό."
+    purpose: "Γράψε σκοπό 1–80 χαρακτήρων χωρίς χαρακτήρες ελέγχου."
+    capacity: "Έχει επιτευχθεί το όριο αιτημάτων ή δεσμεύσεων. Επίλυσε πρώτα τις υπάρχουσες εγγραφές."
+    rate: "Μπορείς να δημιουργήσεις έως 16 αιτήματα πληρωμής ανά λεπτό."
+    blocked: "Ο παραλήπτης έχει μπλοκάρει αιτήματα πληρωμής από εσένα."
+    not-open: "Αυτό το αίτημα δεν είναι διαθέσιμο, έχει λήξει ή έχει ήδη διεκπεραιωθεί."
+    single: "Αυτή η πληρωμή υπερβαίνει το όριό σου ανά μεταφορά. Άλλαξέ το με /economy limits."
+    daily: "Αυτή η πληρωμή υπερβαίνει το υπόλοιπο ημερήσιο όριο UTC."
+    storage: "Η αποθήκευση αιτημάτων/ορίων πληρωμής δεν είναι διαθέσιμη. Δεν ξεκίνησε νέα πληρωμή· ζήτα από διαχειριστή να το ελέγξει."
+history:
+  scope: "Πρόσφατες καταγεγραμμένες οικονομικές κινήσεις (έως {max} εγγραφές σε αυτόν τον διακομιστή). Οι αλλαγές vanilla XP δεν περιλαμβάνονται· πρόσφατες εγγραφές μπορεί να χαθούν σε κατάρρευση πριν την επόμενη αποθήκευση."
+  empty: "Δεν υπάρχουν καταγεγραμμένες κινήσεις για τον λογαριασμό σου."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Το στιγμιότυπο αποθηκεύτηκε στο exports/{file}. Ζήτα το αρχείο από διαχειριστή."
+  unavailable: "Το ιστορικό κινήσεων δεν μπόρεσε να διαβαστεί ή να αποθηκευτεί. Το υπόλοιπό σου διαχειρίζεται χωριστά."
+  usage: "Χρησιμοποίησε /economy history ή /economy history export."
+  cause:
+    fund: "Στόχος δωρεών"
+    term: "Προθεσμιακή κατάθεση"
+    bank: "Τράπεζα XP"
+    standing: "Πάγια εντολή"
+    pay: "Πληρωμή παίκτη"
+    debit: "Χρέωση οικονομίας/API"
+    credit: "Πίστωση οικονομίας/API"
+    set: "Προσαρμογή υπολοίπου"
+
+# Επεξεργαστής ρυθμίσεων Core (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Τοπικό αρχείο"
+  storage-mysql: "MySQL (κοινή βάση δεδομένων Vystorm)"
+cheque:
+  origin: "Εξαργύρωσε στον διακομιστή έκδοσης: {server}"
+  room: "Το απόθεμά σου έχει χώρο για {count} επιταγές."
+  usage: "/economy cheque [XP] [1–64]. Κάνε σκύψιμο και δεξί κλικ για εξαργύρωση."
+  insufficient: "<red>Χρειάζεσαι {amount} γι' αυτό."
+  no-space: "<red>Ελευθέρωσε πρώτα {count} θέσεις αποθέματος."
+  issued: "<green>{count} × {amount} ({total}). Κάνε σκύψιμο και δεξί κλικ για εξαργύρωση."
+  redeemed: "<green>Εξαργυρώθηκε επιταγή αξίας {amount} (εκδόθηκε από {player})."
+  invalid: "<red>Αυτή η επιταγή δεν είναι έγκυρη ή έχει ήδη εξαργυρωθεί."
+  full: "<red>Το υπόλοιπο XP σου είναι πολύ γεμάτο για αυτή την επιταγή. Παραμένει έγκυρη."
+  unavailable: "<red>Οι επιταγές δεν είναι διαθέσιμες αυτή τη στιγμή. Ένας διαχειριστής πρέπει να ελέγξει το αρχείο καταγραφής."
+  item-name: "Επιταγή XP · {amount}"
+  item-issuer: "Εκδόθηκε από {player}"
+  item-hint: "Σκύψιμο και δεξί κλικ για εξαργύρωση"
+  admin-info: "<gray>Ανεξαργύρωτες επιταγές XP: {count}, συνολικής αξίας {amount}."
+playermenu:
+  standing: "<aqua>Πάγια εντολή προς {player}"
+  standing-lore: "<gray>Πλήρωσέ τον/την αυτόματα σε κάθε διάστημα"
+  bank: "<light_purple>Πρόσθεσε τον/την {player} στην τράπεζα XP σου"
+  bank-lore: "<gray>Έτσι θα μπορεί να καταθέτει και να αναλαμβάνει"
+  pay: "<green>Πλήρωσε {player}"
+  pay-lore: "<gray>Το υπόλοιπό σου: {amount}"
+  request: "<yellow>Ζήτα XP από {player}"
+  request-lore: "<gray>Επιβεβαιώνει πριν μετακινηθούν XP"
+  history: "<gold>Ιστορικό κινήσεων του/της {player}"
+  history-lore: "<gray>Υπόλοιπο: {amount} · οι τελευταίες 10 κινήσεις στο chat"
+bank:
+  disabled: "<red>Οι τράπεζες XP είναι απενεργοποιημένες σε αυτόν τον διακομιστή."
+  usage: "<yellow>Χρησιμοποίησε /economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK]."
+  created: "<green>Η τράπεζα XP {bank} δημιουργήθηκε. Πρόσθεσε μέλη και κατάθεσε XP: /economy bank"
+  deposited: "<green>Κατατέθηκαν {amount} στην {bank}. Υπόλοιπο τράπεζας: {balance}."
+  withdrawn: "<green>Αναλήφθηκαν {amount} από την {bank}. Υπόλοιπο τράπεζας: {balance}."
+  member-added: "<green>Ο/Η {player} είναι πλέον μέλος της {bank} και μπορεί να καταθέτει και να αναλαμβάνει."
+  member-removed: "<gray>Ο/Η {player} δεν είναι πια μέλος της {bank}."
+  closed: "<gray>Η τράπεζα XP {bank} έκλεισε· τα XP της πήγαν στον ιδιοκτήτη."
+  close-title: "Κλείσιμο της {bank};"
+  close-question: "Να κλείσει η τράπεζα XP {bank}; Τα {amount} της πάνε στον ιδιοκτήτη {player}. Αυτό δεν αναιρείται."
+  none: "<gray>Δεν ανήκεις ακόμα σε καμία τράπεζα XP. Δημιούργησε μία με /economy bank create NAME"
+  list-header: "<gold>Τράπεζες XP ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · ιδιοκτήτης {owner} · {members} μέλη"
+  button-open: "[Άνοιγμα]"
+  button-open-hover: "Κλικ: εμφάνιση αυτής της τράπεζας"
+  button-manage: "[Διαχείριση]"
+  button-manage-hover: "Κλικ: κατάθεση, ανάληψη και διαχείριση μελών σε παράθυρο"
+  info-balance: "<gold>Τράπεζα XP {bank}: {amount}"
+  info-owner: "<gray>Ιδιοκτήτης: {player}"
+  info-members: "<gray>Μέλη: {players}"
+  info-no-members: "κανένα"
+  log-empty: "<gray>Καμία κίνηση ακόμα."
+  log-header: "<gray>Τελευταίες κινήσεις:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "Τράπεζες XP"
+  dialog-intro: "Τα XP μιας τράπεζας μοιράζονται με τα μέλη της, είναι ασφαλή όταν πεθαίνεις και δεν ανήκουν στη μπάρα XP ή στην κατάταξή σου."
+  dialog-none: "<gray>Δεν ανήκεις ακόμα σε τράπεζα XP."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Νέα τράπεζα (3-16 γράμματα, ψηφία, _ ή -)"
+  dialog-create: "Δημιουργία τράπεζας"
+  dialog-bank-title: "Τράπεζα XP {bank}"
+  dialog-yours: "Το δικό σου υπόλοιπο: {amount}"
+  dialog-member: "Όνομα μέλους"
+  dialog-deposit: "Κατάθεση"
+  dialog-withdraw: "Ανάληψη"
+  dialog-add: "Προσθήκη μέλους"
+  dialog-remove: "Αφαίρεση μέλους"
+  dialog-close: "Κλείσιμο τράπεζας"
+  dialog-add-title: "Πρόσθεσε τον/την {player} σε τράπεζα"
+  dialog-add-intro: "Επίλεξε την τράπεζα στην οποία θα μπει ο/η {player}. Τα μέλη μπορούν να καταθέτουν και να αναλαμβάνουν."
+  admin-info: "<gray>Τράπεζες XP: {count} με συνολικά {amount}."
+  error:
+    amount: "Γράψε ένα ακέραιο ποσό XP τουλάχιστον 1 (επίσης 2.5k ή 1m)."
+    unknown: "Αυτή η τράπεζα XP δεν υπάρχει ή δεν είσαι μέλος."
+    not-member: "Μόνο ο ιδιοκτήτης και τα μέλη μπορούν να χρησιμοποιήσουν αυτή την τράπεζα."
+    not-owner: "Μόνο ο ιδιοκτήτης της τράπεζας μπορεί να το κάνει."
+    full: "Η τράπεζα δεν χωράει τόσα XP."
+    insufficient: "Δεν υπάρχουν αρκετά XP γι' αυτό."
+    player-full: "Το υπόλοιπό σου δεν μπορεί να δεχτεί τόσα XP· η τράπεζα τα κρατά."
+    owner-full: "Το υπόλοιπο του ιδιοκτήτη δεν μπορεί να δεχτεί τα XP της τράπεζας· η τράπεζα μένει ανοιχτή."
+    name: "Τα ονόματα τραπεζών χρειάζονται 3-16 γράμματα, ψηφία, _ ή -."
+    taken: "Αυτό το όνομα τράπεζας χρησιμοποιείται ήδη."
+    owned: "Έχεις ήδη {max} τράπεζες."
+    member: "Αυτός ο παίκτης είναι ήδη σε αυτή την τράπεζα (ή δεν είναι μέλος για αφαίρεση)."
+    members: "Μια τράπεζα μπορεί να έχει έως {max} μέλη."
+    account: "Αυτός ο λογαριασμός παίκτη δεν είναι ακόμα γνωστός."
+    invalid: "Αυτό το ποσό δεν είναι έγκυρο."
+    capacity: "Ο διακομιστής έφτασε το όριο τραπεζών."
+    storage: "Οι τράπεζες XP δεν είναι διαθέσιμες αυτή τη στιγμή· δεν μετακινήθηκαν XP. Ένας διαχειριστής πρέπει να ελέγξει το αρχείο καταγραφής."
+    deposit-denied: "Δεν επιτρέπεται να καταθέσεις σε αυτό το ταμείο."
+    spend-denied: "Δεν επιτρέπεται να αναλάβεις από αυτό το ταμείο."
+    single-limit: "Η ανάληψη υπερβαίνει το όριο μεμονωμένης πληρωμής σου."
+    daily-limit: "Η ανάληψη υπερβαίνει το υπόλοιπο ημερήσιο όριό σου."
+fund:
+  digest: "Ο στόχος {title} έλαβε {amount} σε εισφορές."
+  waiting: "Αναμονή πληρωμής"
+  refunding: "Εκκρεμείς επιστροφές"
+  refund-wait: "Ελευθέρωσε {space} XP χώρου στο πορτοφόλι για την επιστροφή σου από το {title}."
+  awaiting: "Αναμονή πληρωμής. Ελευθέρωσε {space} XP χώρου στο πορτοφόλι για το {title}."
+  title: "🎯 Στόχοι δωρεών"
+  close: "Κλείσιμο"
+  intro: "Μαζέψτε XP μαζί: αν επιτευχθεί ο στόχος, τα παίρνει ο ιδιοκτήτης· αν περάσει πρώτα η προθεσμία, όλοι παίρνουν τα XP τους πίσω."
+  none: "<gray>Δεν υπάρχουν ανοιχτοί στόχοι δωρεών."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>από {owner} · {raised}/{target} ({percent} %) · απομένουν {time}"
+  button-create: "＋ Άνοιγμα στόχου"
+  button-donate: "Δωρεά στο #{id} {title}"
+  button-cancel: "Ακύρωση #{id}"
+  button-open: "Άνοιγμα στόχου"
+  button-give: "Δωρεά"
+  create-title: "Νέος στόχος δωρεών"
+  create-intro: "Ένας τίτλος, ένας στόχος (τουλάχιστον {min}) και διάρκεια έως {days} ημέρες."
+  input-title: "Τίτλος"
+  input-target: "Στόχος"
+  input-days: "Ημέρες"
+  donate-title: "Δωρεά: {title}"
+  opened: "<green>✔ Ο στόχος δωρεών σου άνοιξε."
+  donated: "<green>✔ Δώρισες {amount} στο \"{title}\"."
+  donation-received: "<green>Ο/Η {player} δώρισε {amount} στο \"{title}\"."
+  reached: "<gold>🎯 Το \"{title}\" έφτασε τον στόχο του: {amount} είναι στον λογαριασμό σου."
+  reached-inbox: "Ο στόχος δωρεών σου \"{title}\" επιτεύχθηκε: {amount} XP πληρώθηκαν στον λογαριασμό σου."
+  expired: "<gray>Το \"{title}\" έληξε χωρίς να φτάσει τον στόχο· τα {amount} σου επέστρεψαν."
+  expired-inbox: "Ο στόχος δωρεών \"{title}\" έληξε· τα {amount} XP σου επιστράφηκαν."
+  cancelled: "<gray>Το \"{title}\" ακυρώθηκε· τα {amount} σου επέστρεψαν."
+  cancelled-inbox: "Ο στόχος δωρεών \"{title}\" ακυρώθηκε· τα {amount} XP σου επιστράφηκαν."
+  cancel-done: "<green>Το \"{title}\" ακυρώθηκε, όλες οι δωρεές επιστράφηκαν."
+  disabled: "<gray>Οι στόχοι δωρεών είναι απενεργοποιημένοι σε αυτόν τον διακομιστή."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Στόχοι δωρεών: {count}"
+  error:
+    title: "<red>Γράψε έναν τίτλο (έως 48 χαρακτήρες)."
+    target: "<red>Ο στόχος πρέπει να είναι τουλάχιστον {min}."
+    days: "<red>Επίλεξε από 1 έως {days} ημέρες."
+    capacity: "<red>Έχεις ήδη {max} ανοιχτούς στόχους."
+    amount: "<red>Γράψε έναν θετικό ακέραιο."
+    insufficient: "<red>Δεν έχεις τόσα XP."
+    unknown: "<red>Αυτός ο στόχος δεν υπάρχει ή είναι ήδη γεμάτος."
+    closed: "<red>Αυτός ο στόχος έχει λήξει."
+    storage: "<red>Οι στόχοι δωρεών είναι κλειδωμένοι επειδή το αρχείο τους δεν μπόρεσε να διαβαστεί ή να αποθηκευτεί. Ενημέρωσε έναν διαχειριστή."
+term:
+  instalment: "Μερική πληρωμή για την κατάθεση #{id}. Απομένουν: {remaining} XP."
+  title: "🏦 Προθεσμιακές καταθέσεις"
+  close: "Κλείσιμο"
+  intro: "Κλείδωσε XP για σταθερό διάστημα και πάρ' τα πίσω με τόκο όταν λήξει – ακόμα κι όταν είσαι εκτός σύνδεσης. Η πρόωρη ανάληψη επιστρέφει τα XP χωρίς τόκο."
+  offer: "<gray>• {days} ημέρες: <green>+{rate}"
+  none: "<gray>Δεν έχεις προθεσμιακές καταθέσεις."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · λήγει σε {time}"
+  button-new: "＋ Νέα προθεσμιακή κατάθεση"
+  button-early: "Πρόωρη ανάληψη #{id}"
+  button-term: "{days} ημέρες · +{rate}"
+  create-title: "Νέα προθεσμιακή κατάθεση"
+  create-intro: "Πόσα XP θέλεις να κλειδώσεις; Τουλάχιστον {min}. Το υπόλοιπό σου: {balance}. Μετά επίλεξε τη διάρκεια."
+  confirm-title: "Άνοιγμα προθεσμιακής κατάθεσης;"
+  confirm: "Να κλειδωθούν {amount} για {days} ημέρες; Στο τέλος παίρνεις τόκο {interest} ({rate})."
+  opened: "<green>✔ {amount} κλειδώθηκαν για {days} ημέρες."
+  early-title: "Πρόωρη ανάληψη;"
+  early-question: "Να αναληφθεί τώρα η #{id} ({amount}); Χάνεις τον τόκο {interest}."
+  withdrawn: "<green>✔ #{id}: {amount} επέστρεψαν στον λογαριασμό σου."
+  matured: "<green>🏦 Η προθεσμιακή κατάθεση #{id} έληξε: {amount} + τόκος {interest} επέστρεψαν στον λογαριασμό σου."
+  matured-inbox: "Η προθεσμιακή κατάθεση #{id} έληξε: {amount} XP + τόκος {interest} XP πληρώθηκαν στον λογαριασμό σου."
+  payout-blocked: "<red>Η προθεσμιακή κατάθεση #{id} δεν μπόρεσε να πληρωθεί επειδή το υπόλοιπό σου είναι στο μέγιστο. Πληρώνεται μόλις υπάρξει χώρος."
+  disabled: "<gray>Οι προθεσμιακές καταθέσεις είναι απενεργοποιημένες σε αυτόν τον διακομιστή."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Προθεσμιακές καταθέσεις: {count} ({amount})"
+  error:
+    amount: "<red>Γράψε έναν θετικό ακέραιο."
+    minimum: "<red>Μια προθεσμιακή κατάθεση χρειάζεται τουλάχιστον {min}."
+    capacity: "<red>Έχεις ήδη {max} προθεσμιακές καταθέσεις."
+    insufficient: "<red>Δεν έχεις τόσα XP."
+    storage: "<red>Οι προθεσμιακές καταθέσεις είναι κλειδωμένες επειδή το αρχείο τους δεν μπόρεσε να διαβαστεί ή να αποθηκευτεί. Ενημέρωσε έναν διαχειριστή."
+    unknown: "<red>Δεν υπάρχει τέτοια προθεσμιακή κατάθεση."
+    full: "<red>Το υπόλοιπό σου είναι στο μέγιστο· η πληρωμή πρέπει να περιμένει."
+    early: "<red>Η πρόωρη ανάληψη είναι απενεργοποιημένη σε αυτόν τον διακομιστή."
+standing:
+  missed-summary: "Χαμένες πάγιες πληρωμές: {count} ({first} έως {last}). Εντολές σε παύση: {pauses}. Έλεγξέ τες με /economy standing."
+  edit-preview: "Πλήρωσε τον/την {player} {amount} XP από {date}, κάθε {interval}."
+  edit: "Επεξεργασία #{id}"
+  cancel-preview: "Να ακυρωθεί η πληρωμή {amount} XP προς τον/την {player}; Επόμενη προγραμματισμένη ημερομηνία: {date}."
+  disabled: "<red>Οι πάγιες εντολές είναι απενεργοποιημένες σε αυτόν τον διακομιστή."
+  usage: "<yellow>Χρησιμοποίησε /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Διάστημα όπως 12h, 1d ή 1w· runs 0 = μέχρι ακύρωσης."
+  created: "<green>Η πάγια εντολή #{id} αποθηκεύτηκε: {amount} προς τον/την {player} κάθε {interval}. Η πρώτη πληρωμή τρέχει τώρα."
+  paid: "<gray>Πάγια εντολή #{id}: πληρώθηκαν {amount} στον/στην {player}."
+  paid-last: "<gray>Πάγια εντολή #{id}: πληρώθηκαν {amount} στον/στην {player}. Ήταν η τελευταία εκτέλεση· η εντολή ολοκληρώθηκε."
+  received: "<green>Ο/Η {player} σε πλήρωσε {amount} (πάγια εντολή)."
+  failed: "Η πάγια εντολή #{id} προς τον/την {player} δεν μπόρεσε να πληρωθεί: {reason}"
+  failed-paused: "Η πάγια εντολή #{id} προς τον/την {player} απέτυχε ξανά και είναι τώρα σε παύση: {reason}"
+  join-paused: "<yellow>{count} από τις πάγιες εντολές σου μπήκαν σε παύση μετά από αποτυχημένες πληρωμές."
+  confirm-title: "Επιβεβαίωση πάγιας εντολής"
+  confirm: "Να πληρώνονται {amount} στον/στην {player} κάθε {interval} ({runs}); Η πρώτη πληρωμή τρέχει αμέσως, οι επόμενες και όταν είσαι εκτός σύνδεσης. Κάνε παύση ή ακύρωση όποτε θες με /economy standing."
+  runs-unlimited: "μέχρι ακύρωσης"
+  runs-count: "απομένουν {runs} εκτελέσεις"
+  cancelled: "<gray>Η πάγια εντολή #{id} ακυρώθηκε."
+  paused: "<gray>Η πάγια εντολή #{id} μπήκε σε παύση."
+  resumed: "<green>Η πάγια εντολή #{id} συνεχίστηκε."
+  state-paused: "σε παύση"
+  state-active: "ενεργή"
+  state-next: "επόμενη σε {time}"
+  row: "<yellow>#{id}</yellow> → {player}: {amount} κάθε {interval} · {runs} · {state}"
+  last-error: "<red>(η τελευταία εκτέλεση απέτυχε: {reason})"
+  none: "<gray>Δεν έχεις πάγιες εντολές."
+  list-header: "<gold>Οι πάγιες εντολές σου ({count}/{max}):"
+  button-pause: "[Παύση]"
+  button-resume: "[Συνέχεια]"
+  button-cancel: "[Ακύρωση]"
+  button-hover: "Κλικ: αλλαγή αυτής της εντολής"
+  button-list: "[Πάγιες εντολές]"
+  button-list-hover: "Κλικ: εμφάνιση των πάγιων εντολών σου"
+  incoming-header: "<gold>Πληρωμές προς εσένα ({count}):"
+  incoming-row: "<gray>{player}: {amount} κάθε {interval} · {state}"
+  dialog-title: "Πάγιες εντολές"
+  dialog-intro: "Πλήρωσε έναν παίκτη το ίδιο ποσό σε κάθε διάστημα, π.χ. ενοίκιο ή μισθούς. Τρέχει και όταν είσαι εκτός σύνδεσης· ισχύουν τα όρια πληρωμής σου."
+  dialog-incoming: "{count} ενεργές πάγιες εντολές σε πληρώνουν."
+  dialog-new: "Νέα πάγια εντολή"
+  dialog-pause: "Παύση #{id}"
+  dialog-resume: "Συνέχεια #{id}"
+  dialog-cancel: "Ακύρωση #{id}"
+  dialog-create-title: "Νέα πάγια εντολή"
+  dialog-create-intro: "Διάστημα όπως 12h, 1d ή 2w (τουλάχιστον {min}). Εκτελέσεις: 0 = μέχρι να την ακυρώσεις."
+  dialog-interval: "Διάστημα"
+  dialog-runs: "Αριθμός εκτελέσεων (0 = απεριόριστες)"
+  admin-info: "<gray>Πάγιες εντολές: {count}."
+  error:
+    amount: "Γράψε ένα ακέραιο ποσό XP τουλάχιστον 1 (επίσης 2.5k ή 1m)."
+    interval: "Γράψε διάστημα όπως 12h, 1d ή 2w, τουλάχιστον {min} και το πολύ ένα έτος."
+    runs: "Οι εκτελέσεις πρέπει να είναι ακέραιος από 0 (απεριόριστες) έως 1000."
+    capacity: "Μπορείς να έχεις έως {max} πάγιες εντολές."
+    insufficient: "δεν υπάρχουν αρκετά XP"
+    unknown: "Δεν έχεις πάγια εντολή με αυτόν τον αριθμό."
+    account: "ένας λογαριασμός δεν είναι πια γνωστός"
+    permission: "δεν έχεις πια την άδεια"
+    payee-full: "το υπόλοιπο του παραλήπτη είναι γεμάτο· τα XP σου επιστράφηκαν"
+    limit: "υπερβαίνει το προσωπικό όριο πληρωμής σου"
+    review: "απρόσμενο σφάλμα· ένας διαχειριστής πρέπει να ελέγξει το αρχείο καταγραφής"
+    storage: "Οι πάγιες εντολές δεν είναι διαθέσιμες αυτή τη στιγμή· δεν πληρώθηκε τίποτα. Ένας διαχειριστής πρέπει να ελέγξει το αρχείο καταγραφής."
+
+# Εντολές μέσω Vystorm Core: περιγραφή, βοήθεια και συμπλήρωση με Tab ανά παίκτη. Τα "aliases" ακριβώς κάτω από μια εντολή είναι
+# επιπλέον ριζικές εντολές (για όλο τον διακομιστή, ο διαχειριστής επιλέγει τις γλώσσες: Core config commands.localized-aliases)· τα "name" και
+# "aliases" μιας υποεντολής γίνονται δεκτά σε κάθε γλώσσα, τα αγγλικά δουλεύουν πάντα.
+away:
+  summary: "<green>Όσο έλειπες, έλαβες <yellow>{amount}</yellow> σε {count} πληρωμές από {players}."
+  summary-one: "<green>Όσο έλειπες, ο/η {players} σε πλήρωσε <yellow>{amount}</yellow>."
+
+commands:
+  money:
+    description: "Εμφάνιση του υπολοίπου XP σου (ή άλλου παίκτη)"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "Πλήρωσε έναν παίκτη με πόντους XP"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "Κατάταξη XP όλων των λογαριασμών"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "Λογαριασμός XP, πληρωμές, τράπεζες, πάγιες εντολές και διαχείριση"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Άνοιγμα του παραθύρου λογαριασμού σου"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Εμφάνιση του υπολοίπου σου ή άλλου παίκτη"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "Άνοιγμα του λογαριασμού σου στην ιστοσελίδα"
+      goal:
+        name: goal
+        aliases: []
+        description: "Εμφάνιση του στόχου αποταμίευσής σου"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Εμφάνιση του στόχου αποταμίευσής σου"
+          set:
+            name: set
+            aliases: []
+            description: "Ορισμός στόχου αποταμίευσης"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Αφαίρεση του στόχου αποταμίευσής σου"
+          notify:
+            name: notify
+            aliases: []
+            description: "Ειδοποίηση όταν επιτευχθεί ο στόχος, ενεργή ή ανενεργή"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Απόκρυψη του υπολοίπου σου από άλλους παίκτες (on) ή εμφάνιση (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Σύνοψη των κινήσεών σου που κρατιούνται ανά περίοδο και αιτία"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Εμφάνιση ιδιωτικής σύνοψης στο chat των κινήσεών σου που κρατιούνται"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Εξαγωγή προσωπικής κατάστασης με σύνολα και κινήσεις"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Οι τελευταίες κινήσεις σου"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "Εξαγωγή των κινήσεών σου σε αρχείο"
+      pay:
+        name: pay
+        aliases: []
+        description: "Πλήρωσε έναν παίκτη με πόντους XP"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Οι αγαπημένοι σου παραλήπτες"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Λίστα των αγαπημένων σου παραληπτών"
+          add:
+            name: add
+            aliases: []
+            description: "Προσθήκη αγαπημένου παραλήπτη"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Αφαίρεση αγαπημένου παραλήπτη"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "Πληρωμή αγαπημένου παραλήπτη"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "Ζήτα πληρωμή από έναν παίκτη"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "Τα ανοιχτά αιτήματα πληρωμής σου"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Λίστα των ανοιχτών αιτημάτων πληρωμής σου"
+          accept:
+            name: accept
+            aliases: []
+            description: "Πληρωμή ενός αιτήματος"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Απόρριψη ενός αιτήματος"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Ακύρωση του δικού σου ανοιχτού αιτήματος πληρωμής"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Μοίρασε ένα ποσό σε πολλούς παίκτες ως αιτήματα πληρωμής"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Αποκλεισμός ή άρση αποκλεισμού αιτημάτων πληρωμής από έναν παίκτη"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Εμφάνιση ή ορισμός των προσωπικών ορίων πληρωμής σου"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Γράψε επιταγές XP από το υπόλοιπό σου"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Κοινές τράπεζες XP"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Λίστα των τραπεζών σου"
+          info:
+            name: info
+            aliases: []
+            description: "Υπόλοιπο, μέλη και κινήσεις μιας τράπεζας"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "Δημιουργία τράπεζας"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Κατάθεση XP σε τράπεζα"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Ανάληψη XP από τράπεζα"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "Προσθήκη μέλους"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Αφαίρεση μέλους"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "Κλείσιμο τράπεζας (το υπόλοιπο πάει στον ιδιοκτήτη)"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Δικαιώματα ταμείου"
+          history:
+            name: "history"
+            aliases: []
+            description: "Ιστορικό ελέγχου"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Στόχοι δωρεών"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Όλοι οι ανοιχτοί στόχοι δωρεών"
+          create:
+            name: "create"
+            aliases: []
+            description: "Άνοιγμα στόχου δωρεών"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Ακύρωση του στόχου σου· οι δωρητές παίρνουν τα XP τους πίσω"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Προθεσμιακές καταθέσεις"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Λίστα των προθεσμιακών καταθέσεών σου"
+          open:
+            name: "open"
+            aliases: []
+            description: "Κλείδωμα XP για διάστημα με τόκο"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Πρόωρη ανάληψη προθεσμιακής κατάθεσης"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Πάγιες εντολές"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Λίστα των πάγιων εντολών σου"
+          add:
+            name: add
+            aliases: []
+            description: "Πλήρωσε έναν παίκτη σταθερό ποσό σε κάθε διάστημα"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Παύση πάγιας εντολής"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Συνέχεια πάγιας εντολής"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Ακύρωση πάγιας εντολής"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "Κατάταξη XP"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Διαχείριση οικονομίας"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "Εισαγωγή υπολοίπων από EssentialsX ή CMI"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Δώσε XP σε έναν παίκτη"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "Πάρε XP από έναν παίκτη"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "Όρισε το υπόλοιπο ενός παίκτη"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "Προεπισκόπηση αποθηκευμένων πορτοφολιών και επαλήθευση αντιγράφων μετάβασης"
+          review:
+            name: review
+            aliases: []
+            description: "Έλεγχος διακοπέντων αιτημάτων"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "Οι τελευταίες κινήσεις ενός παίκτη"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "Λογαριασμοί, αποθήκευση, επιταγές, τράπεζες και πάγιες εντολές"
+          reload:
+            name: reload
+            aliases: []
+            description: "Επαναφόρτωση αρχείων ρυθμίσεων και γλώσσας"
+
+statement:
+  earliest: "Η παλαιότερη κίνηση που κρατιέται είναι {date}."
+  title: "Κατάσταση XP"
+  close: "Κλείσιμο"
+  scope: "Μόνο οικονομικές κινήσεις που κρατιούνται: το ημερολόγιο κρατά {max} εγγραφές για όλον τον διακομιστή. Παλαιότερες εγγραφές και αλλαγές vanilla XP λείπουν· μη αποθηκευμένες εγγραφές μπορεί να χαθούν σε κατάρρευση. Αυτά τα σύνολα δεν είναι το υπόλοιπό σου ούτε πλήρης κατάσταση λογαριασμού."
+  period: "Κινητή περίοδος (UTC): {from} έως {until}"
+  total: "{count} κινήσεις: εισερχόμενα {incoming} XP, εξερχόμενα {outgoing} XP, καθαρά {net} XP"
+  row: "{cause}: {count} κινήσεις, +{incoming} / -{outgoing} XP, καθαρά {net} XP"
+  empty: "Δεν υπάρχουν κινήσεις που να κρατιούνται σε αυτή την περίοδο."
+  days: "Τελευταίες {days} ημέρες"
+  export: "Εξαγωγή αυτού του στιγμιοτύπου"
+  back: "Πίσω στον λογαριασμό"
+  exported: "Το στιγμιότυπο αποθηκεύτηκε στο exports/{file}. Ζήτα το αρχείο από διαχειριστή."
+  usage: "Χρησιμοποίησε /economy statement [1|7|30], /economy statement summary [1|7|30] ή /economy statement export [1|7|30]. Προεπιλογή: 7 ημέρες."
+  summary-scope: "Τελευταίες {days} ημέρες: μόνο οικονομικές κινήσεις που κρατιούνται (ημερολόγιο διακομιστή: {max} εγγραφές). Παλαιότερες κινήσεις και αλλαγές vanilla XP μπορεί να λείπουν· αυτό δεν είναι το υπόλοιπό σου."
+
+treasury:
+  allowance: "Κατάθεση: {deposit}. Ανάληψη: {withdraw}. Έως {single} XP ανά ανάληψη, απομένουν {remaining} XP μέχρι τις 00:00 UTC."
+  title: "Δικαιώματα ταμείου"
+  intro: "Όρισε ανεξάρτητα δικαιώματα κατάθεσης και ανάληψης για τα υπάρχοντα μέλη της τράπεζας. Τα ημερήσια όρια μηδενίζονται τα μεσάνυχτα UTC· οι ιδιοκτήτες και οι διαχειριστές διατηρούν πλήρη πρόσβαση."
+  single: "Μέγιστο ανά ανάληψη (XP)"
+  daily: "Μέγιστο ανά ημέρα UTC (XP)"
+  save: "Αποθήκευση πολιτικής μέλους"
+  saved: "Η πολιτική αποθηκεύτηκε για τον/την {player} στην {bank}."
+  usage: "/economy bank policy BANK ΠΑΙΚΤΗΣ on/off on/off ΜΕΜΟΝΩΜΕΝΗ ΗΜΕΡΗΣΙΑ; /economy bank history BANK [ΣΕΛΙΔΑ]"
+  history-button: "Ιστορικό ελέγχου"
+  history: "{bank}: σελίδα ελέγχου {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP· υπόλοιπο {balance}"
+  policy-change: "Αλλαγή πολιτικής"
+  policy-detail: "{player}: κατάθεση {deposit}, ανάληψη {withdraw}· μεμονωμένη {single}, ημερήσια {daily}"
+  "yes": "ναι"
+  "no": "όχι"
+  deposit-denied: "Δεν επιτρέπεται να καταθέσεις σε αυτό το ταμείο."
+  spend-denied: "Δεν επιτρέπεται να αναλάβεις από αυτό το ταμείο."
+  single-limit: "Η ανάληψη υπερβαίνει το όριο μεμονωμένης πληρωμής σου."
+  daily-limit: "Η ανάληψη υπερβαίνει το υπόλοιπο ημερήσιο όριό σου."
+feature-off: "<red>Αυτή η λειτουργία είναι απενεργοποιημένη σε αυτόν τον διακομιστή."
+feature-needs: "<red>Αυτό απαιτεί το «{name}» ({switch}), που είναι απενεργοποιημένο σε αυτόν τον διακομιστή."
+switch-names:
+  bank-deposits: "Καταθέσεις τράπεζας και νέες τράπεζες"
+  online-rewards: "Online μπόνους"
+  reward-notifications: "Ειδοποιήσεις μπόνους"
+  reward-status: "Κατάσταση μπόνους στο /money"
+  afk-pause: "Παύση AFK"
+  payments: "Πληρωμές"
+  requests: "Αιτήματα πληρωμής"
+  limits: "Προσωπικά όρια"
+  history: "Ιστορικό κινήσεων"
+  privacy: "Απόρρητο υπολοίπου"
+  statements: "Καταστάσεις λογαριασμού"
+  savings-goal: "Στόχος αποταμίευσης"
+  cheques: "Επιταγές XP"
+  banks: "Τράπεζες XP"
+  standing-orders: "Πάγιες εντολές"
+  term-deposits: "Προθεσμιακές καταθέσεις"
+  funds: "Στόχοι δωρεών"
+  leaderboard: "Κατάταξη"
+  rankings: "Κατατάξεις"
+  account-menu: "Μενού λογαριασμού"
+  away-summary: "Σύνοψη απουσίας"
+  player-menu: "Καταχωρίσεις μενού παίκτη"
+  web: "Ιστοσελίδα"
+  tutorial: "Οδηγός"
+switches:
+  bank-deposits: "Απενεργοποίησε για λειτουργία μόνο ανάληψης. Έλεγξε τα εκκρεμή XP με /economy admin info."
+  online-rewards: "Online μπόνους: XP για χρόνο σε σύνδεση"
+  reward-notifications: "Ένα μήνυμα για κάθε πληρωμή online μπόνους"
+  reward-status: "Κατάσταση online μπόνους στο /money"
+  afk-pause: "Το online μπόνους σταματά για αδρανείς παίκτες"
+  payments: "Πληρωμές παικτών: /pay, αγαπημένοι και φόρμα πληρωμής"
+  requests: "Αιτήματα πληρωμής και μοίρασμα λογαριασμού"
+  limits: "Προσωπικά όρια ανά πληρωμή και ανά ημέρα"
+  history: "Δικό σου ιστορικό κινήσεων με εξαγωγή"
+  privacy: "Οι παίκτες μπορούν να κρύβουν το υπόλοιπό τους"
+  statements: "Καταστάσεις λογαριασμού για 1, 7 ή 30 ημέρες"
+  savings-goal: "Προσωπικός στόχος αποταμίευσης με πρόοδο"
+  cheques: "Νέες επιταγές XP (οι υπάρχουσες εξαργυρώνονται ακόμα)"
+  banks: "Κοινές τράπεζες XP"
+  standing-orders: "Πάγιες εντολές που πληρώνουν σε σταθερά διαστήματα"
+  term-deposits: "Προθεσμιακές καταθέσεις με τόκο"
+  funds: "Στόχοι δωρεών με επιστροφή"
+  leaderboard: "Κατάταξη (/baltop)"
+  rankings: "Κατάταξη xpvault:balance για πίνακες και μεταβλητές (χρειάζεται Vystorm Core 0.67.0)"
+  account-menu: "Μενού λογαριασμού (/economy, κύριο μενού)"
+  away-summary: "Σύνοψη πληρωμών που ελήφθησαν εκτός σύνδεσης"
+  player-menu: "Καταχωρίσεις στο μενού παίκτη"
+  web: "Ιστοσελίδα λογαριασμού XP"
+  tutorial: "Οδηγός στο κύριο μενού"
+placeholder:
+  balance: "Υπόλοιπο XP του παίκτη (αριθμός)"
+  balance_formatted: "Υπόλοιπο XP με διαχωριστικά και όνομα νομίσματος"
+  level: "Το επίπεδο που φτάνει το υπόλοιπο"
+  rank: "Θέση στην κατάταξη, κενό αν δεν υπάρχει στη λίστα"
+  top: "Όνομα ή υπόλοιπο σε μια θέση κατάταξης"
+  bank_total: "XP στις τράπεζες του παίκτη"
+  banks_count: "Τράπεζες στις οποίες ανήκει ο παίκτης"
+  goal_percent: "Πρόοδος στόχου αποταμίευσης σε ποσοστό, κενό χωρίς στόχο"
+  reward_streak: "Σειρά online μπόνους"
+  reward_next_xp: "XP του επόμενου online μπόνους"
+  reward_remaining: "Δευτερόλεπτα μέχρι το επόμενο online μπόνους"
+  accounts: "Αριθμός λογαριασμών"
+config-error: "<red>Το config.yml δεν φορτώθηκε: σφάλμα YAML στο {problem}. Το αρχείο έμεινε αμετάβλητο και οι τελευταίες καλές ρυθμίσεις παραμένουν ενεργές."
+rankings:
+  balance:
+    label: "Πλουσιότεροι παίκτες"
+    description: "Υπόλοιπο XP· οι παίκτες που έκρυψαν το υπόλοιπό τους δεν εμφανίζονται"
+
+qol:
+  settings: "Ρυθμίσεις πληρωμής"
+  cheques: "Έκδοση επιταγών"
+  each: "XP ανά επιταγή"
+  count: "Αριθμός επιταγών"
+  preview: "Προεπισκόπηση"
+  cheque-preview: "{count} × {amount} XP. Να χρεωθούν {total} XP;"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Μοίρασμα λογαριασμού"
+  total: "Σύνολο λογαριασμού (XP)"
+  players: "Επιλογή πληρωτών"
+  remaining: "Απομένουν σήμερα: {amount}"
+  block-name: "Όνομα παίκτη"
+  search: "Αναζήτηση μπλοκαρισμένων παικτών"
+  block: "Αποκλεισμός παίκτη"
+  unblock: "Άρση αποκλεισμού του/της {player}"
+  refund: "Να ακυρωθεί το «{title}» και να επιστραφούν {amount} σε {count} δωρητές;"
+  keep: "Διατήρηση στόχου"
+  cancel: "Επιβεβαίωση ακύρωσης"
+  single: "Μέγιστο ανά πληρωμή (XP)"
+  save-limits: "Αποθήκευση ορίων"
+  payer-names: "Πληρωτές (ονόματα χωρισμένα με κόμμα)"

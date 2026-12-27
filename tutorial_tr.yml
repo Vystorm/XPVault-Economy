@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'Para olarak XP'
+    text: |
+      Cüzdan XP'si deneyim çubuğunu takip eder. Ölmek cüzdan XP'sine mal olabilir. Bankalar varsa /economy bank deposit Savings 100, 100 XP'yi Savings adlı bankana taşır; ölüm oraya dokunamaz.
+
+      1. XP'yi her zamanki gibi topla veya kaybet.
+      2. Hesabını Vystorm menüsünde aç: /vmenu → Ekonomi → XP Hesabı (veya /economy). Sohbette: /money, /bal veya /economy balance.
+      3. İlk kez katıldığında, zaten sahip olduğun gerçek XP hesabına aktarılır.
+      4. Varsayılan sınır 2.000.000.000 XP puanıdır; sunucu yapılandırması para birimi adını ve sınırı değiştirebilir.
+  - title: 'Senin ve başkalarının bakiyesi'
+    text: |
+      1. Bakiyeni görmek için /money veya /bal yaz.
+      2. Alternatif olarak: /economy balance.
+      3. Bilinen başka bir oyuncu hesabı için: /money <player> veya /economy balance <player>.
+      4. Başka hesaplara bakmak xpeconomy.balance.others gerektirir. O olmadan yalnızca kendi bakiyeni görürsün.
+  - title: 'XP ile oyunculara ödeme'
+    permission: xpeconomy.pay
+    text: |
+      Ödemeler, bilinen oyuncu hesapları arasında gerçek XP puanlarını hemen taşır.
+
+      1. /vmenu → Ekonomi → XP Hesabı'nı aç ve "XP gönder"i seç.
+      2. Oyuncuyu ve tutarı gir, "Devam"a tıkla ve ödemeyi onayla.
+      3. Komutla: /pay <player> <XP points> (örn. /pay Alex 250) veya /economy pay.
+      4. Tutar pozitif bir tam sayı olmalı. Kendine ödeme yapamazsın. Alıcının zaten bilinen bir hesabı olmalı; bir şey başarısız olursa kısmi ödeme tutulmaz.
+  - title: 'Çevrimiçi bonus'
+    text: |
+      Varsayılan olarak çevrimiçi bonus, çevrimiçi geçirilen her tam dakikadan sonra XP öder. İlk ödeme 2 XP'dir; tamamlanan her dakika sonraki ödemeyi %2 artırır.
+
+      1. 60 saniye çevrimiçi kal.
+      2. Varsayılan olarak ödeme eylem çubuğunda gösterilir.
+      3. Vystorm menüsündeki XP hesabı ve /money serini, sonraki ödemeyi ve kalan süreyi gösterir.
+      4. 30 dakika içinde geri dönersen seri, başlamış dakika ve kesirli XP korunur. Bu varsayılanlar sunucuda değiştirilebilir; bonus devre dışı da olabilir.
+  - title: 'XP sıralaması'
+    permission: xpeconomy.top
+    text: |
+      Sıralama, en çok XP puanına sahip hesapları gösterir: sıra, ad, bakiye ve seviye.
+
+      1. /baltop yaz (ayrıca /moneytop, /xptop veya /economy top).
+      2. /baltop <page> ile veya [İleri »] ve [« Geri] düğmeleriyle gez.
+      3. Sayfada değilsen "Sıran" konumunu gösterir. XP hesabında "Sıralama" aynı listeyi pencere olarak açar.
+      4. Çevrimiçi oyuncular güncel XP'leriyle sayılır. Liste kısa süre (varsayılan 30 saniye) önbellekte tutulur, bu yüzden biraz geriden gelebilir.
+  - title: 'Ekonomi yönetimi'
+    permission: xpeconomy.admin
+    text: |
+      Yöneticiler bilinen hesapları /economy admin ile yönetir.
+
+      1. /economy admin info hesap sayısını ve kullanılan depolamayı gösterir. Başlangıç bakiyesini, para birimini, çevrimiçi bonusu ve sıralamayı /vsettings → Sunucu → XP ekonomisi altında ayarla; /economy admin reload config.yml ve dil dosyalarını yeniden yükler.
+      2. /economy admin give <player> <XP points> XP ekler.
+      3. /economy admin take <player> <XP points> XP çıkarır.
+      4. /economy admin set <player> <XP points> bakiyeyi ayarlar. Tutarlar negatif olmayan tam sayılardır ve hesap sınırını aşamaz.

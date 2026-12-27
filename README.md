@@ -2,7 +2,7 @@
 
 XPVaultEconomy turns Minecraft experience into your server's money. One XP point is one coin. When a shop plugin charges 500 through Vault, those 500 points come straight off the player's experience bar, and paying someone moves real XP from one bar to the other. Players also earn a small bonus for staying online.
 
-Player guide: in game under `/vmenu tutorials` (English, German, French, Italian, Brazilian Portuguese, Russian and Simplified Chinese), or [TUTORIAL.md](TUTORIAL.md) (German).
+Player guide: in game under `/vmenu tutorials` (English, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Simplified Chinese, Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek), or [TUTORIAL.md](TUTORIAL.md) (German).
 
 ## Features
 

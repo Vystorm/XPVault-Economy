@@ -1,0 +1,1165 @@
+# XPVaultEconomy – Türkçe metinler (MiniMessage biçimi, yer tutucular {süslü parantez} içinde).
+# Dil eklemek için bu dosyayı <code>.yml olarak kopyala (örn. fr.yml). Eksik anahtarlar İngilizceye döner.
+# Düzenledikten sonra /economy admin reload (veya /vadmin language reload) çalıştır.
+area-flag:
+  online-rewards: "Çevrimiçi ödüller"
+  online-rewards-desc: "Bu bayrağı reddetmek, bu bölgede çevrimiçi XP ödüllerini duraklatır."
+  cheques: "Çek bozdurma"
+  cheques-desc: "Bu bayrağı reddetmek, oyuncuların bu bölgede XP çeklerini bozdurmasını engeller."
+currency:
+  singular: "XP puanı"
+  plural: "XP puanı"
+common:
+  no-permission: "<red>Bunu yapmak için iznin yok."
+  unknown-account: "Bu oyuncu hesabı henüz bilinmiyor."
+  players-only: "<red>Bu komut yalnızca oyuncular tarafından kullanılabilir."
+  usage: "<gray>Kullanım: <yellow>{usage}"
+goal:
+  usage: "<yellow>/economy goal [show|set <XP> [etiket]|clear|notify <on|off>] kullan."
+  default-label: "Birikim hedefi"
+  none: "<gray>Birikim hedefi ayarlanmamış. /economy goal set <XP> [etiket] kullan."
+  progress: "<gold>{label}: {current} / {target} (%{percent}) · bildirim {notify}"
+  set: "<green>Birikim hedefi {label}, {target} olarak ayarlandı. Bu, XP'yi ayırmaz."
+  cleared: "<gray>Birikim hedefi temizlendi."
+  bad-target: "<red>1 ile {max} arasında tam sayı bir XP hedefi seç."
+  notify-usage: "<yellow>/economy goal notify <on|off> kullan."
+  notify-on: "<green>Hedef bildirimi açıldı. Hedef zaten ulaşıldıysa şimdi bildirim alırsın."
+  notify-off: "<gray>Hedef bildirimi kapatıldı."
+  notify-on-short: "açık"
+  notify-off-short: "kapalı"
+  reached: "<green>Birikim hedefine ulaşıldı: {label} ({target})."
+favorite:
+  usage: "<yellow>/economy favorite [list|add <player>|remove <player>|pay <player> <XP>] kullan. En fazla 20 alıcı."
+  empty: "<gray>Kayıtlı alıcın yok. /economy favorite add <player> ile ekle."
+  header: "<gold>Kayıtlı alıcılar:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>{name} alıcı olarak kaydedildi. Hesap panelinde veya transfer penceresinde seç; ödeme yine onay gerektirir."
+  removed: "<gray>{name}, kayıtlı alıcılardan çıkarıldı."
+  limit: "<red>En fazla {limit} alıcı kaydedebilirsin."
+  not-saved: "<gray>{name} kayıtlı bir alıcı değil."
+  choose: "{name} kişisine öde"
+  choose-hover: "Bu alıcıyı forma doldurmak için tıkla; henüz XP gönderilmez."
+button:
+  account: "Hesap"
+  account-hover: "Tıkla: XP hesabını aç"
+  pay: "Öde"
+  pay-hover: "Tıkla: /pay [oyuncu [XP puanı]] hazırla"
+  pay-usage-hover: "Tıkla: komutu hazırla"
+  fix: "Düzelt"
+  fix-hover: "Tıkla: komutu yeniden hazırla"
+  reply: "Yanıtla"
+  reply-hover: "Tıkla: {player} kişisine XP öde"
+  admin-edit: "Bakiyeyi düzenle"
+  admin-edit-hover: "Tıkla: /economy admin <give|take|set> hazırla"
+  web: "Web"
+  web-hover: "Tıkla: XP hesabını tarayıcıda aç (Vystorm istemcisiyle bindirmede)"
+balance:
+  console-usage: "<red>Konsol: /economy balance <player>"
+  line: "<gold>{player} kişisinin {amount} tutarı var."
+reward:
+  preview: "Boş cüzdanla ve kesintisiz ödüllerle başlarken: bir saat sonra {hour}, sekiz saat sonra {eight}."
+  status-full: "Cüzdan dolu. Bonusa devam etmek için XP harca."
+  status-area: "Bonus bu bölgede duraklatıldı."
+  status-afk: "Çevrimiçi bonus hareketsizlik nedeniyle duraklatıldı. {streak} serisi korunur; hareket birikimi sürdürür."
+  notification: "<green>Çevrimiçi bonus: +{xp} XP | Seri: {streak} | Sonraki ödeme: {next_xp} XP"
+  status-disabled: "<gray>Çevrimiçi bonus: bu sunucuda devre dışı."
+  status-none: "<gray>Çevrimiçi bonus: etkin seri yok."
+  status-active: "<green>Çevrimiçi bonus: seri {streak}, sonraki ödeme {next_xp} XP, {seconds} sn sonra."
+  status-paused: "<yellow>Çevrimiçi bonus duraklatıldı: seri {streak}, korumak için {minutes} dk içinde geri gel."
+top:
+  bad-page: "<red>Sayfa pozitif bir tam sayı olmalı: /baltop [sayfa]"
+  unavailable: "<red>Sıralama şu anda kullanılamıyor."
+  empty: "<gray>XP sıralaması henüz boş."
+  header: "<gold>XP sıralaması – sayfa {page}/{pages} ({total} hesap{age})"
+  header-age: ", {seconds} sn önceki duruma göre"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (seviye {level})"
+  own: "<aqua>Sıran: </aqua>{line}"
+  previous: "« Geri"
+  next: "İleri »"
+  page-hover: "Tıkla: sayfa {page}"
+  dialog-title: "XP sıralaması – sayfa {page}/{pages}"
+pay:
+  usage: "<red>Kullanım: /pay [oyuncu [XP puanı]] "
+  self: "Kendine XP ödeyemezsin."
+  bad-amount: "Tutar pozitif bir tam sayı olmalı (örn. 500, 2.5k veya 1m)."
+  sent: "<green>{player} kişisine {amount} ödendi."
+  received: "<green>{player} sana {amount} ödedi."
+  reverted: "{error}. Ödeme geri alındı."
+error:
+  negative-amount: "Negatif tutar"
+  insufficient: "Yeterli {currency} yok"
+  maximum-exceeded: "Azami XP bakiyesi aşıldı"
+  out-of-range: "Tutar izin verilen aralığın dışında"
+admin:
+  import-usage: "Kullanım: /economy admin import essentials|cmi [1 para başına XP] [confirm]. EssentialsX (plugins/Essentials/userdata) veya CMI (plugins/CMI/cmi.sqlite.db) bakiyelerini okur ve XP olarak ekler; dosyaları değişmeden kalır."
+  import-preview: "{source} kaynağından içe aktarma: {accounts} oyuncu, 1 para başına {rate} XP ile toplam {xp} ({skipped} atlandı: boş veya daha önce aktarıldı). Henüz bir şey değişmedi. İçe aktarmak için: {command}"
+  import-done: "{source} kaynağından içe aktarıldı: {accounts} oyuncu için {xp}. {capped} hesap azami bakiyeye ulaştı ve daha az aldı. Her oyuncu {source} kaynağından yalnızca bir kez aktarılır."
+  import-none: "{source} kaynağından aktarılacak bir şey yok ({skipped} atlandı: boş veya daha önce aktarıldı)."
+  import-failed: "{source} okunamadı: {reason}. Eklentinin veri klasörü orada mı?"
+  migration-failed: "Cüzdan yedeği doğrulanamadı. Sunucu günlüğünü kontrol et."
+  migration-preview: "Kayıtlı cüzdanlar: {accounts}, toplam {xp} XP. Doğrulanmış yedek: migration-backups/{backup}."
+  migration-empty: "Kayıtlı yerel cüzdan dosyası bulunamadı."
+  reloaded: "<green>XPVaultEconomy ayarları yeniden yüklendi (depolama ve bakiye sınırı için yeniden başlatma gerekir)."
+  info: "<gold>XPVaultEconomy: {accounts} hesap, depolama {storage}."
+  unknown-player: "<red>Bu oyuncu sunucu tarafından henüz bilinmiyor."
+  bad-amount: "<red>Tutar negatif olmayan bir tam sayı olmalı (örn. 500, 2.5k veya 1m)."
+  new-balance: "<green>{player} kişisinin yeni bakiyesi: {amount}."
+  history-usage: "<yellow>Kullan: /economy admin history oyuncu [sayı 1-50]"
+  history-empty: "<gray>{player} için kayıtlı işlem yok."
+  history-header: "<gold>{player} kişisinin son {count} işlemi (en yeni önce):"
+  history-row: "<gray>{time} · {cause} ({other}): {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Ekonomi durumu"
+    balance: "Oyuncu bakiyesi"
+    top: "Sıralama"
+    give: "XP ver"
+    take: "XP al"
+    set: "Bakiyeyi ayarla"
+    reload: "Ayarları yeniden yükle"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (tablo {table})"
+  loading: "<yellow>XP hesapları hâlâ veritabanından yükleniyor, birazdan tekrar dene."
+vault:
+  bank-storage: "XP bankası depolaması kullanılamıyor"
+  bank-unknown: "Bilinmeyen XP bankası"
+  bank-name: "Banka adları 3-16 harf, rakam, _ veya - içermeli ve kullanılmamış olmalı"
+  bank-not-empty: "Bankada hâlâ XP var; önce boşalt"
+  bank-amount: "XP tutarları negatif olmayan tam sayılar olmalı"
+  bank-insufficient: "Bankada yeterli XP yok"
+  bank-full: "Banka bakiye sınırını aşardı"
+  bank-not-owner: "Bu bankanın sahibi değilsin"
+  bank-not-member: "Bu bankanın üyesi değilsin"
+  invalid-amount: "XP tutarları negatif olmayan tam sayılar olmalı"
+  invalid-amount-value: "XP tutarları negatif olmayan tam sayılar olmalı (girilen: {amount})"
+  unknown-account: "Oyuncu hesabı bilinmiyor"
+  no-banks: "Banka hesapları desteklenmiyor"
+  unsupported-currency: "Desteklenen para birimi: xp"
+menu:
+  title: "XP Hesabı"
+  description: "Bakiye, ödemeler ve çevrimiçi bonus"
+account:
+  fund: "Bağış hedefleri"
+  fund-hover: "Bir hedef için birlikte XP topla"
+  term: "Vadeli mevduat"
+  term-hover: "XP'yi bir süre kilitle ve faiziyle geri al"
+  banks: "XP bankaları"
+  banks-hover: "Diğer oyuncularla ortak, ölüme karşı güvenli XP havuzları"
+  standing: "Düzenli ödemeler"
+  standing-hover: "Bir oyuncuya her gün, hafta veya saat otomatik öde"
+  balance: "<gold>Bakiye: {amount}"
+  info: "<gray>1 para birimi, 1 gerçek XP puanıdır. Sınır: {limit}."
+  transfer: "XP gönder"
+  transfer-hover: "Bir oyuncuya XP öde"
+  leaderboard: "Sıralama"
+  leaderboard-hover: "Tüm hesapların XP sıralaması"
+  request: "XP iste"
+  request-hover: "Bir oyuncudan XP iste; bir şey taşınmadan önce onaylar"
+  refresh: "Yenile"
+  web: "Web'de aç"
+  web-hover: "XP hesabın, ödemelerin ve sıralama tarayıcıda veya oyun içi bindirmede"
+transfer:
+  title: "XP gönder"
+  intro: "Bakiyen: {amount}. Bir sonraki adımda onaylarsın."
+  target: "Oyuncu"
+  amount: "Tutar ({currency})"
+  continue: "Devam"
+  confirm-title: "Ödemeyi onayla"
+  confirm-question: "<gold>{player} kişisine {amount} gönderilsin mi?"
+  confirm-note: "<gray>XP hemen deneyim çubuğundan alınır."
+  level-preview: "Seviye {current_level} → {projected_level} · Bakiye {current_balance} → {projected_balance}"
+  preview: "{player} kişisine {amount} tutarını gözden geçir: seviye {current_level} ({current_progress}/{current_need} XP) → seviye {projected_level} ({projected_progress}/{projected_need} XP). Göndermek için sonraki ekranda onayla."
+  preview-expired: "<red>Ödeme önizlemesinin süresi doldu. Baştan başla."
+  preview-changed: "<yellow>Ödeme ayrıntıları değişti. Onaylamadan önce güncel önizlemeyi gözden geçir."
+  confirm: "Onayla"
+  done: "<green>{player} kişisine {amount} ödendi."
+settings:
+  first-join-grant-description: "Bir oyuncu ilk kez katıldığında içe aktarılan deneyime bir kez eklenen XP."
+  first-join-grant: "İlk giriş hediyesi"
+  cheque-server-description: "Çeklere basılan sunucu adı. Boşsa MOTD kullanılır."
+  cheque-server: "Düzenleyen sunucu"
+  banks-enabled: "XP bankaları"
+  banks-enabled-description: "Ortak XP bankaları (/economy bank); içindeki XP ölüme karşı güvenlidir ve /baltop'ta yer almaz"
+  banks-max: "Oyuncu başına banka"
+  banks-max-description: "Bir oyuncunun sahip olabileceği banka sayısı"
+  banks-members: "Banka başına üye"
+  banks-members-description: "Sahibi dışındaki üyeler; para yatırıp çekebilirler"
+  banks-vault-api: "Vault banka API'si"
+  banks-vault-api-description: "Diğer eklentilerin XP bankalarını Vault üzerinden kullanmasına izin ver (oluştur, yatır, çek)"
+  standing-enabled: "Düzenli ödemeler"
+  standing-enabled-description: "Oyunculara yinelenen ödemeler (/economy standing)"
+  standing-max: "Oyuncu başına düzenli ödeme"
+  standing-max-description: "Bir oyuncunun sahip olabileceği talimat sayısı"
+  standing-interval: "En kısa aralık (dakika)"
+  standing-interval-description: "Talimatlar bundan daha sık çalışamaz"
+  standing-pause: "Hatalardan sonra duraklat"
+  standing-pause-description: "Üst üste bu kadar başarısız çalışmadan sonra talimatı duraklat (0 = asla)"
+  away-summary: "Yokluk özeti"
+  away-summary-description: "Katılırken çevrimdışıyken alınan ödemeleri (/pay ve düzenli ödemeler) tek satırda göster"
+  afk: "AFK duraklatma, saniye sonra (0 = kapalı)"
+  afk-description: "Yeniden bağlanma süresinden bağımsız; geniş bir zaman aşımıyla veya 0 ile sakin oynamaya izin ver."
+  section: "XP ekonomisi"
+  section-description: "Başlangıç bakiyesi, para birimi, çevrimiçi bonus ve sıralama. Depolama ve bakiye sınırı yalnızca config.yml'de (yeniden başlatma)."
+  starting-balance: "Başlangıç bakiyesi"
+  starting-balance-description: "Oyuncunun ilk katılımından önce oluşturulan hesaplar için XP (oyuncunun gerçek XP'si katıldığında eklenir)"
+  currency-singular: "Para birimi (tekil)"
+  currency-singular-description: "Tam 1 puanın adı, örn. XP puanı (boş = dil dosyasındaki metin)"
+  currency-plural: "Para birimi (çoğul)"
+  currency-plural-description: "Birkaç puanın adı, örn. XP puanı (boş = dil dosyasındaki metin)"
+  rewards-enabled: "Çevrimiçi bonus etkin"
+  rewards-enabled-description: "Çevrimiçi geçirilen süre için XP öder; hemen geçerli olur"
+  base-xp: "Çevrimiçi bonus: ilk ödeme"
+  base-xp-description: "Bir serinin ilk ödemesinin XP'si"
+  growth: "Çevrimiçi bonus: artış"
+  growth-description: "Tamamlanan aralık başına çarpan (1.02 = +%2)"
+  interval: "Çevrimiçi bonus: aralık (sn)"
+  interval-description: "Ödeme başına çevrimiçi süre"
+  grace: "Yeniden katılma süresi (dk)"
+  grace-description: "Ayrıldıktan sonra serinin ne kadar korunacağı"
+  check-interval: "Kontrol aralığı (tick)"
+  check-interval-description: "Çevrimiçi bonusun ne sıklıkla kontrol edildiği (20 tick = 1 sn)"
+  show-status: "/money içindeki durum"
+  show-status-description: "/money içinde seriyi ve sonraki ödemeyi göster"
+  notifications: "Bonus mesajı"
+  notifications-description: "Her ödemede mesaj"
+  action-bar: "Eylem çubuğunda mesaj"
+  action-bar-description: "Kapalı = sohbet mesajı"
+  message: "Mesaj metni"
+  message-description: "Yer tutucular: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (boş = dil dosyasındaki metin)"
+  top-page-size: "Sıralama: sayfa başına kayıt"
+  top-page-size-description: "/baltop içinde sayfa başına sıra"
+  top-cache: "Sıralama: önbellek (sn)"
+  top-cache-description: "Sıralanmış listenin ne kadar yeniden kullanılacağı (0 = her seferinde yeniden hesapla)"
+  history-max: "İşlem defteri: saklanan kayıt"
+  history-max-description: "Geçmiş ve ekstreler için tüm sunucuda saklanan işlemler (en eskiler önce gider; 500 ila 20.000)"
+command:
+  account: "hesap"
+web:
+  unavailable: "<red>Web sayfası, web platformu etkin Vystorm Core 0.24.0 veya daha yenisini gerektirir."
+  module:
+    title: "XP Hesabı"
+    description: "Bakiye, ödemeler, sıralama ve çevrimiçi bonus"
+  error:
+    offline: "Bunun için oyunda olmalısın: XP deneyim çubuğundan alınır."
+    bad-action: "Bilinmeyen eylem (izin verilen: give, take, set)."
+    bad-request: "Geçersiz istek."
+    busy: "Bu istek hâlâ işleniyor. Lütfen biraz bekle."
+  # Web sayfasının metinleri (tarayıcı / Vystorm istemcisi bindirmesi); yer tutucular {süslü parantez} içinde.
+  ui:
+    goal:
+      title: "XP hedefi"
+      progress: "{progress} / {target} XP"
+      remaining: "{remaining} XP kaldı"
+    tab:
+      account: "Hesap"
+      pay: "Öde"
+      top: "Sıralama"
+      admin: "Yönetici"
+    loading: "Yükleniyor…"
+    balance: "Bakiye"
+    online: "Oyunda"
+    offline: "Çevrimdışı"
+    limit: "Sınır: {limit}"
+    info: "1 para birimi, 1 gerçek XP puanıdır. Bakiye deneyim çubuğunu canlı takip eder."
+    no-account: "Henüz bir XP hesabın yok. Oyuna katıldığında oluşturulur."
+    reward:
+      afk: "Hareketsizken duraklatılır. Seri korunur; hareket bonusu sürdürür."
+      title: "Çevrimiçi bonus"
+      disabled: "Çevrimiçi bonus bu sunucuda devre dışı."
+      none: "Etkin seri yok. Başlatmak için oyunda kal."
+      active: "Seri {streak} · sonraki ödeme {xp} XP"
+      next-in: "Sonraki ödeme: {time} sonra"
+      due: "Ödeme zamanı geldi…"
+      paused: "Duraklatıldı: {streak} serisini korumak için {minutes} dk içinde geri gel (sonraki ödeme {xp} XP)."
+      rules: "İlk ödeme {interval} sonra {base} XP; tamamlanan her aralık sonraki ödemeyi %{growth} artırır. Ayrılınca seri {grace} dk korunur."
+    pay:
+      intro: "Bakiyen: {amount}. XP hemen deneyim çubuğundan alınır."
+      target: "Oyuncu"
+      amount: "Tutar ({currency})"
+      submit: "Devam"
+      confirm-title: "Ödemeyi onayla"
+      confirm: "{player} kişisine {amount} gönderilsin mi? XP hemen deneyim çubuğundan alınır."
+      confirm-button: "Öde"
+      offline: "Ödemek için oyuna katıl: XP deneyim çubuğundan alınır."
+      sending: "Gönderiliyor…"
+      unsure: "Sunucu zamanında yanıt vermedi. Bakiyeni kontrol et – aynı formu tekrar göndermek iki kez ödemez."
+    top:
+      empty: "XP sıralaması henüz boş."
+      rank: "Sıra"
+      player: "Oyuncu"
+      amount: "Bakiye"
+      level: "Seviye"
+      you: "sen"
+      own: "Sıran: #{rank} – {amount}"
+      page: "Sayfa {page} / {pages} · {total} hesap"
+      age: "{seconds} sn önceki duruma göre"
+      previous: "« Geri"
+      next: "İleri »"
+      refresh: "Yenile"
+      pay: "Öde"
+      pay-hint: "{player} kişisine XP öde"
+    admin:
+      lookup-title: "Bakiye ara"
+      lookup: "Ara"
+      lookup-result: "{player}: {amount} (seviye {level})"
+      change-title: "Bakiyeyi değiştir"
+      action: "Eylem"
+      give: "Ver"
+      take: "Al"
+      set: "Ayarla"
+      player: "Oyuncu"
+      amount: "XP puanı"
+      apply: "Uygula"
+      confirm-title: "Değişikliği onayla"
+      confirm-give: "{player} kişisine {amount} verilsin mi?"
+      confirm-take: "{player} kişisinden {amount} alınsın mı?"
+      confirm-set: "{player} kişisinin bakiyesi {amount} olarak ayarlansın mı?"
+      settings: "Sunucu ayarları"
+      settings-hint: "Başlangıç bakiyesi, para birimi, çevrimiçi bonus ve sıralama."
+      settings-open: "Ayarları aç"
+      settings-game: "Oyunda: /vsettings → Sunucu → XP ekonomisi"
+# Vystorm istemci modu (yerel HUD, bildirimler ve panel); modu olmayan oyuncular sohbet, eylem çubuğu ve pencereleri kullanmaya devam eder.
+client:
+  summary-paid: "Çevrimiçi bonus toplamı: {amount}"
+  payment-popups: "Gelen ödemeler için bildirim kullan"
+  notices: "Çevrimiçi bonus bildirimleri"
+  silent: "Sessiz"
+  summary: "15 dakikalık özet"
+  each: "Her ödeme"
+  settings-title: "XP hesabı görünümü"
+  settings-description: "Vystorm istemci modunun yerel görünümleri (yalnızca modla)."
+  hud: "HUD'da bakiye"
+  hud-description: "XP bakiyeni ve çevrimiçi bonus geri sayımını sağ üstte gösterir."
+  hud-title: "XP hesabı"
+  hud-balance: "{amount}"
+  hud-level: "Seviye {level}"
+  hud-reward-active: "Bonus +{next_xp} XP, {seconds} sn sonra"
+  hud-reward-none: "Çevrimiçi bonus serisi yok"
+  reward-title: "Çevrimiçi bonus +{xp} XP"
+  reward-text: "Seri {streak} · sonraki ödeme {next_xp} XP"
+  payment-title: "{amount} alındı"
+  payment-text: "{player} kişisinden"
+  panel-balance: "Bakiye"
+  panel-level: "Seviye"
+  panel-limit: "Sınır"
+  panel-account: "XP'n"
+  panel-reward: "Çevrimiçi bonus"
+  panel-reward-next: "Sonraki ödeme {next_xp} XP (seri {streak})"
+  panel-goal: "Birikim hedefi"
+  panel-goal-notify: "Hedefe ulaşıldığında bildirim alırsın."
+  panel-pay: "XP gönder"
+  panel-pay-target: "Oyuncu"
+  panel-pay-amount: "XP puanı"
+  panel-pay-submit: "Ödemeyi önizle"
+  panel-pay-favorite: "Kayıtlı alıcı"
+  panel-pay-favorite-none: "Ada göre seç"
+  panel-pay-preview-title: "Ödemeyi gözden geçir"
+  panel-pay-confirm: "Ödemeyi onayla"
+  panel-pay-cancel: "İptal"
+  panel-top: "Sıralama"
+  panel-top-loading: "Sıralama yükleniyor …"
+  panel-top-rank: "#"
+  panel-top-name: "Oyuncu"
+  panel-top-amount: "XP puanı"
+  panel-top-own: "Sıran: #{rank} – {amount}"
+  panel-refresh: "Yenile"
+  panel-web: "Web'de aç"
+  panel-settings: "Sunucu ayarları"
+  hud-bonus: "Bonus +{next_xp} XP, {time} sonra"
+  panel-hud-settings: "HUD görünümü"
+  panel-more: "Daha fazla"
+  panel-more-requests: "Ödeme istekleri"
+  panel-more-request: "XP iste"
+  panel-request: "XP iste"
+  panel-request-intro: "Oyuncu, XP taşınmadan önce isteği onaylar. 24 saat sonra geçerliliğini yitirir."
+  panel-request-choose: "Oyuncu seç"
+  panel-request-player-chosen: "Oyuncu: {player}"
+  panel-request-player-hint: "Çevrimiçi, yakında, yakın zamanda veya ada göre ara"
+  panel-request-player: "Oyuncu"
+  panel-request-player-type: "Oyuncu adı"
+  panel-request-amount: "XP puanı"
+  panel-request-purpose: "Amaç"
+  panel-request-purpose-hint: "1 ila 80 karakter; oyuncu görür"
+  panel-request-send: "İstek gönder"
+  panel-request-close: "Kapat"
+  panel-request-missing-player: "Önce bir oyuncu seç."
+  panel-request-no-picker: "Formda oyuncunun adını yaz."
+  panel-request-pick-title: "XP istenecek kişi"
+  panel-request-pick-subtitle: "Seçtiğin oyuncu isteği alır"
+
+privacy:
+  title: "Hesap görünürlüğü"
+  description: "Bakiye arka ucundan bağımsız olarak bu sunucuda geçerlidir. Kendi görünümün ve yetkili yönetici sorguları kullanılabilir kalır."
+  hidden: "Bakiyeni ve sıralama kaydını diğer oyunculardan gizle"
+  unavailable: "Bu bakiye herkese açık değil."
+  save-failed: "Görünürlük kaydedilemedi. Önceki ayar etkin kalır."
+  usage: "/economy privacy <on|off> — on hesabını gizler."
+  enabled: "Hesabın artık herkese açık sıralamalardan ve oyuncu bakiye sorgularından gizlendi."
+  disabled: "Hesabın yeniden herkese açık gösterilebilir."
+requests:
+  inbox-full: "Alıcının zaten 20 açık isteği var."
+  resolved: "{id} isteği {result} olarak işaretlendi."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Eşleşen saklanan işlemler: {rows}."
+  queue: "İnceleme bekleyen istekler: {count}."
+  review-title: "İsteği çöz"
+  server-capacity: "Sunucu etkin istek sınırına ulaştı."
+  retry: "Bu isteği süresi dolmadan yeniden deneyebilirsin."
+  join: "{count} açık isteğin var. İlkinin süresi {time} sonra doluyor. /economy requests ile incele."
+  cancel: "[İptal]"
+  cancelled: "İstek iptal edildi. Hiç XP taşınmadı."
+  created: "Toplam {amount} için {count} istek oluşturuldu. Henüz hiç XP taşınmadı."
+  received: "{player}, şu amaçla {amount} istiyor: {purpose}. /economy requests ile incele."
+  empty: "Yakın zamanda ödeme isteğin yok."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Ödemeyi gözden geçir]"
+  decline: "[Reddet]"
+  declined: "İstek reddedildi."
+  saved: "İstek tercihi kaydedildi."
+  limits: "Ödeme sınırların: transfer başına {single}, UTC günü başına {daily} (0 = sınırsız). Bugün kullanılan/ayrılan: {spent}. Bu sınırlar oyuncu ödemeleri için geçerlidir; mağaza/Vault veya vanilla XP değişiklikleri için değil."
+  confirm: "{player} kişisine {amount} ödensin mi? Amaç: {purpose}"
+  preview: "Bakiye: {before} → {after}; seviye: {levelBefore} → {levelAfter}."
+  paid: "Ödeme tamamlandı."
+  review: "Ödeme sonucunun bir yönetici tarafından incelenmesi gerekiyor. Kontrol edilene kadar başka ödeme gönderme."
+  dialog-title: "{player} kişisinden XP iste"
+  dialog-intro: "{player} bir istek alır ve XP taşınmadan önce onaylar. 24 saat sonra geçerliliğini yitirir."
+  dialog-purpose: "Amaç"
+  dialog-send: "İstek gönder"
+  state:
+    cancelled: "iptal edildi"
+    open: "onayını bekliyor (24 saat sonra geçersiz olur)"
+    processing: "kesintiye uğradı veya doğrulama bekliyor; tekrarlama"
+    paid: "ödendi"
+    declined: "reddedildi"
+    failed: "tamamlanmadı"
+    expired: "süresi doldu"
+  error:
+    usage: "/economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off veya limits [single daily] kullan."
+    invalid: "Geçerli oyuncu/istek kimlikleri ve 0 ila 2147483647 arası tam XP değerleri kullan. İstekler ödeyen başına en az 1 XP gerektirir."
+    account: "Bu oyuncunun bilinen bir hesabı yok."
+    purpose: "Kontrol karakteri içermeyen 1–80 karakterlik bir amaç gir."
+    capacity: "İstek veya rezervasyon sınırına ulaşıldı. Önce mevcut kayıtları çöz."
+    rate: "Dakikada en fazla 16 ödeme isteği oluşturabilirsin."
+    blocked: "Alıcı, senden gelen ödeme isteklerini engelledi."
+    not-open: "Bu istek kullanılamıyor, süresi dolmuş veya zaten işlenmiş."
+    single: "Bu ödeme, transfer başına sınırını aşıyor. /economy limits ile değiştir."
+    daily: "Bu ödeme, kalan UTC günü sınırını aşıyor."
+    storage: "Ödeme isteği/sınır depolaması kullanılamıyor. Yeni bir ödeme başlatılmadı; bir yöneticiden kontrol etmesini iste."
+history:
+  scope: "Son kaydedilen ekonomi işlemleri (bu sunucuda en fazla {max} kayıt). Vanilla XP değişiklikleri dahil değildir; son kayıtlar, bir sonraki kayıttan önce çökmede kaybolabilir."
+  empty: "Hesabın için kayıtlı işlem yok."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Anlık görüntü exports/{file} içine kaydedildi. Dosyayı bir yöneticiden iste."
+  unavailable: "İşlem geçmişi okunamadı veya kaydedilemedi. Bakiyen ayrı yönetilir."
+  usage: "/economy history veya /economy history export kullan."
+  cause:
+    fund: "Bağış hedefi"
+    term: "Vadeli mevduat"
+    bank: "XP bankası"
+    standing: "Düzenli ödeme"
+    pay: "Oyuncu ödemesi"
+    debit: "Ekonomi/API borcu"
+    credit: "Ekonomi/API alacağı"
+    set: "Bakiye düzeltmesi"
+
+# Core yapılandırma düzenleyicisi (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Yerel dosya"
+  storage-mysql: "MySQL (ortak Vystorm veritabanı)"
+cheque:
+  origin: "Düzenleyen sunucuda bozdur: {server}"
+  room: "Envanterinde {count} çeklik yer var."
+  usage: "/economy cheque [XP] [1–64]. Bozdurmak için çömel ve sağ tıkla."
+  insufficient: "<red>Bunun için {amount} gerekiyor."
+  no-space: "<red>Önce {count} envanter yuvasını boşalt."
+  issued: "<green>{count} × {amount} ({total}). Bozdurmak için çömel ve sağ tıkla."
+  redeemed: "<green>{amount} tutarındaki çek bozduruldu (düzenleyen: {player})."
+  invalid: "<red>Bu çek geçersiz veya zaten bozdurulmuş."
+  full: "<red>XP bakiyen bu çek için fazla dolu. Çek geçerli kalır."
+  unavailable: "<red>Çekler şu anda kullanılamıyor. Bir yönetici sunucu günlüğünü kontrol etmeli."
+  item-name: "XP çeki · {amount}"
+  item-issuer: "Düzenleyen: {player}"
+  item-hint: "Bozdurmak için çömel ve sağ tıkla"
+  admin-info: "<gray>Bozdurulmamış XP çekleri: {count} adet, toplam {amount} değerinde."
+playermenu:
+  standing: "<aqua>{player} kişisine düzenli ödeme"
+  standing-lore: "<gray>Her aralıkta otomatik öde"
+  bank: "<light_purple>{player} kişisini XP bankana ekle"
+  bank-lore: "<gray>Sonra para yatırıp çekebilirler"
+  pay: "<green>{player} kişisine öde"
+  pay-lore: "<gray>Bakiyen: {amount}"
+  request: "<yellow>{player} kişisinden XP iste"
+  request-lore: "<gray>XP taşınmadan önce onaylarlar"
+  history: "<gold>{player} kişisinin işlem geçmişi"
+  history-lore: "<gray>Bakiye: {amount} · son 10 işlem sohbette"
+bank:
+  disabled: "<red>XP bankaları bu sunucuda kapalı."
+  usage: "<yellow>/economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK] kullan."
+  created: "<green>XP bankası {bank} oluşturuldu. Üye ekle ve XP yatır: /economy bank"
+  deposited: "<green>{bank} bankasına {amount} yatırıldı. Banka bakiyesi: {balance}."
+  withdrawn: "<green>{bank} bankasından {amount} çekildi. Banka bakiyesi: {balance}."
+  member-added: "<green>{player} artık {bank} bankasının üyesi ve para yatırıp çekebilir."
+  member-removed: "<gray>{player} artık {bank} bankasının üyesi değil."
+  closed: "<gray>XP bankası {bank} kapatıldı; XP'si sahibine gitti."
+  close-title: "{bank} kapatılsın mı?"
+  close-question: "XP bankası {bank} kapatılsın mı? {amount}, sahibi {player} kişisine gider. Bu geri alınamaz."
+  none: "<gray>Henüz hiçbir XP bankasında değilsin. /economy bank create NAME ile bir tane oluştur"
+  list-header: "<gold>XP bankaları ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · sahip {owner} · {members} üye"
+  button-open: "[Aç]"
+  button-open-hover: "Tıkla: bu bankayı göster"
+  button-manage: "[Yönet]"
+  button-manage-hover: "Tıkla: pencerede para yatır, çek ve üyeleri yönet"
+  info-balance: "<gold>XP bankası {bank}: {amount}"
+  info-owner: "<gray>Sahip: {player}"
+  info-members: "<gray>Üyeler: {players}"
+  info-no-members: "yok"
+  log-empty: "<gray>Henüz işlem yok."
+  log-header: "<gray>Son işlemler:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "XP bankaları"
+  dialog-intro: "Bankadaki XP üyelerle paylaşılır, ölünce güvendedir ve XP çubuğunun ya da sıralamanın parçası değildir."
+  dialog-none: "<gray>Henüz bir XP bankasında değilsin."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Yeni banka (3-16 harf, rakam, _ veya -)"
+  dialog-create: "Banka oluştur"
+  dialog-bank-title: "XP bankası {bank}"
+  dialog-yours: "Kendi bakiyen: {amount}"
+  dialog-member: "Üye adı"
+  dialog-deposit: "Yatır"
+  dialog-withdraw: "Çek"
+  dialog-add: "Üye ekle"
+  dialog-remove: "Üyeyi çıkar"
+  dialog-close: "Bankayı kapat"
+  dialog-add-title: "{player} kişisini bir bankaya ekle"
+  dialog-add-intro: "{player} kişisinin katılacağı bankayı seç. Üyeler para yatırıp çekebilir."
+  admin-info: "<gray>XP bankaları: {count} adet, toplam {amount}."
+  error:
+    amount: "En az 1 olan tam bir XP tutarı gir (2.5k veya 1m de olur)."
+    unknown: "Bu XP bankası yok veya üyesi değilsin."
+    not-member: "Bu bankayı yalnızca sahibi ve üyeler kullanabilir."
+    not-owner: "Bunu yalnızca bankanın sahibi yapabilir."
+    full: "Banka bu kadar XP tutamaz."
+    insufficient: "Bunun için yeterli XP yok."
+    player-full: "Bakiyen bu kadar XP'yi alamaz; banka tutar."
+    owner-full: "Sahibinin bakiyesi bankanın XP'sini alamaz; banka açık kalır."
+    name: "Banka adları 3-16 harf, rakam, _ veya - içermeli."
+    taken: "Bu banka adı zaten alınmış."
+    owned: "Zaten {max} bankan var."
+    member: "Bu oyuncu zaten bu bankada (veya çıkarılacak bir üye değil)."
+    members: "Bir bankada en fazla {max} üye olabilir."
+    account: "Bu oyuncu hesabı henüz bilinmiyor."
+    invalid: "Bu tutar geçerli değil."
+    capacity: "Sunucu banka sınırına ulaştı."
+    storage: "XP bankaları şu anda kullanılamıyor; hiç XP taşınmadı. Bir yönetici sunucu günlüğünü kontrol etmeli."
+    deposit-denied: "Bu kasaya para yatıramazsın."
+    spend-denied: "Bu kasadan para çekemezsin."
+    single-limit: "Çekim, tek ödeme sınırını aşıyor."
+    daily-limit: "Çekim, kalan günlük sınırını aşıyor."
+fund:
+  digest: "{title} hedefi {amount} katkı aldı."
+  waiting: "Ödeme bekleniyor"
+  refunding: "İadeler bekliyor"
+  refund-wait: "{title} hedefinden iaden için cüzdanında {space} XP yer aç."
+  awaiting: "Ödeme bekleniyor. {title} için cüzdanında {space} XP yer aç."
+  title: "🎯 Bağış hedefleri"
+  close: "Kapat"
+  intro: "Birlikte XP topla: hedefe ulaşılırsa sahibi alır; süre önce biterse herkes XP'sini geri alır."
+  none: "<gray>Açık bağış hedefi yok."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>{owner} · {raised}/{target} (%{percent}) · {time} kaldı"
+  button-create: "＋ Hedef aç"
+  button-donate: "#{id} {title} hedefine bağış yap"
+  button-cancel: "#{id} iptal et"
+  button-open: "Hedef aç"
+  button-give: "Bağış yap"
+  create-title: "Yeni bağış hedefi"
+  create-intro: "Bir başlık, bir hedef (en az {min}) ve en fazla {days} gün süre."
+  input-title: "Başlık"
+  input-target: "Hedef"
+  input-days: "Gün"
+  donate-title: "Bağış yap: {title}"
+  opened: "<green>✔ Bağış hedefin açıldı."
+  donated: "<green>✔ \"{title}\" hedefine {amount} bağışladın."
+  donation-received: "<green>{player}, \"{title}\" hedefine {amount} bağışladı."
+  reached: "<gold>🎯 \"{title}\" hedefine ulaştı: {amount} hesabında."
+  reached-inbox: "\"{title}\" bağış hedefin tamamlandı: {amount} XP hesabına yatırıldı."
+  expired: "<gray>\"{title}\" hedefine ulaşamadan sona erdi; {amount} geri döndü."
+  expired-inbox: "\"{title}\" bağış hedefi sona erdi; {amount} XP iade edildi."
+  cancelled: "<gray>\"{title}\" iptal edildi; {amount} geri döndü."
+  cancelled-inbox: "\"{title}\" bağış hedefi iptal edildi; {amount} XP iade edildi."
+  cancel-done: "<green>\"{title}\" iptal edildi, tüm bağışlar iade edildi."
+  disabled: "<gray>Bağış hedefleri bu sunucuda kapalı."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Bağış hedefleri: {count}"
+  error:
+    title: "<red>Bir başlık gir (en fazla 48 karakter)."
+    target: "<red>Hedef en az {min} olmalı."
+    days: "<red>1 ile {days} gün arasında seç."
+    capacity: "<red>Zaten {max} açık hedefin var."
+    amount: "<red>Pozitif bir tam sayı gir."
+    insufficient: "<red>O kadar XP'n yok."
+    unknown: "<red>Bu hedef yok veya zaten dolu."
+    closed: "<red>Bu hedef sona erdi."
+    storage: "<red>Bağış hedefleri, dosyaları okunamadığı veya kaydedilemediği için kilitli. Bir yöneticiye söyle."
+term:
+  instalment: "#{id} mevduatı için kısmi ödeme. Kalan: {remaining} XP."
+  title: "🏦 Vadeli mevduat"
+  close: "Kapat"
+  intro: "XP'yi sabit bir süre kilitle ve süre bitince faiziyle geri al – çevrimdışıyken de. Erken çekmek XP'yi faizsiz geri verir."
+  offer: "<gray>• {days} gün: <green>+{rate}"
+  none: "<gray>Vadeli mevduatın yok."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · {time} sonra biter"
+  button-new: "＋ Yeni vadeli mevduat"
+  button-early: "#{id} mevduatını erken çek"
+  button-term: "{days} gün · +{rate}"
+  create-title: "Yeni vadeli mevduat"
+  create-intro: "Ne kadar XP kilitlemek istiyorsun? En az {min}. Bakiyen: {balance}. Sonra vadeyi seç."
+  confirm-title: "Vadeli mevduat açılsın mı?"
+  confirm: "{amount}, {days} gün kilitlensin mi? Sonunda {interest} faiz ({rate}) alırsın."
+  opened: "<green>✔ {amount}, {days} gün için kilitlendi."
+  early-title: "Erken çekilsin mi?"
+  early-question: "#{id} ({amount}) şimdi çekilsin mi? {interest} faizi kaybedersin."
+  withdrawn: "<green>✔ #{id}: {amount} hesabına geri döndü."
+  matured: "<green>🏦 #{id} vadeli mevduatı bitti: {amount} + {interest} faiz hesabına geri döndü."
+  matured-inbox: "#{id} vadeli mevduatı bitti: {amount} XP + {interest} XP faiz hesabına yatırıldı."
+  payout-blocked: "<red>Bakiyen azami olduğu için #{id} vadeli mevduatı ödenemedi. Yer açılır açılmaz ödenir."
+  disabled: "<gray>Vadeli mevduat bu sunucuda kapalı."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Vadeli mevduat: {count} ({amount})"
+  error:
+    amount: "<red>Pozitif bir tam sayı gir."
+    minimum: "<red>Vadeli mevduat için en az {min} gerekir."
+    capacity: "<red>Zaten {max} vadeli mevduatın var."
+    insufficient: "<red>O kadar XP'n yok."
+    storage: "<red>Vadeli mevduat, dosyası okunamadığı veya kaydedilemediği için kilitli. Bir yöneticiye söyle."
+    unknown: "<red>Böyle bir vadeli mevduat yok."
+    full: "<red>Bakiyen azami düzeyde; ödemenin beklemesi gerekiyor."
+    early: "<red>Erken çekim bu sunucuda kapalı."
+standing:
+  missed-summary: "Kaçırılan düzenli ödemeler: {count} ({first} - {last}). Duraklatılan talimatlar: {pauses}. /economy standing ile incele."
+  edit-preview: "{player} kişisine {date} tarihinden itibaren her {interval} {amount} XP öde."
+  edit: "#{id} düzenle"
+  cancel-preview: "{player} kişisine {amount} XP ödemesi iptal edilsin mi? Sonraki planlı tarih: {date}."
+  disabled: "<red>Düzenli ödemeler bu sunucuda kapalı."
+  usage: "<yellow>/economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID] kullan. Aralık 12h, 1d veya 1w gibi; runs 0 = iptal edilene kadar."
+  created: "<green>Düzenli ödeme #{id} kaydedildi: {player} kişisine her {interval} {amount}. İlk ödeme şimdi çalışır."
+  paid: "<gray>Düzenli ödeme #{id}: {player} kişisine {amount} ödendi."
+  paid-last: "<gray>Düzenli ödeme #{id}: {player} kişisine {amount} ödendi. Bu son çalışmaydı; talimat bitti."
+  received: "<green>{player} sana {amount} ödedi (düzenli ödeme)."
+  failed: "{player} kişisine #{id} düzenli ödemesi yapılamadı: {reason}"
+  failed-paused: "{player} kişisine #{id} düzenli ödemesi yine başarısız oldu ve duraklatıldı: {reason}"
+  join-paused: "<yellow>Başarısız ödemelerden sonra {count} düzenli ödemen duraklatıldı."
+  confirm-title: "Düzenli ödemeyi onayla"
+  confirm: "Her {interval} {player} kişisine {amount} ödensin mi ({runs})? İlk ödeme hemen çalışır, sonrakiler çevrimdışıyken de. /economy standing ile istediğin zaman duraklat veya iptal et."
+  runs-unlimited: "iptal edilene kadar"
+  runs-count: "{runs} çalışma kaldı"
+  cancelled: "<gray>Düzenli ödeme #{id} iptal edildi."
+  paused: "<gray>Düzenli ödeme #{id} duraklatıldı."
+  resumed: "<green>Düzenli ödeme #{id} sürdürüldü."
+  state-paused: "duraklatıldı"
+  state-active: "etkin"
+  state-next: "{time} sonra"
+  row: "<yellow>#{id}</yellow> → {player}: her {interval} {amount} · {runs} · {state}"
+  last-error: "<red>(son çalışma başarısız: {reason})"
+  none: "<gray>Düzenli ödemen yok."
+  list-header: "<gold>Düzenli ödemelerin ({count}/{max}):"
+  button-pause: "[Duraklat]"
+  button-resume: "[Sürdür]"
+  button-cancel: "[İptal]"
+  button-hover: "Tıkla: bu talimatı değiştir"
+  button-list: "[Düzenli ödemeler]"
+  button-list-hover: "Tıkla: düzenli ödemelerini göster"
+  incoming-header: "<gold>Sana ödenenler ({count}):"
+  incoming-row: "<gray>{player}: her {interval} {amount} · {state}"
+  dialog-title: "Düzenli ödemeler"
+  dialog-intro: "Her aralıkta bir oyuncuya aynı tutarı öde, örn. kira veya maaş. Çevrimdışıyken de çalışır; ödeme sınırların geçerlidir."
+  dialog-incoming: "{count} etkin düzenli ödeme sana ödüyor."
+  dialog-new: "Yeni düzenli ödeme"
+  dialog-pause: "#{id} duraklat"
+  dialog-resume: "#{id} sürdür"
+  dialog-cancel: "#{id} iptal et"
+  dialog-create-title: "Yeni düzenli ödeme"
+  dialog-create-intro: "Aralık 12h, 1d veya 2w gibi (en az {min}). Çalışma: 0 = sen iptal edene kadar."
+  dialog-interval: "Aralık"
+  dialog-runs: "Çalışma sayısı (0 = sınırsız)"
+  admin-info: "<gray>Düzenli ödemeler: {count}."
+  error:
+    amount: "En az 1 olan tam bir XP tutarı gir (2.5k veya 1m de olur)."
+    interval: "12h, 1d veya 2w gibi, en az {min} ve en fazla bir yıl olan bir aralık gir."
+    runs: "Çalışma sayısı 0 (sınırsız) ile 1000 arasında bir tam sayı olmalı."
+    capacity: "En fazla {max} düzenli ödemen olabilir."
+    insufficient: "yeterli XP yok"
+    unknown: "Bu numarada bir düzenli ödemen yok."
+    account: "bir hesap artık bilinmiyor"
+    permission: "artık iznin yok"
+    payee-full: "alıcının bakiyesi dolu; XP'n iade edildi"
+    limit: "kişisel ödeme sınırını aşıyor"
+    review: "beklenmeyen bir hata; bir yönetici günlüğü kontrol etmeli"
+    storage: "Düzenli ödemeler şu anda kullanılamıyor; hiçbir şey ödenmedi. Bir yönetici sunucu günlüğünü kontrol etmeli."
+
+# Vystorm Core üzerinden komutlar: oyuncu başına açıklama, yardım ve sekme tamamlama. Bir komutun doğrudan altındaki "aliases"
+# ek kök komutlardır (sunucu genelinde, yönetici dilleri seçer: Core config commands.localized-aliases); alt komutun "name" ve
+# "aliases" değerleri her dilde kabul edilir, İngilizce her zaman çalışır.
+away:
+  summary: "<green>Yokken {players} kişilerinden {count} ödemede <yellow>{amount}</yellow> aldın."
+  summary-one: "<green>Yokken {players} sana <yellow>{amount}</yellow> ödedi."
+
+commands:
+  money:
+    description: "XP bakiyeni (veya başka bir oyuncununkini) göster"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "Bir oyuncuya XP puanıyla öde"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "Tüm hesapların XP sıralaması"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "XP hesabı, ödemeler, bankalar, düzenli ödemeler ve yönetim"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Hesap pencereni aç"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Bakiyeni veya başka bir oyuncununkini göster"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "Hesabını web sayfasında aç"
+      goal:
+        name: goal
+        aliases: []
+        description: "Birikim hedefini göster"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Birikim hedefini göster"
+          set:
+            name: set
+            aliases: []
+            description: "Birikim hedefi ayarla"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Birikim hedefini kaldır"
+          notify:
+            name: notify
+            aliases: []
+            description: "Hedefe ulaşıldığında bildirim açık veya kapalı"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Bakiyeni diğer oyunculardan gizle (on) veya göster (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Saklanan işlemlerini döneme ve nedene göre özetle"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Saklanan işlemlerinin özel bir sohbet özetini göster"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Toplamlar ve işlemlerle kişisel bir ekstre dışa aktar"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Son işlemlerin"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "İşlemlerini bir dosyaya dışa aktar"
+      pay:
+        name: pay
+        aliases: []
+        description: "Bir oyuncuya XP puanıyla öde"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Favori alıcıların"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Favori alıcılarını listele"
+          add:
+            name: add
+            aliases: []
+            description: "Favori alıcı ekle"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Favori alıcıyı kaldır"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "Favori alıcıya öde"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "Bir oyuncudan ödeme iste"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "Açık ödeme isteklerin"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Açık ödeme isteklerini listele"
+          accept:
+            name: accept
+            aliases: []
+            description: "Bir isteği öde"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Bir isteği reddet"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Kendi açık ödeme isteğini iptal et"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Bir tutarı ödeme istekleri olarak birkaç oyuncu arasında böl"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Bir oyuncudan gelen ödeme isteklerini engelle veya izin ver"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Kişisel ödeme sınırlarını göster veya ayarla"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Bakiyenden XP çekleri yaz"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Ortak XP bankaları"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Bankalarını listele"
+          info:
+            name: info
+            aliases: []
+            description: "Bir bankanın bakiyesi, üyeleri ve işlemleri"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "Banka oluştur"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Bankaya XP yatır"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Bankadan XP çek"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "Üye ekle"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Üyeyi çıkar"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "Bankayı kapat (kalanı sahibine gider)"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Kasa izinleri"
+          history:
+            name: "history"
+            aliases: []
+            description: "Denetim geçmişi"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Bağış hedefleri"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Tüm açık bağış hedefleri"
+          create:
+            name: "create"
+            aliases: []
+            description: "Bağış hedefi aç"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Hedefini iptal et; bağışçılar XP'lerini geri alır"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Vadeli mevduat"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Vadeli mevduatlarını listele"
+          open:
+            name: "open"
+            aliases: []
+            description: "XP'yi faizli bir vadeyle kilitle"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Vadeli mevduatı erken çek"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Düzenli ödemeler"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Düzenli ödemelerini listele"
+          add:
+            name: add
+            aliases: []
+            description: "Her aralıkta bir oyuncuya sabit tutar öde"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Düzenli ödemeyi duraklat"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Düzenli ödemeyi sürdür"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Düzenli ödemeyi iptal et"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "XP sıralaması"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Ekonomi yönetimi"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "EssentialsX veya CMI'dan bakiyeleri içe aktar"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Bir oyuncuya XP ver"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "Bir oyuncudan XP al"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "Bir oyuncunun bakiyesini ayarla"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "Kayıtlı cüzdanları önizle ve taşıma yedeklerini doğrula"
+          review:
+            name: review
+            aliases: []
+            description: "Yarıda kalan istekleri incele"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "Bir oyuncunun son işlemleri"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "Hesaplar, depolama, çekler, bankalar ve düzenli ödemeler"
+          reload:
+            name: reload
+            aliases: []
+            description: "Yapılandırma ve dil dosyalarını yeniden yükle"
+
+statement:
+  earliest: "Saklanan en eski işlem {date}."
+  title: "XP ekstresi"
+  close: "Kapat"
+  scope: "Yalnızca saklanan ekonomi işlemleri: defter tüm sunucuda {max} kayıt tutar. Daha eski kayıtlar ve vanilla XP değişiklikleri yoktur; kaydedilmemiş kayıtlar çökmede kaybolabilir. Bu toplamlar bakiyen veya eksiksiz bir hesap ekstresi değildir."
+  period: "Kayan dönem (UTC): {from} - {until}"
+  total: "{count} işlem: gelen {incoming} XP, giden {outgoing} XP, net {net} XP"
+  row: "{cause}: {count} işlem, +{incoming} / -{outgoing} XP, net {net} XP"
+  empty: "Bu dönemde saklanan işlem yok."
+  days: "Son {days} gün"
+  export: "Bu anlık görüntüyü dışa aktar"
+  back: "Hesaba dön"
+  exported: "Anlık görüntü exports/{file} içine kaydedildi. Dosyayı bir yöneticiden iste."
+  usage: "/economy statement [1|7|30], /economy statement summary [1|7|30] veya /economy statement export [1|7|30] kullan. Varsayılan: 7 gün."
+  summary-scope: "Son {days} gün: yalnızca saklanan ekonomi işlemleri (sunucu defteri: {max} kayıt). Daha eski işlemler ve vanilla XP değişiklikleri olmayabilir; bu bakiyen değildir."
+
+treasury:
+  allowance: "Yatırma: {deposit}. Çekme: {withdraw}. Çekim başına en fazla {single} XP, 00:00 UTC'ye kadar {remaining} XP kaldı."
+  title: "Kasa izinleri"
+  intro: "Mevcut banka üyeleri için bağımsız yatırma ve çekme hakları ayarla. Günlük sınırlar UTC gece yarısı sıfırlanır; sahipler ve yöneticiler tam erişimi korur."
+  single: "Çekim başına azami (XP)"
+  daily: "UTC günü başına azami (XP)"
+  save: "Üye politikasını kaydet"
+  saved: "{bank} bankasında {player} için politika kaydedildi."
+  usage: "/economy bank policy BANK OYUNCU on/off on/off TEK GÜNLÜK; /economy bank history BANK [SAYFA]"
+  history-button: "Denetim geçmişi"
+  history: "{bank}: denetim sayfası {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP; bakiye {balance}"
+  policy-change: "Politika değişikliği"
+  policy-detail: "{player}: yatırma {deposit}, çekme {withdraw}; tek {single}, günlük {daily}"
+  "yes": "evet"
+  "no": "hayır"
+  deposit-denied: "Bu kasaya para yatıramazsın."
+  spend-denied: "Bu kasadan para çekemezsin."
+  single-limit: "Çekim, tek ödeme sınırını aşıyor."
+  daily-limit: "Çekim, kalan günlük sınırını aşıyor."
+feature-off: "<red>Bu özellik bu sunucuda kapalı."
+feature-needs: "<red>Bunun için bu sunucuda kapalı olan “{name}” ({switch}) gerekiyor."
+switch-names:
+  bank-deposits: "Banka yatırmaları ve yeni bankalar"
+  online-rewards: "Çevrimiçi bonus"
+  reward-notifications: "Bonus bildirimleri"
+  reward-status: "/money altında bonus durumu"
+  afk-pause: "AFK duraklatma"
+  payments: "Ödemeler"
+  requests: "Ödeme istekleri"
+  limits: "Kişisel sınırlar"
+  history: "İşlem geçmişi"
+  privacy: "Bakiye gizliliği"
+  statements: "Hesap ekstreleri"
+  savings-goal: "Birikim hedefi"
+  cheques: "XP çekleri"
+  banks: "XP bankaları"
+  standing-orders: "Düzenli ödemeler"
+  term-deposits: "Vadeli mevduat"
+  funds: "Bağış hedefleri"
+  leaderboard: "Sıralama"
+  rankings: "Sıralamalar"
+  account-menu: "Hesap menüsü"
+  away-summary: "Yokluk özeti"
+  player-menu: "Oyuncu menüsü girişleri"
+  web: "Web sayfası"
+  tutorial: "Eğitim"
+switches:
+  bank-deposits: "Yalnızca çekim modu için kapat. Bekleyen XP'yi /economy admin info ile kontrol et."
+  online-rewards: "Çevrimiçi bonus: çevrimiçi geçirilen süre için XP"
+  reward-notifications: "Her çevrimiçi bonus ödemesi için bir mesaj"
+  reward-status: "/money altında çevrimiçi bonus durumu"
+  afk-pause: "Çevrimiçi bonus, boşta olan oyuncular için duraklar"
+  payments: "Oyuncu ödemeleri: /pay, favoriler ve ödeme formu"
+  requests: "Ödeme istekleri ve hesap bölme"
+  limits: "Ödeme başına ve gün başına kişisel sınırlar"
+  history: "Dışa aktarmalı kendi işlem geçmişin"
+  privacy: "Oyuncular bakiyelerini gizleyebilir"
+  statements: "1, 7 veya 30 günlük hesap ekstreleri"
+  savings-goal: "İlerlemeli kişisel birikim hedefi"
+  cheques: "Yeni XP çekleri (mevcut olanlar yine bozdurulabilir)"
+  banks: "Ortak XP bankaları"
+  standing-orders: "Sabit aralıklarla ödeyen düzenli ödemeler"
+  term-deposits: "Faizli vadeli mevduat"
+  funds: "İadeli bağış hedefleri"
+  leaderboard: "Sıralama (/baltop)"
+  rankings: "Tablolar ve yer tutucular için xpvault:balance sıralaması (Vystorm Core 0.67.0 gerekir)"
+  account-menu: "Hesap menüsü (/economy, ana menü)"
+  away-summary: "Çevrimdışıyken alınan ödemelerin özeti"
+  player-menu: "Oyuncu menüsündeki girişler"
+  web: "XP Hesabı web sayfası"
+  tutorial: "Ana menüde eğitim"
+placeholder:
+  balance: "Oyuncunun XP bakiyesi (sayı)"
+  balance_formatted: "Ayırıcılar ve para birimi adıyla XP bakiyesi"
+  level: "Bakiyenin ulaştığı seviye"
+  rank: "Sıralamadaki yer, listede yoksa boş"
+  top: "Bir sıralama yerindeki ad veya bakiye"
+  bank_total: "Oyuncunun bankalarındaki XP"
+  banks_count: "Oyuncunun üyesi olduğu bankalar"
+  goal_percent: "Birikim hedefi ilerlemesi yüzde olarak, hedef yoksa boş"
+  reward_streak: "Çevrimiçi bonus serisi"
+  reward_next_xp: "Sonraki çevrimiçi bonusun XP'si"
+  reward_remaining: "Sonraki çevrimiçi bonusa kalan saniye"
+  accounts: "Hesap sayısı"
+config-error: "<red>config.yml yüklenmedi: {problem} konumunda YAML hatası. Dosya değiştirilmedi ve son iyi ayarlar etkin kalıyor."
+rankings:
+  balance:
+    label: "En zengin oyuncular"
+    description: "XP bakiyesi; bakiyesini gizleyen oyuncular listelenmez"
+
+qol:
+  settings: "Ödeme ayarları"
+  cheques: "Çek düzenle"
+  each: "Çek başına XP"
+  count: "Çek sayısı"
+  preview: "Önizleme"
+  cheque-preview: "{count} × {amount} XP. {total} XP borçlandırılsın mı?"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Hesabı böl"
+  total: "Hesap toplamı (XP)"
+  players: "Ödeyenleri seç"
+  remaining: "Bugün kalan: {amount}"
+  block-name: "Oyuncu adı"
+  search: "Engellenen oyuncuları ara"
+  block: "Oyuncuyu engelle"
+  unblock: "{player} engelini kaldır"
+  refund: "“{title}” iptal edilsin ve {amount} {count} bağışçıya iade edilsin mi?"
+  keep: "Hedefi koru"
+  cancel: "İptali onayla"
+  single: "Ödeme başına azami (XP)"
+  save-limits: "Sınırları kaydet"
+  payer-names: "Ödeyenler (virgülle ayrılmış adlar)"

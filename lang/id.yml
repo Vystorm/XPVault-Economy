@@ -1,0 +1,1165 @@
+# XPVaultEconomy – teks Bahasa Indonesia (format MiniMessage, placeholder dalam {kurung kurawal}).
+# Salin berkas ini ke <code>.yml (mis. fr.yml) untuk menambah bahasa. Kunci yang hilang kembali ke bahasa Inggris.
+# Setelah mengedit jalankan /economy admin reload (atau /vadmin language reload).
+area-flag:
+  online-rewards: "Hadiah online"
+  online-rewards-desc: "Menolak flag ini menjeda hadiah XP online di area ini."
+  cheques: "Penukaran cek"
+  cheques-desc: "Menolak flag ini mencegah pemain menukar cek XP di area ini."
+currency:
+  singular: "poin XP"
+  plural: "poin XP"
+common:
+  no-permission: "<red>Kamu tidak punya izin untuk melakukan itu."
+  unknown-account: "Akun pemain ini belum dikenal."
+  players-only: "<red>Perintah ini hanya bisa dipakai oleh pemain."
+  usage: "<gray>Penggunaan: <yellow>{usage}"
+goal:
+  usage: "<yellow>Gunakan /economy goal [show|set <XP> [label]|clear|notify <on|off>]."
+  default-label: "Target tabungan"
+  none: "<gray>Belum ada target tabungan. Gunakan /economy goal set <XP> [label]."
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · notifikasi {notify}"
+  set: "<green>Target tabungan {label} diatur ke {target}. Ini tidak mencadangkan XP."
+  cleared: "<gray>Target tabungan dihapus."
+  bad-target: "<red>Pilih target XP bilangan bulat dari 1 sampai {max}."
+  notify-usage: "<yellow>Gunakan /economy goal notify <on|off>."
+  notify-on: "<green>Notifikasi target aktif. Jika target sudah tercapai, kamu akan diberi tahu sekarang."
+  notify-off: "<gray>Notifikasi target nonaktif."
+  notify-on-short: "aktif"
+  notify-off-short: "nonaktif"
+  reached: "<green>Target tabungan tercapai: {label} ({target})."
+favorite:
+  usage: "<yellow>Gunakan /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Hingga 20 penerima."
+  empty: "<gray>Kamu belum punya penerima tersimpan. Tambahkan dengan /economy favorite add <player>."
+  header: "<gold>Penerima tersimpan:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>{name} disimpan sebagai penerima. Pilih di panel akun atau dialog transfer; pembayaran tetap perlu konfirmasi."
+  removed: "<gray>{name} dihapus dari penerima tersimpan."
+  limit: "<red>Kamu hanya bisa menyimpan maksimal {limit} penerima."
+  not-saved: "<gray>{name} bukan penerima tersimpan."
+  choose: "Bayar {name}"
+  choose-hover: "Klik untuk mengisi penerima ini di formulir; XP belum dikirim."
+button:
+  account: "Akun"
+  account-hover: "Klik: buka akun XP-mu"
+  pay: "Bayar"
+  pay-hover: "Klik: siapkan /pay [pemain [poin XP]]"
+  pay-usage-hover: "Klik: siapkan perintah"
+  fix: "Perbaiki"
+  fix-hover: "Klik: siapkan perintah lagi"
+  reply: "Balas"
+  reply-hover: "Klik: bayar XP ke {player}"
+  admin-edit: "Ubah saldo"
+  admin-edit-hover: "Klik: siapkan /economy admin <give|take|set>"
+  web: "Web"
+  web-hover: "Klik: buka akun XP-mu di browser (atau overlay dengan klien Vystorm)"
+balance:
+  console-usage: "<red>Konsol: /economy balance <player>"
+  line: "<gold>{player} punya {amount}."
+reward:
+  preview: "Mulai dengan dompet kosong dan hadiah tanpa putus: {hour} setelah satu jam, {eight} setelah delapan jam."
+  status-full: "Dompet penuh. Gunakan XP untuk melanjutkan bonus."
+  status-area: "Bonus dijeda di area ini."
+  status-afk: "Bonus online dijeda karena tidak aktif. Rangkaian {streak} tetap dipertahankan; aktivitas melanjutkan akumulasi."
+  notification: "<green>Bonus online: +{xp} XP | Rangkaian: {streak} | Pembayaran berikutnya: {next_xp} XP"
+  status-disabled: "<gray>Bonus online: dinonaktifkan di server ini."
+  status-none: "<gray>Bonus online: tidak ada rangkaian aktif."
+  status-active: "<green>Bonus online: rangkaian {streak}, pembayaran berikutnya {next_xp} XP dalam {seconds} dtk."
+  status-paused: "<yellow>Bonus online dijeda: rangkaian {streak}, masuk lagi dalam {minutes} mnt untuk mempertahankannya."
+top:
+  bad-page: "<red>Halaman harus berupa bilangan bulat positif: /baltop [halaman]"
+  unavailable: "<red>Papan peringkat sedang tidak tersedia."
+  empty: "<gray>Papan peringkat XP masih kosong."
+  header: "<gold>Papan peringkat XP – halaman {page}/{pages} ({total} akun{age})"
+  header-age: ", per {seconds} dtk lalu"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (level {level})"
+  own: "<aqua>Peringkatmu: </aqua>{line}"
+  previous: "« Kembali"
+  next: "Lanjut »"
+  page-hover: "Klik: halaman {page}"
+  dialog-title: "Papan peringkat XP – halaman {page}/{pages}"
+pay:
+  usage: "<red>Penggunaan: /pay [pemain [poin XP]] "
+  self: "Kamu tidak bisa membayar XP ke dirimu sendiri."
+  bad-amount: "Jumlah harus berupa bilangan bulat positif (mis. 500, 2.5k atau 1m)."
+  sent: "<green>Membayar {amount} ke {player}."
+  received: "<green>{player} membayarmu {amount}."
+  reverted: "{error}. Pembayaran dibatalkan."
+error:
+  negative-amount: "Jumlah negatif"
+  insufficient: "{currency} tidak cukup"
+  maximum-exceeded: "Saldo XP maksimum terlampaui"
+  out-of-range: "Jumlah di luar rentang yang diizinkan"
+admin:
+  import-usage: "Penggunaan: /economy admin import essentials|cmi [XP per 1 uang] [confirm]. Membaca saldo EssentialsX (plugins/Essentials/userdata) atau CMI (plugins/CMI/cmi.sqlite.db) dan menambahkannya sebagai XP; berkas mereka tidak diubah."
+  import-preview: "Impor dari {source}: {accounts} pemain, total {xp} pada {rate} XP per 1 uang ({skipped} dilewati: kosong atau sudah diimpor). Belum ada yang berubah. Untuk mengimpor: {command}"
+  import-done: "Diimpor dari {source}: {xp} untuk {accounts} pemain. {capped} akun mencapai saldo maksimum dan mendapat lebih sedikit. Setiap pemain hanya diimpor sekali dari {source}."
+  import-none: "Tidak ada yang diimpor dari {source} ({skipped} dilewati: kosong atau sudah diimpor)."
+  import-failed: "Tidak bisa membaca {source}: {reason}. Apakah folder data plugin-nya ada?"
+  migration-failed: "Tidak bisa memverifikasi cadangan dompet. Periksa log server."
+  migration-preview: "Dompet tersimpan: {accounts}, total {xp} XP. Cadangan terverifikasi: migration-backups/{backup}."
+  migration-empty: "Berkas dompet lokal tersimpan tidak ditemukan."
+  reloaded: "<green>Pengaturan XPVaultEconomy dimuat ulang (penyimpanan dan batas saldo perlu restart)."
+  info: "<gold>XPVaultEconomy: {accounts} akun, penyimpanan {storage}."
+  unknown-player: "<red>Pemain ini belum dikenal server."
+  bad-amount: "<red>Jumlah harus berupa bilangan bulat non-negatif (mis. 500, 2.5k atau 1m)."
+  new-balance: "<green>Saldo baru {player}: {amount}."
+  history-usage: "<yellow>Gunakan: /economy admin history pemain [jumlah 1-50]"
+  history-empty: "<gray>Tidak ada pembukuan tercatat untuk {player}."
+  history-header: "<gold>{count} pembukuan terbaru {player} (terbaru dulu):"
+  history-row: "<gray>{time} · {cause} dengan {other}: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Status ekonomi"
+    balance: "Saldo pemain"
+    top: "Papan peringkat"
+    give: "Beri XP"
+    take: "Ambil XP"
+    set: "Atur saldo"
+    reload: "Muat ulang pengaturan"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (tabel {table})"
+  loading: "<yellow>Akun XP masih dimuat dari database, coba lagi sebentar."
+vault:
+  bank-storage: "Penyimpanan bank XP tidak tersedia"
+  bank-unknown: "Bank XP tidak dikenal"
+  bank-name: "Nama bank butuh 3-16 huruf, angka, _ atau - dan belum dipakai"
+  bank-not-empty: "Bank masih berisi XP; kosongkan dulu"
+  bank-amount: "Jumlah XP harus bilangan bulat non-negatif"
+  bank-insufficient: "XP di bank tidak cukup"
+  bank-full: "Bank akan melampaui batas saldo"
+  bank-not-owner: "Bukan pemilik bank ini"
+  bank-not-member: "Bukan anggota bank ini"
+  invalid-amount: "Jumlah XP harus bilangan bulat non-negatif"
+  invalid-amount-value: "Jumlah XP harus bilangan bulat non-negatif (diterima: {amount})"
+  unknown-account: "Akun pemain tidak dikenal"
+  no-banks: "Rekening bank tidak didukung"
+  unsupported-currency: "Mata uang yang didukung: xp"
+menu:
+  title: "Akun XP"
+  description: "Saldo, pembayaran, dan bonus online"
+account:
+  fund: "Target donasi"
+  fund-hover: "Kumpulkan XP bersama untuk sebuah target"
+  term: "Deposito berjangka"
+  term-hover: "Kunci XP untuk sementara dan terima kembali dengan bunga"
+  banks: "Bank XP"
+  banks-hover: "Kantong XP bersama yang aman dari kematian dengan pemain lain"
+  standing: "Perintah tetap"
+  standing-hover: "Bayar pemain otomatis tiap hari, minggu, atau jam"
+  balance: "<gold>Saldo: {amount}"
+  info: "<gray>1 satuan uang adalah 1 poin XP asli. Batas: {limit}."
+  transfer: "Kirim XP"
+  transfer-hover: "Bayar XP ke pemain"
+  leaderboard: "Papan peringkat"
+  leaderboard-hover: "Papan peringkat XP semua akun"
+  request: "Minta XP"
+  request-hover: "Minta XP dari pemain; mereka konfirmasi sebelum ada yang berpindah"
+  refresh: "Segarkan"
+  web: "Buka di web"
+  web-hover: "Akun XP, pembayaran, dan papan peringkatmu di browser atau overlay dalam game"
+transfer:
+  title: "Kirim XP"
+  intro: "Saldomu: {amount}. Kamu konfirmasi di langkah berikutnya."
+  target: "Pemain"
+  amount: "Jumlah ({currency})"
+  continue: "Lanjut"
+  confirm-title: "Konfirmasi pembayaran"
+  confirm-question: "<gold>Kirim {amount} ke {player}?"
+  confirm-note: "<gray>XP langsung diambil dari bar pengalamanmu."
+  level-preview: "Level {current_level} → {projected_level} · Saldo {current_balance} → {projected_balance}"
+  preview: "Tinjau {amount} ke {player}: level {current_level} ({current_progress}/{current_need} XP) → level {projected_level} ({projected_progress}/{projected_need} XP). Konfirmasi di layar berikutnya untuk mengirim."
+  preview-expired: "<red>Pratinjau pembayaran kedaluwarsa. Mulai lagi."
+  preview-changed: "<yellow>Rincian pembayaran berubah. Tinjau pratinjau terbaru sebelum mengonfirmasi."
+  confirm: "Konfirmasi"
+  done: "<green>Membayar {amount} ke {player}."
+settings:
+  first-join-grant-description: "XP yang ditambahkan sekali ke pengalaman yang diimpor saat pemain pertama kali bergabung."
+  first-join-grant: "Hadiah login pertama"
+  cheque-server-description: "Nama server yang dicetak pada cek. Kosong memakai MOTD."
+  cheque-server: "Server penerbit"
+  banks-enabled: "Bank XP"
+  banks-enabled-description: "Bank XP bersama (/economy bank); XP di dalamnya aman dari kematian dan tidak ada di /baltop"
+  banks-max: "Bank per pemain"
+  banks-max-description: "Berapa bank yang boleh dimiliki satu pemain"
+  banks-members: "Anggota per bank"
+  banks-members-description: "Anggota selain pemilik; mereka bisa menyetor dan menarik"
+  banks-vault-api: "API bank Vault"
+  banks-vault-api-description: "Biarkan plugin lain memakai bank XP lewat Vault (buat, setor, tarik)"
+  standing-enabled: "Perintah tetap"
+  standing-enabled-description: "Pembayaran berulang ke pemain (/economy standing)"
+  standing-max: "Perintah tetap per pemain"
+  standing-max-description: "Berapa perintah yang boleh dimiliki satu pemain"
+  standing-interval: "Interval terpendek (menit)"
+  standing-interval-description: "Perintah tidak bisa berjalan lebih sering dari ini"
+  standing-pause: "Jeda setelah kegagalan"
+  standing-pause-description: "Jeda perintah setelah sekian kali gagal berturut-turut (0 = tidak pernah)"
+  away-summary: "Ringkasan saat pergi"
+  away-summary-description: "Saat bergabung, tampilkan pembayaran yang diterima saat offline (/pay dan perintah tetap) dalam satu baris"
+  afk: "Jeda AFK setelah detik (0 = nonaktif)"
+  afk-description: "Terpisah dari masa tenggang sambung ulang; izinkan bermain tenang dengan batas waktu longgar atau 0."
+  section: "Ekonomi XP"
+  section-description: "Saldo awal, mata uang, bonus online, dan papan peringkat. Penyimpanan dan batas saldo hanya di config.yml (restart)."
+  starting-balance: "Saldo awal"
+  starting-balance-description: "XP untuk akun yang dibuat sebelum pemain pertama kali bergabung (XP asli pemain ditambahkan saat mereka bergabung)"
+  currency-singular: "Mata uang (tunggal)"
+  currency-singular-description: "Nama untuk tepat 1 poin, mis. poin XP (kosong = teks dari berkas bahasa)"
+  currency-plural: "Mata uang (jamak)"
+  currency-plural-description: "Nama untuk beberapa poin, mis. poin XP (kosong = teks dari berkas bahasa)"
+  rewards-enabled: "Bonus online aktif"
+  rewards-enabled-description: "Membayar XP untuk waktu online; langsung berlaku"
+  base-xp: "Bonus online: pembayaran pertama"
+  base-xp-description: "XP pembayaran pertama dalam satu rangkaian"
+  growth: "Bonus online: pertumbuhan"
+  growth-description: "Faktor per interval selesai (1.02 = +2 %)"
+  interval: "Bonus online: interval (dtk)"
+  interval-description: "Waktu online per pembayaran"
+  grace: "Masa tenggang masuk kembali (mnt)"
+  grace-description: "Berapa lama rangkaian dipertahankan setelah keluar"
+  check-interval: "Interval pengecekan (tick)"
+  check-interval-description: "Seberapa sering bonus online dicek (20 tick = 1 dtk)"
+  show-status: "Status di /money"
+  show-status-description: "Tampilkan rangkaian dan pembayaran berikutnya di /money"
+  notifications: "Pesan bonus"
+  notifications-description: "Pesan pada setiap pembayaran"
+  action-bar: "Pesan di action bar"
+  action-bar-description: "Mati = pesan chat"
+  message: "Teks pesan"
+  message-description: "Placeholder: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (kosong = teks dari berkas bahasa)"
+  top-page-size: "Papan peringkat: entri per halaman"
+  top-page-size-description: "Peringkat per halaman di /baltop"
+  top-cache: "Papan peringkat: cache (dtk)"
+  top-cache-description: "Berapa lama papan peringkat terurut dipakai ulang (0 = selalu hitung ulang)"
+  history-max: "Jurnal pembukuan: entri disimpan"
+  history-max-description: "Pembukuan yang disimpan untuk seluruh server untuk riwayat dan laporan (yang terlama hilang duluan; 500 sampai 20.000)"
+command:
+  account: "akun"
+web:
+  unavailable: "<red>Halaman web membutuhkan Vystorm Core 0.24.0 atau lebih baru dengan platform web aktif."
+  module:
+    title: "Akun XP"
+    description: "Saldo, pembayaran, papan peringkat, dan bonus online"
+  error:
+    offline: "Kamu harus ada di dalam game: XP diambil dari bar pengalamanmu."
+    bad-action: "Aksi tidak dikenal (diizinkan: give, take, set)."
+    bad-request: "Permintaan tidak valid."
+    busy: "Permintaan ini masih diproses. Tunggu sebentar."
+  # Teks halaman web (browser / overlay klien Vystorm); placeholder dalam {kurung kurawal}.
+  ui:
+    goal:
+      title: "Target XP"
+      progress: "{progress} / {target} XP"
+      remaining: "Sisa {remaining} XP"
+    tab:
+      account: "Akun"
+      pay: "Bayar"
+      top: "Papan peringkat"
+      admin: "Admin"
+    loading: "Memuat…"
+    balance: "Saldo"
+    online: "Dalam game"
+    offline: "Offline"
+    limit: "Batas: {limit}"
+    info: "1 satuan uang adalah 1 poin XP asli. Saldo mengikuti bar pengalamanmu secara langsung."
+    no-account: "Kamu belum punya akun XP. Akun dibuat saat kamu bergabung ke game."
+    reward:
+      afk: "Dijeda saat kamu tidak aktif. Rangkaian dipertahankan; aktivitas melanjutkan bonus."
+      title: "Bonus online"
+      disabled: "Bonus online dinonaktifkan di server ini."
+      none: "Tidak ada rangkaian aktif. Tetap di dalam game untuk memulainya."
+      active: "Rangkaian {streak} · pembayaran berikutnya {xp} XP"
+      next-in: "Pembayaran berikutnya dalam {time}"
+      due: "Pembayaran jatuh tempo…"
+      paused: "Dijeda: masuk lagi dalam {minutes} mnt untuk mempertahankan rangkaian {streak} (pembayaran berikutnya {xp} XP)."
+      rules: "Pembayaran pertama {base} XP setelah {interval}; setiap interval selesai menaikkan pembayaran berikutnya sebesar {growth} %. Rangkaian dipertahankan {grace} mnt setelah keluar."
+    pay:
+      intro: "Saldomu: {amount}. XP langsung diambil dari bar pengalamanmu."
+      target: "Pemain"
+      amount: "Jumlah ({currency})"
+      submit: "Lanjut"
+      confirm-title: "Konfirmasi pembayaran"
+      confirm: "Kirim {amount} ke {player}? XP langsung diambil dari bar pengalamanmu."
+      confirm-button: "Bayar"
+      offline: "Masuk ke game untuk membayar: XP diambil dari bar pengalamanmu."
+      sending: "Mengirim…"
+      unsure: "Server tidak menjawab tepat waktu. Periksa saldomu – mengirim formulir yang sama lagi tidak akan membayar dua kali."
+    top:
+      empty: "Papan peringkat XP masih kosong."
+      rank: "Peringkat"
+      player: "Pemain"
+      amount: "Saldo"
+      level: "Level"
+      you: "kamu"
+      own: "Peringkatmu: #{rank} – {amount}"
+      page: "Halaman {page} dari {pages} · {total} akun"
+      age: "per {seconds} dtk lalu"
+      previous: "« Kembali"
+      next: "Lanjut »"
+      refresh: "Segarkan"
+      pay: "Bayar"
+      pay-hint: "Bayar XP ke {player}"
+    admin:
+      lookup-title: "Cari saldo"
+      lookup: "Cari"
+      lookup-result: "{player}: {amount} (level {level})"
+      change-title: "Ubah saldo"
+      action: "Aksi"
+      give: "Beri"
+      take: "Ambil"
+      set: "Atur"
+      player: "Pemain"
+      amount: "Poin XP"
+      apply: "Terapkan"
+      confirm-title: "Konfirmasi perubahan"
+      confirm-give: "Beri {amount} ke {player}?"
+      confirm-take: "Ambil {amount} dari {player}?"
+      confirm-set: "Atur saldo {player} menjadi {amount}?"
+      settings: "Pengaturan server"
+      settings-hint: "Saldo awal, mata uang, bonus online, dan papan peringkat."
+      settings-open: "Buka pengaturan"
+      settings-game: "Dalam game: /vsettings → Server → Ekonomi XP"
+# Mod klien Vystorm (HUD native, toast, dan panel); pemain tanpa mod tetap memakai chat, action bar, dan dialog.
+client:
+  summary-paid: "Total bonus online: {amount}."
+  payment-popups: "Pakai toast untuk pembayaran masuk"
+  notices: "Notifikasi bonus online"
+  silent: "Senyap"
+  summary: "Ringkasan 15 menit"
+  each: "Setiap pembayaran"
+  settings-title: "Tampilan akun XP"
+  settings-description: "Tampilan native mod klien Vystorm (hanya dengan mod)."
+  hud: "Saldo di HUD"
+  hud-description: "Menampilkan saldo XP dan hitung mundur bonus online di kanan atas."
+  hud-title: "Akun XP"
+  hud-balance: "{amount}"
+  hud-level: "Level {level}"
+  hud-reward-active: "Bonus +{next_xp} XP dalam {seconds} dtk"
+  hud-reward-none: "Tidak ada rangkaian bonus online"
+  reward-title: "Bonus online +{xp} XP"
+  reward-text: "Rangkaian {streak} · pembayaran berikutnya {next_xp} XP"
+  payment-title: "{amount} diterima"
+  payment-text: "dari {player}"
+  panel-balance: "Saldo"
+  panel-level: "Level"
+  panel-limit: "Batas"
+  panel-account: "XP-mu"
+  panel-reward: "Bonus online"
+  panel-reward-next: "Pembayaran berikutnya {next_xp} XP (rangkaian {streak})"
+  panel-goal: "Target tabungan"
+  panel-goal-notify: "Kamu akan diberi tahu saat target tercapai."
+  panel-pay: "Kirim XP"
+  panel-pay-target: "Pemain"
+  panel-pay-amount: "Poin XP"
+  panel-pay-submit: "Pratinjau pembayaran"
+  panel-pay-favorite: "Penerima tersimpan"
+  panel-pay-favorite-none: "Pilih dari nama"
+  panel-pay-preview-title: "Tinjau pembayaran"
+  panel-pay-confirm: "Konfirmasi pembayaran"
+  panel-pay-cancel: "Batal"
+  panel-top: "Papan peringkat"
+  panel-top-loading: "Memuat papan peringkat …"
+  panel-top-rank: "#"
+  panel-top-name: "Pemain"
+  panel-top-amount: "Poin XP"
+  panel-top-own: "Peringkatmu: #{rank} – {amount}"
+  panel-refresh: "Segarkan"
+  panel-web: "Buka di web"
+  panel-settings: "Pengaturan server"
+  hud-bonus: "Bonus +{next_xp} XP dalam {time}"
+  panel-hud-settings: "Tampilan HUD"
+  panel-more: "Lainnya"
+  panel-more-requests: "Permintaan pembayaran"
+  panel-more-request: "Minta XP"
+  panel-request: "Minta XP"
+  panel-request-intro: "Pemain mengonfirmasi permintaan sebelum XP berpindah. Kedaluwarsa setelah 24 jam."
+  panel-request-choose: "Pilih pemain"
+  panel-request-player-chosen: "Pemain: {player}"
+  panel-request-player-hint: "Online, di dekat, terbaru, atau cari dari nama"
+  panel-request-player: "Pemain"
+  panel-request-player-type: "Nama pemain"
+  panel-request-amount: "Poin XP"
+  panel-request-purpose: "Tujuan"
+  panel-request-purpose-hint: "1 sampai 80 karakter; pemain melihatnya"
+  panel-request-send: "Kirim permintaan"
+  panel-request-close: "Tutup"
+  panel-request-missing-player: "Pilih pemain dulu."
+  panel-request-no-picker: "Ketik nama pemain di formulir."
+  panel-request-pick-title: "Minta XP dari"
+  panel-request-pick-subtitle: "Pemain yang kamu pilih menerima permintaannya"
+
+privacy:
+  title: "Visibilitas akun"
+  description: "Berlaku di server ini apa pun backend saldonya. Tampilanmu sendiri dan kueri admin yang berwenang tetap tersedia."
+  hidden: "Sembunyikan saldo dan entri papan peringkat dari pemain lain"
+  unavailable: "Saldo ini tidak tersedia untuk publik."
+  save-failed: "Tidak bisa menyimpan visibilitas. Pengaturan sebelumnya tetap aktif."
+  usage: "/economy privacy <on|off> — on menyembunyikan akunmu."
+  enabled: "Akunmu kini disembunyikan dari peringkat publik dan kueri saldo pemain."
+  disabled: "Akunmu bisa ditampilkan secara publik lagi."
+requests:
+  inbox-full: "Penerima sudah punya 20 permintaan terbuka."
+  resolved: "Permintaan {id} ditandai {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Pembukuan tersimpan yang cocok: {rows}."
+  queue: "Permintaan menunggu tinjauan: {count}."
+  review-title: "Selesaikan permintaan"
+  server-capacity: "Server mencapai batas permintaan aktif."
+  retry: "Kamu bisa mencoba permintaan ini lagi sebelum kedaluwarsa."
+  join: "Kamu punya {count} permintaan terbuka. Yang pertama kedaluwarsa dalam {time}. Tinjau dengan /economy requests."
+  cancel: "[Batal]"
+  cancelled: "Permintaan dibatalkan. Tidak ada XP yang berpindah."
+  created: "Membuat {count} permintaan dengan total {amount}. Belum ada XP yang berpindah."
+  received: "{player} meminta {amount} untuk: {purpose}. Tinjau dengan /economy requests."
+  empty: "Kamu tidak punya permintaan pembayaran terbaru."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Tinjau pembayaran]"
+  decline: "[Tolak]"
+  declined: "Permintaan ditolak."
+  saved: "Preferensi permintaan disimpan."
+  limits: "Batas pembayaranmu: {single} per transfer, {daily} per hari UTC (0 = tanpa batas). Dipakai/dicadangkan hari ini: {spent}. Batas ini berlaku untuk pembayaran antarpemain, bukan perubahan toko/Vault atau XP vanilla."
+  confirm: "Bayar {amount} ke {player}? Tujuan: {purpose}"
+  preview: "Saldo: {before} → {after}; level: {levelBefore} → {levelAfter}."
+  paid: "Pembayaran selesai."
+  review: "Hasil pembayaran perlu ditinjau administrator. Jangan kirim pembayaran lain sampai diperiksa."
+  dialog-title: "Minta XP dari {player}"
+  dialog-intro: "{player} menerima permintaan dan mengonfirmasinya sebelum XP berpindah. Kedaluwarsa setelah 24 jam."
+  dialog-purpose: "Tujuan"
+  dialog-send: "Kirim permintaan"
+  state:
+    cancelled: "dibatalkan"
+    open: "menunggu konfirmasimu (kedaluwarsa 24 jam)"
+    processing: "terhenti atau menunggu verifikasi; jangan ulangi"
+    paid: "dibayar"
+    declined: "ditolak"
+    failed: "tidak selesai"
+    expired: "kedaluwarsa"
+  error:
+    usage: "Gunakan /economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off, atau limits [single daily]."
+    invalid: "Gunakan ID pemain/permintaan yang valid dan nilai XP bulat dari 0 sampai 2147483647. Permintaan butuh minimal 1 XP per pembayar."
+    account: "Pemain itu tidak punya akun yang dikenal."
+    purpose: "Masukkan tujuan 1–80 karakter tanpa karakter kontrol."
+    capacity: "Batas permintaan atau pencadangan tercapai. Selesaikan entri yang ada dulu."
+    rate: "Kamu hanya bisa membuat maksimal 16 permintaan pembayaran per menit."
+    blocked: "Penerima memblokir permintaan pembayaran darimu."
+    not-open: "Permintaan itu tidak tersedia, kedaluwarsa, atau sudah ditangani."
+    single: "Pembayaran ini melampaui batas per transfermu. Ubah dengan /economy limits."
+    daily: "Pembayaran ini melampaui sisa batas harian UTC-mu."
+    storage: "Penyimpanan permintaan/batas pembayaran tidak tersedia. Tidak ada pembayaran baru yang dimulai; minta administrator memeriksanya."
+history:
+  scope: "Pembukuan ekonomi tercatat terbaru (hingga {max} entri di seluruh server). Perubahan XP vanilla tidak disertakan; entri terbaru bisa hilang saat crash sebelum penyimpanan berikutnya."
+  empty: "Tidak ada pembukuan tercatat untuk akunmu."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Snapshot disimpan di exports/{file}. Minta berkasnya ke administrator."
+  unavailable: "Riwayat pembukuan tidak bisa dibaca atau disimpan. Saldomu dikelola terpisah."
+  usage: "Gunakan /economy history atau /economy history export."
+  cause:
+    fund: "Target donasi"
+    term: "Deposito berjangka"
+    bank: "Bank XP"
+    standing: "Perintah tetap"
+    pay: "Pembayaran pemain"
+    debit: "Debit ekonomi/API"
+    credit: "Kredit ekonomi/API"
+    set: "Penyesuaian saldo"
+
+# Editor konfigurasi Core (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Berkas lokal"
+  storage-mysql: "MySQL (database Vystorm bersama)"
+cheque:
+  origin: "Tukarkan di server penerbit: {server}"
+  room: "Inventarismu punya ruang untuk {count} cek."
+  usage: "/economy cheque [XP] [1–64]. Jongkok dan klik kanan untuk menukar."
+  insufficient: "<red>Kamu butuh {amount} untuk itu."
+  no-space: "<red>Kosongkan {count} slot inventaris dulu."
+  issued: "<green>{count} × {amount} ({total}). Jongkok dan klik kanan untuk menukar."
+  redeemed: "<green>Menukar cek senilai {amount} (diterbitkan oleh {player})."
+  invalid: "<red>Cek ini tidak valid atau sudah ditukar."
+  full: "<red>Saldo XP-mu terlalu penuh untuk cek ini. Cek tetap berlaku."
+  unavailable: "<red>Cek sedang tidak tersedia. Admin harus memeriksa log server."
+  item-name: "Cek XP · {amount}"
+  item-issuer: "Diterbitkan oleh {player}"
+  item-hint: "Jongkok dan klik kanan untuk menukar"
+  admin-info: "<gray>Cek XP beredar: {count} senilai total {amount}."
+playermenu:
+  standing: "<aqua>Perintah tetap ke {player}"
+  standing-lore: "<gray>Bayar mereka otomatis setiap interval"
+  bank: "<light_purple>Tambahkan {player} ke bank XP-mu"
+  bank-lore: "<gray>Mereka lalu bisa menyetor dan menarik"
+  pay: "<green>Bayar {player}"
+  pay-lore: "<gray>Saldomu: {amount}"
+  request: "<yellow>Minta XP dari {player}"
+  request-lore: "<gray>Mereka konfirmasi sebelum ada XP yang berpindah"
+  history: "<gold>Riwayat pembukuan {player}"
+  history-lore: "<gray>Saldo: {amount} · 10 pembukuan terakhir di chat"
+bank:
+  disabled: "<red>Bank XP dimatikan di server ini."
+  usage: "<yellow>Gunakan /economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK]."
+  created: "<green>Bank XP {bank} dibuat. Tambahkan anggota dan setor XP: /economy bank"
+  deposited: "<green>Menyetor {amount} ke {bank}. Saldo bank: {balance}."
+  withdrawn: "<green>Menarik {amount} dari {bank}. Saldo bank: {balance}."
+  member-added: "<green>{player} kini anggota {bank} dan bisa menyetor serta menarik."
+  member-removed: "<gray>{player} bukan lagi anggota {bank}."
+  closed: "<gray>Bank XP {bank} ditutup; XP-nya diberikan ke pemilik."
+  close-title: "Tutup {bank}?"
+  close-question: "Tutup bank XP {bank}? {amount} miliknya diberikan ke pemilik {player}. Ini tidak bisa dibatalkan."
+  none: "<gray>Kamu belum menjadi bagian dari bank XP mana pun. Buat satu dengan /economy bank create NAME"
+  list-header: "<gold>Bank XP ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · pemilik {owner} · {members} anggota"
+  button-open: "[Buka]"
+  button-open-hover: "Klik: tampilkan bank ini"
+  button-manage: "[Kelola]"
+  button-manage-hover: "Klik: setor, tarik, dan kelola anggota dalam dialog"
+  info-balance: "<gold>Bank XP {bank}: {amount}"
+  info-owner: "<gray>Pemilik: {player}"
+  info-members: "<gray>Anggota: {players}"
+  info-no-members: "tidak ada"
+  log-empty: "<gray>Belum ada pembukuan."
+  log-header: "<gray>Pembukuan terbaru:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "Bank XP"
+  dialog-intro: "XP di bank dibagi dengan anggotanya, aman saat kamu mati, dan bukan bagian dari bar XP atau papan peringkatmu."
+  dialog-none: "<gray>Kamu belum menjadi bagian dari bank XP."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Bank baru (3-16 huruf, angka, _ atau -)"
+  dialog-create: "Buat bank"
+  dialog-bank-title: "Bank XP {bank}"
+  dialog-yours: "Saldomu sendiri: {amount}"
+  dialog-member: "Nama anggota"
+  dialog-deposit: "Setor"
+  dialog-withdraw: "Tarik"
+  dialog-add: "Tambah anggota"
+  dialog-remove: "Hapus anggota"
+  dialog-close: "Tutup bank"
+  dialog-add-title: "Tambahkan {player} ke bank"
+  dialog-add-intro: "Pilih bank yang akan dimasuki {player}. Anggota bisa menyetor dan menarik."
+  admin-info: "<gray>Bank XP: {count} dengan total {amount}."
+  error:
+    amount: "Masukkan jumlah XP bulat minimal 1 (juga 2.5k atau 1m)."
+    unknown: "Bank XP itu tidak ada atau kamu bukan anggotanya."
+    not-member: "Hanya pemilik dan anggota yang bisa memakai bank ini."
+    not-owner: "Hanya pemilik bank yang bisa melakukannya."
+    full: "Bank tidak bisa menampung XP sebanyak itu."
+    insufficient: "XP tidak cukup untuk itu."
+    player-full: "Saldomu tidak bisa menerima XP sebanyak itu; bank menyimpannya."
+    owner-full: "Saldo pemilik tidak bisa menerima XP bank; bank tetap terbuka."
+    name: "Nama bank butuh 3-16 huruf, angka, _ atau -."
+    taken: "Nama bank itu sudah dipakai."
+    owned: "Kamu sudah memiliki {max} bank."
+    member: "Pemain itu sudah ada di bank ini (atau bukan anggota untuk dihapus)."
+    members: "Satu bank bisa punya maksimal {max} anggota."
+    account: "Akun pemain itu belum dikenal."
+    invalid: "Jumlah itu tidak valid."
+    capacity: "Server mencapai batas bank."
+    storage: "Bank XP sedang tidak tersedia; tidak ada XP yang berpindah. Admin harus memeriksa log server."
+    deposit-denied: "Kamu tidak boleh menyetor ke kas ini."
+    spend-denied: "Kamu tidak boleh menarik dari kas ini."
+    single-limit: "Penarikan melampaui batas pembayaran tunggalmu."
+    daily-limit: "Penarikan melampaui sisa batas harianmu."
+fund:
+  digest: "{title} menerima {amount} dalam kontribusi."
+  waiting: "Menunggu pembayaran"
+  refunding: "Pengembalian tertunda"
+  refund-wait: "Kosongkan {space} XP ruang dompet untuk pengembalianmu dari {title}."
+  awaiting: "Menunggu pembayaran. Kosongkan {space} XP ruang dompet untuk {title}."
+  title: "🎯 Target donasi"
+  close: "Tutup"
+  intro: "Kumpulkan XP bersama: jika target tercapai, pemilik menerimanya; jika tenggat lewat lebih dulu, semua orang mendapat XP-nya kembali."
+  none: "<gray>Tidak ada target donasi yang terbuka."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>oleh {owner} · {raised}/{target} ({percent} %) · sisa {time}"
+  button-create: "＋ Buka target"
+  button-donate: "Donasi ke #{id} {title}"
+  button-cancel: "Batalkan #{id}"
+  button-open: "Buka target"
+  button-give: "Donasi"
+  create-title: "Target donasi baru"
+  create-intro: "Judul, target (minimal {min}), dan durasi hingga {days} hari."
+  input-title: "Judul"
+  input-target: "Target"
+  input-days: "Hari"
+  donate-title: "Donasi: {title}"
+  opened: "<green>✔ Target donasimu terbuka."
+  donated: "<green>✔ Kamu mendonasikan {amount} ke \"{title}\"."
+  donation-received: "<green>{player} mendonasikan {amount} ke \"{title}\"."
+  reached: "<gold>🎯 \"{title}\" mencapai targetnya: {amount} ada di akunmu."
+  reached-inbox: "Target donasimu \"{title}\" tercapai: {amount} XP dibayarkan ke akunmu."
+  expired: "<gray>\"{title}\" berakhir tanpa mencapai target; {amount}-mu dikembalikan."
+  expired-inbox: "Target donasi \"{title}\" berakhir; {amount} XP-mu dikembalikan."
+  cancelled: "<gray>\"{title}\" dibatalkan; {amount}-mu dikembalikan."
+  cancelled-inbox: "Target donasi \"{title}\" dibatalkan; {amount} XP-mu dikembalikan."
+  cancel-done: "<green>\"{title}\" dibatalkan, semua donasi dikembalikan."
+  disabled: "<gray>Target donasi dimatikan di server ini."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Target donasi: {count}"
+  error:
+    title: "<red>Masukkan judul (maksimal 48 karakter)."
+    target: "<red>Target minimal {min}."
+    days: "<red>Pilih 1 sampai {days} hari."
+    capacity: "<red>Kamu sudah punya {max} target terbuka."
+    amount: "<red>Masukkan bilangan bulat positif."
+    insufficient: "<red>Kamu tidak punya XP sebanyak itu."
+    unknown: "<red>Target itu tidak ada atau sudah penuh."
+    closed: "<red>Target itu sudah berakhir."
+    storage: "<red>Target donasi terkunci karena berkasnya tidak bisa dibaca atau disimpan. Beri tahu admin."
+term:
+  instalment: "Pembayaran sebagian untuk deposito #{id}. Sisa: {remaining} XP."
+  title: "🏦 Deposito berjangka"
+  close: "Tutup"
+  intro: "Kunci XP untuk jangka tetap dan terima kembali dengan bunga saat berakhir – juga saat kamu offline. Menarik lebih awal mengembalikan XP tanpa bunga."
+  offer: "<gray>• {days} hari: <green>+{rate}"
+  none: "<gray>Kamu tidak punya deposito berjangka."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · berakhir dalam {time}"
+  button-new: "＋ Deposito berjangka baru"
+  button-early: "Tarik #{id} lebih awal"
+  button-term: "{days} hari · +{rate}"
+  create-title: "Deposito berjangka baru"
+  create-intro: "Berapa XP yang ingin dikunci? Minimal {min}. Saldomu: {balance}. Lalu pilih jangkanya."
+  confirm-title: "Buka deposito berjangka?"
+  confirm: "Kunci {amount} selama {days} hari? Kamu mendapat bunga {interest} ({rate}) di akhir."
+  opened: "<green>✔ {amount} dikunci selama {days} hari."
+  early-title: "Tarik lebih awal?"
+  early-question: "Tarik #{id} ({amount}) sekarang? Kamu kehilangan bunga sebesar {interest}."
+  withdrawn: "<green>✔ #{id}: {amount} kembali ke akunmu."
+  matured: "<green>🏦 Deposito berjangka #{id} berakhir: {amount} + bunga {interest} kembali ke akunmu."
+  matured-inbox: "Deposito berjangka #{id} berakhir: {amount} XP + bunga {interest} XP dibayarkan ke akunmu."
+  payout-blocked: "<red>Deposito berjangka #{id} tidak bisa dibayarkan karena saldomu sudah maksimum. Akan dibayarkan begitu ada ruang."
+  disabled: "<gray>Deposito berjangka dimatikan di server ini."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Deposito berjangka: {count} ({amount})"
+  error:
+    amount: "<red>Masukkan bilangan bulat positif."
+    minimum: "<red>Deposito berjangka butuh minimal {min}."
+    capacity: "<red>Kamu sudah punya {max} deposito berjangka."
+    insufficient: "<red>Kamu tidak punya XP sebanyak itu."
+    storage: "<red>Deposito berjangka terkunci karena berkasnya tidak bisa dibaca atau disimpan. Beri tahu admin."
+    unknown: "<red>Deposito berjangka seperti itu tidak ada."
+    full: "<red>Saldomu sudah maksimum; pembayaran harus menunggu."
+    early: "<red>Penarikan lebih awal dimatikan di server ini."
+standing:
+  missed-summary: "Pembayaran tetap terlewat: {count} ({first} sampai {last}). Perintah dijeda: {pauses}. Tinjau dengan /economy standing."
+  edit-preview: "Bayar {player} {amount} XP mulai {date}, setiap {interval}."
+  edit: "Ubah #{id}"
+  cancel-preview: "Batalkan pembayaran {amount} XP ke {player}? Jadwal berikutnya: {date}."
+  disabled: "<red>Perintah tetap dimatikan di server ini."
+  usage: "<yellow>Gunakan /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Interval seperti 12h, 1d atau 1w; runs 0 = sampai dibatalkan."
+  created: "<green>Perintah tetap #{id} disimpan: {amount} ke {player} setiap {interval}. Pembayaran pertama berjalan sekarang."
+  paid: "<gray>Perintah tetap #{id}: membayar {amount} ke {player}."
+  paid-last: "<gray>Perintah tetap #{id}: membayar {amount} ke {player}. Itu eksekusi terakhir; perintah selesai."
+  received: "<green>{player} membayarmu {amount} (perintah tetap)."
+  failed: "Perintah tetap #{id} ke {player} tidak bisa dibayar: {reason}"
+  failed-paused: "Perintah tetap #{id} ke {player} gagal lagi dan kini dijeda: {reason}"
+  join-paused: "<yellow>{count} perintah tetapmu dijeda setelah pembayaran gagal."
+  confirm-title: "Konfirmasi perintah tetap"
+  confirm: "Bayar {amount} ke {player} setiap {interval} ({runs})? Pembayaran pertama berjalan langsung, berikutnya juga saat kamu offline. Jeda atau batalkan kapan saja dengan /economy standing."
+  runs-unlimited: "sampai dibatalkan"
+  runs-count: "sisa {runs} eksekusi"
+  cancelled: "<gray>Perintah tetap #{id} dibatalkan."
+  paused: "<gray>Perintah tetap #{id} dijeda."
+  resumed: "<green>Perintah tetap #{id} dilanjutkan."
+  state-paused: "dijeda"
+  state-active: "aktif"
+  state-next: "berikutnya dalam {time}"
+  row: "<yellow>#{id}</yellow> → {player}: {amount} setiap {interval} · {runs} · {state}"
+  last-error: "<red>(eksekusi terakhir gagal: {reason})"
+  none: "<gray>Kamu tidak punya perintah tetap."
+  list-header: "<gold>Perintah tetapmu ({count}/{max}):"
+  button-pause: "[Jeda]"
+  button-resume: "[Lanjutkan]"
+  button-cancel: "[Batal]"
+  button-hover: "Klik: ubah perintah ini"
+  button-list: "[Perintah tetap]"
+  button-list-hover: "Klik: tampilkan perintah tetapmu"
+  incoming-header: "<gold>Dibayarkan kepadamu ({count}):"
+  incoming-row: "<gray>{player}: {amount} setiap {interval} · {state}"
+  dialog-title: "Perintah tetap"
+  dialog-intro: "Bayar pemain dengan jumlah yang sama setiap interval, mis. sewa atau gaji. Berjalan juga saat kamu offline; batas pembayaranmu berlaku."
+  dialog-incoming: "{count} perintah tetap aktif membayarmu."
+  dialog-new: "Perintah tetap baru"
+  dialog-pause: "Jeda #{id}"
+  dialog-resume: "Lanjutkan #{id}"
+  dialog-cancel: "Batalkan #{id}"
+  dialog-create-title: "Perintah tetap baru"
+  dialog-create-intro: "Interval seperti 12h, 1d atau 2w (minimal {min}). Eksekusi: 0 = sampai kamu membatalkan."
+  dialog-interval: "Interval"
+  dialog-runs: "Jumlah eksekusi (0 = tanpa batas)"
+  admin-info: "<gray>Perintah tetap: {count}."
+  error:
+    amount: "Masukkan jumlah XP bulat minimal 1 (juga 2.5k atau 1m)."
+    interval: "Masukkan interval seperti 12h, 1d atau 2w, minimal {min} dan maksimal setahun."
+    runs: "Eksekusi harus bilangan bulat dari 0 (tanpa batas) sampai 1000."
+    capacity: "Kamu bisa punya maksimal {max} perintah tetap."
+    insufficient: "XP tidak cukup"
+    unknown: "Kamu tidak punya perintah tetap dengan nomor itu."
+    account: "akun tidak lagi dikenal"
+    permission: "kamu tidak lagi punya izinnya"
+    payee-full: "saldo penerima penuh; XP-mu dikembalikan"
+    limit: "melampaui batas pembayaran pribadimu"
+    review: "kesalahan tak terduga; admin harus memeriksa log"
+    storage: "Perintah tetap sedang tidak tersedia; tidak ada yang dibayar. Admin harus memeriksa log server."
+
+# Perintah lewat Vystorm Core: deskripsi, bantuan, dan pelengkapan tab per pemain. "aliases" langsung di bawah perintah adalah
+# perintah root tambahan (seluruh server, admin memilih bahasanya: config Core commands.localized-aliases); "name" dan
+# "aliases" subperintah diterima di semua bahasa, bahasa Inggris selalu berfungsi.
+away:
+  summary: "<green>Saat kamu pergi, kamu menerima <yellow>{amount}</yellow> dalam {count} pembayaran dari {players}."
+  summary-one: "<green>Saat kamu pergi, {players} membayarmu <yellow>{amount}</yellow>."
+
+commands:
+  money:
+    description: "Tampilkan saldo XP-mu (atau pemain lain)"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "Bayar pemain dengan poin XP"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "Papan peringkat XP semua akun"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "Akun XP, pembayaran, bank, perintah tetap, dan administrasi"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Buka dialog akunmu"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Tampilkan saldomu atau saldo pemain lain"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "Buka akunmu di halaman web"
+      goal:
+        name: goal
+        aliases: []
+        description: "Tampilkan target tabunganmu"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Tampilkan target tabunganmu"
+          set:
+            name: set
+            aliases: []
+            description: "Atur target tabungan"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Hapus target tabunganmu"
+          notify:
+            name: notify
+            aliases: []
+            description: "Notifikasi saat target tercapai aktif atau nonaktif"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Sembunyikan saldomu dari pemain lain (on) atau tampilkan (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Ringkas pembukuan tersimpanmu menurut periode dan penyebab"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Tampilkan ringkasan chat pribadi dari pembukuan tersimpanmu"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Ekspor laporan pribadi dengan total dan pembukuan"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Pembukuan terbarumu"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "Ekspor pembukuanmu ke berkas"
+      pay:
+        name: pay
+        aliases: []
+        description: "Bayar pemain dengan poin XP"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Penerima favoritmu"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar penerima favoritmu"
+          add:
+            name: add
+            aliases: []
+            description: "Tambah penerima favorit"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Hapus penerima favorit"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "Bayar penerima favorit"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "Minta pembayaran dari pemain"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "Permintaan pembayaranmu yang terbuka"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar permintaan pembayaranmu yang terbuka"
+          accept:
+            name: accept
+            aliases: []
+            description: "Bayar sebuah permintaan"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Tolak sebuah permintaan"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Batalkan permintaan pembayaran terbukamu sendiri"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Bagi jumlah ke beberapa pemain sebagai permintaan pembayaran"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Blokir atau izinkan permintaan pembayaran dari pemain"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Tampilkan atau atur batas pembayaran pribadimu"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Tulis cek XP dari saldomu"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Bank XP bersama"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar bankmu"
+          info:
+            name: info
+            aliases: []
+            description: "Saldo, anggota, dan pembukuan sebuah bank"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "Buat bank"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Setor XP ke bank"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Tarik XP dari bank"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "Tambah anggota"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Hapus anggota"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "Tutup bank (sisanya ke pemilik)"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Izin kas"
+          history:
+            name: "history"
+            aliases: []
+            description: "Riwayat audit"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Target donasi"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Semua target donasi terbuka"
+          create:
+            name: "create"
+            aliases: []
+            description: "Buka target donasi"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Batalkan targetmu; donatur mendapat XP-nya kembali"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Deposito berjangka"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Daftar deposito berjangkamu"
+          open:
+            name: "open"
+            aliases: []
+            description: "Kunci XP untuk jangka tertentu dengan bunga"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Tarik deposito berjangka lebih awal"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Perintah tetap"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Daftar perintah tetapmu"
+          add:
+            name: add
+            aliases: []
+            description: "Bayar pemain jumlah tetap setiap interval"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Jeda perintah tetap"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Lanjutkan perintah tetap"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Batalkan perintah tetap"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "Papan peringkat XP"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Administrasi ekonomi"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "Impor saldo dari EssentialsX atau CMI"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Beri pemain XP"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "Ambil XP dari pemain"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "Atur saldo pemain"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "Pratinjau dompet tersimpan dan verifikasi cadangan migrasi"
+          review:
+            name: review
+            aliases: []
+            description: "Tinjau permintaan yang terhenti"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "Pembukuan terbaru pemain"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "Akun, penyimpanan, cek, bank, dan perintah tetap"
+          reload:
+            name: reload
+            aliases: []
+            description: "Muat ulang berkas config dan bahasa"
+
+statement:
+  earliest: "Pembukuan tersimpan paling awal adalah {date}."
+  title: "Laporan XP"
+  close: "Tutup"
+  scope: "Hanya pembukuan ekonomi tersimpan: jurnal menyimpan {max} entri di seluruh server. Entri lebih lama dan perubahan XP vanilla tidak ada; entri belum tersimpan bisa hilang saat crash. Total ini bukan saldomu atau laporan akun lengkap."
+  period: "Periode bergulir (UTC): {from} sampai {until}"
+  total: "{count} pembukuan: masuk {incoming} XP, keluar {outgoing} XP, bersih {net} XP"
+  row: "{cause}: {count} pembukuan, +{incoming} / -{outgoing} XP, bersih {net} XP"
+  empty: "Tidak ada pembukuan tersimpan di periode ini."
+  days: "{days} hari terakhir"
+  export: "Ekspor snapshot ini"
+  back: "Kembali ke akun"
+  exported: "Snapshot disimpan di exports/{file}. Minta berkasnya ke administrator."
+  usage: "Gunakan /economy statement [1|7|30], /economy statement summary [1|7|30] atau /economy statement export [1|7|30]. Bawaan: 7 hari."
+  summary-scope: "{days} hari terakhir: hanya pembukuan ekonomi tersimpan (jurnal server: {max} entri). Pembukuan lebih lama dan perubahan XP vanilla mungkin tidak ada; ini bukan saldomu."
+
+treasury:
+  allowance: "Setor: {deposit}. Tarik: {withdraw}. Hingga {single} XP per penarikan, sisa {remaining} XP sampai 00:00 UTC."
+  title: "Izin kas"
+  intro: "Atur hak setor dan tarik yang terpisah untuk anggota bank yang ada. Batas harian direset tengah malam UTC; pemilik dan administrator tetap punya akses penuh."
+  single: "Maksimum per penarikan (XP)"
+  daily: "Maksimum per hari UTC (XP)"
+  save: "Simpan kebijakan anggota"
+  saved: "Kebijakan disimpan untuk {player} di {bank}."
+  usage: "/economy bank policy BANK PEMAIN on/off on/off TUNGGAL HARIAN; /economy bank history BANK [HALAMAN]"
+  history-button: "Riwayat audit"
+  history: "{bank}: halaman audit {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP; saldo {balance}"
+  policy-change: "Perubahan kebijakan"
+  policy-detail: "{player}: setor {deposit}, tarik {withdraw}; tunggal {single}, harian {daily}"
+  "yes": "ya"
+  "no": "tidak"
+  deposit-denied: "Kamu tidak boleh menyetor ke kas ini."
+  spend-denied: "Kamu tidak boleh menarik dari kas ini."
+  single-limit: "Penarikan melampaui batas pembayaran tunggalmu."
+  daily-limit: "Penarikan melampaui sisa batas harianmu."
+feature-off: "<red>Fitur ini dimatikan di server ini."
+feature-needs: "<red>Ini membutuhkan “{name}” ({switch}), yang dimatikan di server ini."
+switch-names:
+  bank-deposits: "Setoran bank dan bank baru"
+  online-rewards: "Bonus online"
+  reward-notifications: "Notifikasi bonus"
+  reward-status: "Status bonus di /money"
+  afk-pause: "Jeda AFK"
+  payments: "Pembayaran"
+  requests: "Permintaan pembayaran"
+  limits: "Batas pribadi"
+  history: "Riwayat pembukuan"
+  privacy: "Privasi saldo"
+  statements: "Laporan akun"
+  savings-goal: "Target tabungan"
+  cheques: "Cek XP"
+  banks: "Bank XP"
+  standing-orders: "Perintah tetap"
+  term-deposits: "Deposito berjangka"
+  funds: "Target donasi"
+  leaderboard: "Papan peringkat"
+  rankings: "Peringkat"
+  account-menu: "Menu akun"
+  away-summary: "Ringkasan saat pergi"
+  player-menu: "Entri menu pemain"
+  web: "Halaman web"
+  tutorial: "Tutorial"
+switches:
+  bank-deposits: "Matikan untuk operasi hanya-penarikan. Periksa XP beredar dengan /economy admin info."
+  online-rewards: "Bonus online: XP untuk waktu online"
+  reward-notifications: "Pesan untuk setiap pembayaran bonus online"
+  reward-status: "Status bonus online di /money"
+  afk-pause: "Bonus online dijeda untuk pemain yang diam"
+  payments: "Pembayaran pemain: /pay, favorit, dan formulir pembayaran"
+  requests: "Permintaan pembayaran dan pembagian tagihan"
+  limits: "Batas pribadi per pembayaran dan per hari"
+  history: "Riwayat pembukuan sendiri dengan ekspor"
+  privacy: "Pemain boleh menyembunyikan saldonya"
+  statements: "Laporan akun selama 1, 7, atau 30 hari"
+  savings-goal: "Target tabungan pribadi dengan progres"
+  cheques: "Cek XP baru (yang sudah ada tetap bisa ditukar)"
+  banks: "Bank XP bersama"
+  standing-orders: "Perintah tetap yang membayar pada interval tetap"
+  term-deposits: "Deposito berjangka dengan bunga"
+  funds: "Target donasi dengan pengembalian"
+  leaderboard: "Papan peringkat (/baltop)"
+  rankings: "Peringkat xpvault:balance untuk papan dan placeholder (butuh Vystorm Core 0.67.0)"
+  account-menu: "Menu akun (/economy, menu utama)"
+  away-summary: "Ringkasan pembayaran yang diterima saat offline"
+  player-menu: "Entri di menu pemain"
+  web: "Halaman web Akun XP"
+  tutorial: "Tutorial di menu utama"
+placeholder:
+  balance: "Saldo XP pemain (angka)"
+  balance_formatted: "Saldo XP dengan pemisah dan nama mata uang"
+  level: "Level yang dicapai saldo"
+  rank: "Posisi di papan peringkat, kosong jika tidak terdaftar"
+  top: "Nama atau saldo di suatu posisi papan peringkat"
+  bank_total: "XP di bank milik pemain"
+  banks_count: "Bank yang diikuti pemain"
+  goal_percent: "Progres target tabungan dalam persen, kosong tanpa target"
+  reward_streak: "Rangkaian bonus online"
+  reward_next_xp: "XP bonus online berikutnya"
+  reward_remaining: "Detik sampai bonus online berikutnya"
+  accounts: "Jumlah akun"
+config-error: "<red>config.yml tidak dimuat: kesalahan YAML di {problem}. Berkas dibiarkan tidak berubah dan pengaturan baik terakhir tetap aktif."
+rankings:
+  balance:
+    label: "Pemain terkaya"
+    description: "Saldo XP; pemain yang menyembunyikan saldonya tidak ditampilkan"
+
+qol:
+  settings: "Pengaturan pembayaran"
+  cheques: "Terbitkan cek"
+  each: "XP per cek"
+  count: "Jumlah cek"
+  preview: "Pratinjau"
+  cheque-preview: "{count} × {amount} XP. Debit {total} XP?"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Bagi tagihan"
+  total: "Total tagihan (XP)"
+  players: "Pilih pembayar"
+  remaining: "Sisa hari ini: {amount}"
+  block-name: "Nama pemain"
+  search: "Cari pemain yang diblokir"
+  block: "Blokir pemain"
+  unblock: "Buka blokir {player}"
+  refund: "Batalkan “{title}” dan kembalikan {amount} ke {count} donatur?"
+  keep: "Pertahankan target"
+  cancel: "Konfirmasi pembatalan"
+  single: "Maksimum per pembayaran (XP)"
+  save-limits: "Simpan batas"
+  payer-names: "Pembayar (nama dipisahkan koma)"

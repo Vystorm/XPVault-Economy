@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'お金としてのXP'
+    text: |
+      財布のXPは経験値バーに連動します。死亡すると財布のXPを失うことがあります。銀行が使えるなら、/economy bank deposit Savings 100 で100 XPをSavingsという自分の銀行に移せます。死亡しても失いません。
+
+      1. いつも通りXPを集めたり失ったりします。
+      2. Vystormメニューでアカウントを開きます: /vmenu → 経済 → XPアカウント（または /economy）。チャットでは /money、/bal、/economy balance。
+      3. 初参加時に、すでに持っている実際のXPがアカウントに引き継がれます。
+      4. 初期の上限は2,000,000,000 XPポイントです。通貨名と上限はサーバー設定で変更できます。
+  - title: '自分と他の人の残高'
+    text: |
+      1. /money または /bal で自分の残高を確認します。
+      2. 別の方法: /economy balance。
+      3. 他のプレイヤーのアカウント: /money <player> または /economy balance <player>。
+      4. 他人のアカウントの確認には xpeconomy.balance.others が必要です。無い場合は自分の残高だけ見られます。
+  - title: 'XPでプレイヤーに支払う'
+    permission: xpeconomy.pay
+    text: |
+      支払いは、既知のプレイヤーアカウント間で実際のXPポイントをすぐに移動します。
+
+      1. /vmenu → 経済 → XPアカウントを開き、「XPを送る」を選びます。
+      2. プレイヤーと金額を入力して「続ける」を押し、支払いを確認します。
+      3. コマンドでは /pay <player> <XP points>（例: /pay Alex 250）または /economy pay。
+      4. 金額は正の整数にしてください。自分には支払えません。相手はすでに既知のアカウントが必要です。失敗した場合、一部だけの支払いは残りません。
+  - title: 'オンラインボーナス'
+    text: |
+      初期設定では、オンライン1分ごとにXPを支払います。最初の支払いは2 XPで、1分達成するごとに次回が2 %増えます。
+
+      1. 60秒間オンラインにいます。
+      2. 初期設定では、支払いはアクションバーに表示されます。
+      3. VystormメニューのXPアカウントと /money に、連続、次回の支払い、残り時間が表示されます。
+      4. 30分以内に戻ると、連続、開始した分、端数のXPが保持されます。これらの初期値はサーバーで変更でき、ボーナス自体が無効なこともあります。
+  - title: 'XPランキング'
+    permission: xpeconomy.top
+    text: |
+      ランキングには、XPポイントが多いアカウントが順位、名前、残高、レベルで表示されます。
+
+      1. /baltop（/moneytop、/xptop、/economy top でも可）と入力します。
+      2. /baltop <page> か、[次へ »] と [« 戻る] ボタンで移動します。
+      3. 自分がそのページに無い場合、「あなたの順位」で位置がわかります。XPアカウントの「ランキング」から同じ一覧をダイアログで開けます。
+      4. オンラインのプレイヤーは現在のXPで数えます。一覧は短時間（初期30秒）キャッシュされるため、少し遅れることがあります。
+  - title: '経済の管理'
+    permission: xpeconomy.admin
+    text: |
+      管理者は /economy admin で既知のアカウントを管理します。
+
+      1. /economy admin info でアカウント数と使用中の保存方式を表示します。初期残高、通貨、オンラインボーナス、ランキングは /vsettings → サーバー → XP経済 で設定します。/economy admin reload で config.yml と言語ファイルを再読み込みします。
+      2. /economy admin give <player> <XP points> でXPを加算します。
+      3. /economy admin take <player> <XP points> でXPを減らします。
+      4. /economy admin set <player> <XP points> で残高を設定します。金額は0以上の整数で、アカウントの上限を超えられません。

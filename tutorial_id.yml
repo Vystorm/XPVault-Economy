@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'XP sebagai uang'
+    text: |
+      XP dompet mengikuti bar pengalamanmu. Mati bisa mengurangi XP dompet. Saat bank tersedia, /economy bank deposit Savings 100 memindahkan 100 XP ke bankmu bernama Savings, tempat kematian tidak bisa mengambilnya.
+
+      1. Kumpulkan atau kehilangan XP seperti biasa.
+      2. Buka akunmu di menu Vystorm: /vmenu → Ekonomi → Akun XP (atau /economy). Di chat: /money, /bal atau /economy balance.
+      3. Saat pertama kali bergabung, XP asli yang sudah kamu punya diambil alih ke akunmu.
+      4. Batas bawaannya 2.000.000.000 poin XP; konfigurasi server bisa mengubah nama mata uang dan batasnya.
+  - title: 'Saldomu dan saldo orang lain'
+    text: |
+      1. Ketik /money atau /bal untuk melihat saldomu.
+      2. Atau: /economy balance.
+      3. Untuk akun pemain lain yang dikenal: /money <player> atau /economy balance <player>.
+      4. Melihat akun lain membutuhkan xpeconomy.balance.others. Tanpa itu kamu hanya melihat saldomu sendiri.
+  - title: 'Membayar pemain dengan XP'
+    permission: xpeconomy.pay
+    text: |
+      Pembayaran langsung memindahkan poin XP asli antar akun pemain yang dikenal.
+
+      1. Buka /vmenu → Ekonomi → Akun XP dan pilih "Kirim XP".
+      2. Masukkan pemain dan jumlahnya, klik "Lanjut" lalu konfirmasi pembayaran.
+      3. Lewat perintah: /pay <player> <XP points> (mis. /pay Alex 250) atau /economy pay.
+      4. Jumlah harus bilangan bulat positif. Kamu tidak bisa membayar dirimu sendiri. Penerima harus sudah punya akun yang dikenal; jika ada yang gagal, tidak ada pembayaran sebagian yang tersisa.
+  - title: 'Bonus online'
+    text: |
+      Secara bawaan bonus online membayar XP setiap menit penuh online. Pembayaran pertama 2 XP; setiap menit yang selesai menaikkan pembayaran berikutnya 2 %.
+
+      1. Tetap online selama 60 detik.
+      2. Secara bawaan pembayaran ditampilkan di action bar.
+      3. Akun XP di menu Vystorm dan /money menampilkan rangkaian, pembayaran berikutnya, dan sisa waktu.
+      4. Jika kamu kembali dalam 30 menit, rangkaian, menit yang sudah dimulai, dan XP pecahan dipertahankan. Nilai bawaan ini bisa diubah di server; bonus juga bisa dinonaktifkan.
+  - title: 'Papan peringkat XP'
+    permission: xpeconomy.top
+    text: |
+      Papan peringkat menampilkan akun dengan poin XP terbanyak: peringkat, nama, saldo, dan level.
+
+      1. Ketik /baltop (juga /moneytop, /xptop atau /economy top).
+      2. Telusuri dengan /baltop <page> atau tombol [Lanjut »] dan [« Kembali].
+      3. Jika kamu tidak ada di halaman itu, "Peringkatmu" menunjukkan posisimu. Di akun XP, "Papan peringkat" membuka daftar yang sama sebagai dialog.
+      4. Pemain online dihitung dengan XP saat ini. Daftar di-cache sebentar (30 detik secara bawaan) sehingga bisa sedikit tertinggal.
+  - title: 'Administrasi ekonomi'
+    permission: xpeconomy.admin
+    text: |
+      Administrator mengelola akun yang dikenal dengan /economy admin.
+
+      1. /economy admin info menampilkan jumlah akun dan penyimpanan yang dipakai. Atur saldo awal, mata uang, bonus online, dan papan peringkat di /vsettings → Server → Ekonomi XP; /economy admin reload memuat ulang config.yml dan berkas bahasa.
+      2. /economy admin give <player> <XP points> menambah XP.
+      3. /economy admin take <player> <XP points> mengurangi XP.
+      4. /economy admin set <player> <XP points> mengatur saldo. Jumlah berupa bilangan bulat non-negatif dan tidak boleh melebihi batas akun.

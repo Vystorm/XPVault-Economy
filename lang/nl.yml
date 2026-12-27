@@ -1,0 +1,1165 @@
+# XPVaultEconomy – Nederlandse teksten (MiniMessage-opmaak, placeholders tussen {accolades}).
+# Kopieer dit bestand naar <code>.yml (bijv. fr.yml) om een taal toe te voegen. Ontbrekende sleutels vallen terug op Engels.
+# Voer na het bewerken /economy admin reload uit (of /vadmin language reload).
+area-flag:
+  online-rewards: "Online beloningen"
+  online-rewards-desc: "Als je deze vlag weigert, pauzeren de online XP-beloningen in dit gebied."
+  cheques: "Cheque inwisselen"
+  cheques-desc: "Als je deze vlag weigert, kunnen spelers in dit gebied geen XP-cheques inwisselen."
+currency:
+  singular: "XP-punt"
+  plural: "XP-punten"
+common:
+  no-permission: "<red>Je hebt hier geen toestemming voor."
+  unknown-account: "Dit spelersaccount is nog niet bekend."
+  players-only: "<red>Dit commando kan alleen door spelers worden gebruikt."
+  usage: "<gray>Gebruik: <yellow>{usage}"
+goal:
+  usage: "<yellow>Gebruik /economy goal [show|set <XP> [label]|clear|notify <on|off>]."
+  default-label: "Spaardoel"
+  none: "<gray>Geen spaardoel ingesteld. Gebruik /economy goal set <XP> [label]."
+  progress: "<gold>{label}: {current} / {target} ({percent}%) · melding {notify}"
+  set: "<green>Spaardoel {label} ingesteld op {target}. Dit reserveert geen XP."
+  cleared: "<gray>Spaardoel gewist."
+  bad-target: "<red>Kies een geheel XP-doel van 1 tot {max}."
+  notify-usage: "<yellow>Gebruik /economy goal notify <on|off>."
+  notify-on: "<green>Doelmelding ingeschakeld. Als het doel al bereikt is, krijg je nu een melding."
+  notify-off: "<gray>Doelmelding uitgeschakeld."
+  notify-on-short: "aan"
+  notify-off-short: "uit"
+  reached: "<green>Spaardoel bereikt: {label} ({target})."
+favorite:
+  usage: "<yellow>Gebruik /economy favorite [list|add <player>|remove <player>|pay <player> <XP>]. Maximaal 20 ontvangers."
+  empty: "<gray>Je hebt geen opgeslagen ontvangers. Voeg er een toe met /economy favorite add <player>."
+  header: "<gold>Opgeslagen ontvangers:"
+  entry: "<yellow>{index}. {name}"
+  added: "<green>{name} is opgeslagen als ontvanger. Kies deze in het accountpaneel of overdrachtsvenster; betalen vereist nog steeds bevestiging."
+  removed: "<gray>{name} is verwijderd uit de opgeslagen ontvangers."
+  limit: "<red>Je kunt maximaal {limit} ontvangers opslaan."
+  not-saved: "<gray>{name} is geen opgeslagen ontvanger."
+  choose: "Betaal {name}"
+  choose-hover: "Klik om deze ontvanger in het formulier in te vullen; er wordt nog geen XP verstuurd."
+button:
+  account: "Account"
+  account-hover: "Klik: open je XP-account"
+  pay: "Betalen"
+  pay-hover: "Klik: bereid /pay [speler [XP-punten]] voor"
+  pay-usage-hover: "Klik: bereid het commando voor"
+  fix: "Herstel"
+  fix-hover: "Klik: bereid het commando opnieuw voor"
+  reply: "Antwoord"
+  reply-hover: "Klik: betaal XP aan {player}"
+  admin-edit: "Saldo bewerken"
+  admin-edit-hover: "Klik: bereid /economy admin <give|take|set> voor"
+  web: "Web"
+  web-hover: "Klik: open je XP-account in de browser (of in de overlay met de Vystorm-client)"
+balance:
+  console-usage: "<red>Console: /economy balance <player>"
+  line: "<gold>{player} heeft {amount}."
+reward:
+  preview: "Begin met een lege portemonnee en ononderbroken beloningen: {hour} na een uur, {eight} na acht uur."
+  status-full: "Portemonnee vol. Geef XP uit om de bonus te hervatten."
+  status-area: "Bonus gepauzeerd in dit gebied."
+  status-afk: "Online bonus gepauzeerd wegens inactiviteit. Reeks {streak} blijft behouden; activiteit hervat het opbouwen."
+  notification: "<green>Online bonus: +{xp} XP | Reeks: {streak} | Volgende uitbetaling: {next_xp} XP"
+  status-disabled: "<gray>Online bonus: uitgeschakeld op deze server."
+  status-none: "<gray>Online bonus: geen actieve reeks."
+  status-active: "<green>Online bonus: reeks {streak}, volgende uitbetaling {next_xp} XP over {seconds} s."
+  status-paused: "<yellow>Online bonus gepauzeerd: reeks {streak}, kom binnen {minutes} min terug om hem te behouden."
+top:
+  bad-page: "<red>De pagina moet een positief geheel getal zijn: /baltop [pagina]"
+  unavailable: "<red>De ranglijst is momenteel niet beschikbaar."
+  empty: "<gray>De XP-ranglijst is nog leeg."
+  header: "<gold>XP-ranglijst – pagina {page}/{pages} ({total} accounts{age})"
+  header-age: ", stand van {seconds} s geleden"
+  line: "<yellow>#{rank} </yellow>{name}<gold>: {amount}</gold><gray> (level {level})"
+  own: "<aqua>Jouw positie: </aqua>{line}"
+  previous: "« Terug"
+  next: "Volgende »"
+  page-hover: "Klik: pagina {page}"
+  dialog-title: "XP-ranglijst – pagina {page}/{pages}"
+pay:
+  usage: "<red>Gebruik: /pay [speler [XP-punten]] "
+  self: "Je kunt geen XP aan jezelf betalen."
+  bad-amount: "Het bedrag moet een positief geheel getal zijn (bijv. 500, 2.5k of 1m)."
+  sent: "<green>{amount} betaald aan {player}."
+  received: "<green>{player} heeft je {amount} betaald."
+  reverted: "{error}. De betaling is teruggedraaid."
+error:
+  negative-amount: "Negatief bedrag"
+  insufficient: "Niet genoeg {currency}"
+  maximum-exceeded: "Maximaal XP-saldo overschreden"
+  out-of-range: "Bedrag buiten het toegestane bereik"
+admin:
+  import-usage: "Gebruik: /economy admin import essentials|cmi [XP per 1 geld] [confirm]. Leest de saldi van EssentialsX (plugins/Essentials/userdata) of CMI (plugins/CMI/cmi.sqlite.db) en telt ze op als XP; hun bestanden blijven ongewijzigd."
+  import-preview: "Import uit {source}: {accounts} spelers, in totaal {xp} tegen {rate} XP per 1 geld ({skipped} overgeslagen: leeg of eerder geïmporteerd). Nog niets gewijzigd. Om te importeren: {command}"
+  import-done: "Geïmporteerd uit {source}: {xp} voor {accounts} spelers. {capped} accounts bereikten het maximale saldo en kregen minder. Elke speler wordt maar één keer uit {source} geïmporteerd."
+  import-none: "Niets te importeren uit {source} ({skipped} overgeslagen: leeg of eerder geïmporteerd)."
+  import-failed: "Kon {source} niet lezen: {reason}. Staat de gegevensmap van de plugin er wel?"
+  migration-failed: "Kon de back-up van de portemonnees niet controleren. Bekijk het serverlogboek."
+  migration-preview: "Opgeslagen portemonnees: {accounts}, totaal {xp} XP. Gecontroleerde back-up: migration-backups/{backup}."
+  migration-empty: "Geen opgeslagen lokaal portemonneebestand gevonden."
+  reloaded: "<green>XPVaultEconomy-instellingen herladen (opslag en saldolimiet vereisen een herstart)."
+  info: "<gold>XPVaultEconomy: {accounts} accounts, opslag {storage}."
+  unknown-player: "<red>Deze speler is nog niet bekend bij de server."
+  bad-amount: "<red>Het bedrag moet een niet-negatief geheel getal zijn (bijv. 500, 2.5k of 1m)."
+  new-balance: "<green>Nieuw saldo van {player}: {amount}."
+  history-usage: "<yellow>Gebruik: /economy admin history speler [aantal 1-50]"
+  history-empty: "<gray>Geen geregistreerde boekingen voor {player}."
+  history-header: "<gold>Laatste {count} boekingen van {player} (nieuwste eerst):"
+  history-row: "<gray>{time} · {cause} met {other}: {delta} XP → {balance} XP · ID {id}"
+  dashboard:
+    title: "XP Vault Economy"
+    info: "Economiestatus"
+    balance: "Spelersaldo"
+    top: "Ranglijst"
+    give: "XP geven"
+    take: "XP afnemen"
+    set: "Saldo instellen"
+    reload: "Instellingen herladen"
+storage:
+  yaml: "YAML ({file})"
+  mysql: "MySQL (tabel {table})"
+  loading: "<yellow>XP-accounts worden nog uit de database geladen, probeer het zo opnieuw."
+vault:
+  bank-storage: "XP-bankopslag is niet beschikbaar"
+  bank-unknown: "Onbekende XP-bank"
+  bank-name: "Banknamen hebben 3-16 letters, cijfers, _ of - nodig en mogen nog niet bestaan"
+  bank-not-empty: "De bank bevat nog XP; maak hem eerst leeg"
+  bank-amount: "XP-bedragen moeten gehele niet-negatieve getallen zijn"
+  bank-insufficient: "Niet genoeg XP in de bank"
+  bank-full: "De bank zou de saldolimiet overschrijden"
+  bank-not-owner: "Niet de eigenaar van deze bank"
+  bank-not-member: "Geen lid van deze bank"
+  invalid-amount: "XP-bedragen moeten niet-negatieve gehele getallen zijn"
+  invalid-amount-value: "XP-bedragen moeten niet-negatieve gehele getallen zijn (ontvangen: {amount})"
+  unknown-account: "Spelersaccount is niet bekend"
+  no-banks: "Bankrekeningen worden niet ondersteund"
+  unsupported-currency: "Ondersteunde valuta: xp"
+menu:
+  title: "XP-account"
+  description: "Saldo, betalingen en online bonus"
+account:
+  fund: "Donatiedoelen"
+  fund-hover: "Verzamel samen XP voor een doel"
+  term: "Termijndeposito's"
+  term-hover: "Zet XP een tijdje vast en krijg het met rente terug"
+  banks: "XP-banken"
+  banks-hover: "Gedeelde, sterfveilige XP-potten met andere spelers"
+  standing: "Periodieke betalingen"
+  standing-hover: "Betaal een speler automatisch elke dag, week of uur"
+  balance: "<gold>Saldo: {amount}"
+  info: "<gray>1 geldeenheid is 1 echt XP-punt. Limiet: {limit}."
+  transfer: "XP sturen"
+  transfer-hover: "Betaal XP aan een speler"
+  leaderboard: "Ranglijst"
+  leaderboard-hover: "De XP-ranglijst van alle accounts"
+  request: "XP aanvragen"
+  request-hover: "Vraag een speler om XP; die bevestigt voordat er iets verschuift"
+  refresh: "Vernieuwen"
+  web: "Openen op web"
+  web-hover: "Je XP-account, betalingen en ranglijst in de browser of de in-game overlay"
+transfer:
+  title: "XP sturen"
+  intro: "Je saldo: {amount}. Je bevestigt in de volgende stap."
+  target: "Speler"
+  amount: "Bedrag ({currency})"
+  continue: "Doorgaan"
+  confirm-title: "Betaling bevestigen"
+  confirm-question: "<gold>{amount} naar {player} sturen?"
+  confirm-note: "<gray>De XP wordt direct van je ervaringsbalk afgehaald."
+  level-preview: "Level {current_level} → {projected_level} · Saldo {current_balance} → {projected_balance}"
+  preview: "Controleer {amount} naar {player}: level {current_level} ({current_progress}/{current_need} XP) → level {projected_level} ({projected_progress}/{projected_need} XP). Bevestig op het volgende scherm om te versturen."
+  preview-expired: "<red>Het betalingsoverzicht is verlopen. Begin opnieuw."
+  preview-changed: "<yellow>De betalingsgegevens zijn gewijzigd. Controleer het bijgewerkte overzicht voordat je bevestigt."
+  confirm: "Bevestigen"
+  done: "<green>{amount} betaald aan {player}."
+settings:
+  first-join-grant-description: "XP die eenmalig bij de geïmporteerde ervaring wordt opgeteld wanneer een speler voor het eerst meedoet."
+  first-join-grant: "Startbonus bij eerste login"
+  cheque-server-description: "Servernaam die op cheques wordt gedrukt. Leeg gebruikt de MOTD."
+  cheque-server: "Uitgevende server"
+  banks-enabled: "XP-banken"
+  banks-enabled-description: "Gedeelde XP-banken (/economy bank); XP erin is veilig bij dood en staat niet in /baltop"
+  banks-max: "Banken per speler"
+  banks-max-description: "Hoeveel banken één speler mag bezitten"
+  banks-members: "Leden per bank"
+  banks-members-description: "Leden naast de eigenaar; zij kunnen storten en opnemen"
+  banks-vault-api: "Vault-bank-API"
+  banks-vault-api-description: "Laat andere plugins de XP-banken gebruiken via Vault (aanmaken, storten, opnemen)"
+  standing-enabled: "Periodieke betalingen"
+  standing-enabled-description: "Terugkerende betalingen aan spelers (/economy standing)"
+  standing-max: "Periodieke betalingen per speler"
+  standing-max-description: "Hoeveel opdrachten één speler mag hebben"
+  standing-interval: "Kortste interval (minuten)"
+  standing-interval-description: "Opdrachten kunnen niet vaker draaien dan dit"
+  standing-pause: "Pauzeren na mislukkingen"
+  standing-pause-description: "Pauzeer een opdracht na zoveel mislukte uitvoeringen op rij (0 = nooit)"
+  away-summary: "Overzicht van afwezigheid"
+  away-summary-description: "Toon bij het binnenkomen de ontvangen betalingen terwijl je offline was (/pay en periodieke betalingen) in één regel"
+  afk: "AFK-pauze na seconden (0 = uitgeschakeld)"
+  afk-description: "Onafhankelijk van de herverbindingsperiode; sta rustig spelen toe met een ruime time-out of 0."
+  section: "XP-economie"
+  section-description: "Beginsaldo, valuta, online bonus en ranglijst. Opslag en saldolimiet alleen in config.yml (herstart)."
+  starting-balance: "Beginsaldo"
+  starting-balance-description: "XP voor accounts die zijn aangemaakt vóór de eerste keer dat de speler meedoet (de echte XP van de speler wordt erbij opgeteld zodra die meedoet)"
+  currency-singular: "Valuta (enkelvoud)"
+  currency-singular-description: "Naam voor precies 1 punt, bijv. XP-punt (leeg = tekst uit het taalbestand)"
+  currency-plural: "Valuta (meervoud)"
+  currency-plural-description: "Naam voor meerdere punten, bijv. XP-punten (leeg = tekst uit het taalbestand)"
+  rewards-enabled: "Online bonus ingeschakeld"
+  rewards-enabled-description: "Betaalt XP voor online doorgebrachte tijd; werkt direct"
+  base-xp: "Online bonus: eerste uitbetaling"
+  base-xp-description: "XP van de eerste uitbetaling van een reeks"
+  growth: "Online bonus: groei"
+  growth-description: "Factor per voltooid interval (1.02 = +2 %)"
+  interval: "Online bonus: interval (s)"
+  interval-description: "Onlinetijd per uitbetaling"
+  grace: "Respijtperiode voor terugkeer (min)"
+  grace-description: "Hoe lang de reeks behouden blijft na het weggaan"
+  check-interval: "Controle-interval (ticks)"
+  check-interval-description: "Hoe vaak de online bonus wordt gecontroleerd (20 ticks = 1 s)"
+  show-status: "Status in /money"
+  show-status-description: "Toon reeks en volgende uitbetaling in /money"
+  notifications: "Bonusbericht"
+  notifications-description: "Bericht bij elke uitbetaling"
+  action-bar: "Bericht in de actiebalk"
+  action-bar-description: "Uit = chatbericht"
+  message: "Berichttekst"
+  message-description: "Placeholders: {xp}, {streak}, {next_xp}, {multiplier}, {balance} (leeg = tekst uit het taalbestand)"
+  top-page-size: "Ranglijst: items per pagina"
+  top-page-size-description: "Posities per pagina in /baltop"
+  top-cache: "Ranglijst: cache (s)"
+  top-cache-description: "Hoe lang de gesorteerde ranglijst wordt hergebruikt (0 = altijd opnieuw berekenen)"
+  history-max: "Boekingsjournaal: bewaarde items"
+  history-max-description: "Boekingen die voor de hele server worden bewaard voor geschiedenis en overzichten (oudste verdwijnen eerst; 500 tot 20.000)"
+command:
+  account: "account"
+web:
+  unavailable: "<red>De webpagina vereist Vystorm Core 0.24.0 of nieuwer met ingeschakeld webplatform."
+  module:
+    title: "XP-account"
+    description: "Saldo, betalingen, ranglijst en online bonus"
+  error:
+    offline: "Hiervoor moet je in het spel zijn: de XP wordt van je ervaringsbalk afgehaald."
+    bad-action: "Onbekende actie (toegestaan: give, take, set)."
+    bad-request: "Ongeldig verzoek."
+    busy: "Dit verzoek wordt nog verwerkt. Even geduld."
+  # Teksten van de webpagina (browser / overlay van de Vystorm-client); placeholders tussen {accolades}.
+  ui:
+    goal:
+      title: "XP-doel"
+      progress: "{progress} / {target} XP"
+      remaining: "Nog {remaining} XP"
+    tab:
+      account: "Account"
+      pay: "Betalen"
+      top: "Ranglijst"
+      admin: "Beheer"
+    loading: "Laden…"
+    balance: "Saldo"
+    online: "In het spel"
+    offline: "Offline"
+    limit: "Limiet: {limit}"
+    info: "1 geldeenheid is 1 echt XP-punt. Het saldo volgt je ervaringsbalk live."
+    no-account: "Je hebt nog geen XP-account. Het wordt aangemaakt zodra je het spel binnenkomt."
+    reward:
+      afk: "Gepauzeerd zolang je inactief bent. De reeks blijft behouden; activiteit hervat de bonus."
+      title: "Online bonus"
+      disabled: "De online bonus is uitgeschakeld op deze server."
+      none: "Geen actieve reeks. Blijf in het spel om er een te starten."
+      active: "Reeks {streak} · volgende uitbetaling {xp} XP"
+      next-in: "Volgende uitbetaling over {time}"
+      due: "Uitbetaling is aan de beurt…"
+      paused: "Gepauzeerd: kom binnen {minutes} min terug om reeks {streak} te behouden (volgende uitbetaling {xp} XP)."
+      rules: "Eerste uitbetaling {base} XP na {interval}; elk voltooid interval verhoogt de volgende uitbetaling met {growth} %. Bij vertrek blijft de reeks {grace} min behouden."
+    pay:
+      intro: "Je saldo: {amount}. De XP wordt direct van je ervaringsbalk afgehaald."
+      target: "Speler"
+      amount: "Bedrag ({currency})"
+      submit: "Doorgaan"
+      confirm-title: "Betaling bevestigen"
+      confirm: "{amount} naar {player} sturen? De XP wordt direct van je ervaringsbalk afgehaald."
+      confirm-button: "Betalen"
+      offline: "Kom in het spel om te betalen: de XP wordt van je ervaringsbalk afgehaald."
+      sending: "Versturen…"
+      unsure: "De server antwoordde niet op tijd. Controleer je saldo – hetzelfde formulier opnieuw versturen kan niet dubbel betalen."
+    top:
+      empty: "De XP-ranglijst is nog leeg."
+      rank: "Positie"
+      player: "Speler"
+      amount: "Saldo"
+      level: "Level"
+      you: "jij"
+      own: "Jouw positie: #{rank} – {amount}"
+      page: "Pagina {page} van {pages} · {total} accounts"
+      age: "stand van {seconds} s geleden"
+      previous: "« Terug"
+      next: "Volgende »"
+      refresh: "Vernieuwen"
+      pay: "Betalen"
+      pay-hint: "Betaal XP aan {player}"
+    admin:
+      lookup-title: "Saldo opzoeken"
+      lookup: "Opzoeken"
+      lookup-result: "{player}: {amount} (level {level})"
+      change-title: "Saldo wijzigen"
+      action: "Actie"
+      give: "Geven"
+      take: "Afnemen"
+      set: "Instellen"
+      player: "Speler"
+      amount: "XP-punten"
+      apply: "Toepassen"
+      confirm-title: "Wijziging bevestigen"
+      confirm-give: "{amount} aan {player} geven?"
+      confirm-take: "{amount} van {player} afnemen?"
+      confirm-set: "Het saldo van {player} instellen op {amount}?"
+      settings: "Serverinstellingen"
+      settings-hint: "Beginsaldo, valuta, online bonus en ranglijst."
+      settings-open: "Instellingen openen"
+      settings-game: "In het spel: /vsettings → Server → XP-economie"
+# Vystorm-clientmod (native HUD, toasts en paneel); spelers zonder de mod houden chat, actiebalk en dialogen.
+client:
+  summary-paid: "Totaal online bonus: {amount}."
+  payment-popups: "Gebruik een toast voor inkomende betalingen"
+  notices: "Meldingen van de online bonus"
+  silent: "Stil"
+  summary: "Samenvatting per 15 minuten"
+  each: "Elke uitbetaling"
+  settings-title: "Weergave van het XP-account"
+  settings-description: "Native weergaven van de Vystorm-clientmod (alleen met de mod)."
+  hud: "Saldo in de HUD"
+  hud-description: "Toont je XP-saldo en de afteller van de online bonus rechtsboven."
+  hud-title: "XP-account"
+  hud-balance: "{amount}"
+  hud-level: "Level {level}"
+  hud-reward-active: "Bonus +{next_xp} XP over {seconds} s"
+  hud-reward-none: "Geen online-bonusreeks"
+  reward-title: "Online bonus +{xp} XP"
+  reward-text: "Reeks {streak} · volgende uitbetaling {next_xp} XP"
+  payment-title: "{amount} ontvangen"
+  payment-text: "van {player}"
+  panel-balance: "Saldo"
+  panel-level: "Level"
+  panel-limit: "Limiet"
+  panel-account: "Jouw XP"
+  panel-reward: "Online bonus"
+  panel-reward-next: "Volgende uitbetaling {next_xp} XP (reeks {streak})"
+  panel-goal: "Spaardoel"
+  panel-goal-notify: "Je krijgt een melding zodra het doel is bereikt."
+  panel-pay: "XP sturen"
+  panel-pay-target: "Speler"
+  panel-pay-amount: "XP-punten"
+  panel-pay-submit: "Betaling bekijken"
+  panel-pay-favorite: "Opgeslagen ontvanger"
+  panel-pay-favorite-none: "Kies op naam"
+  panel-pay-preview-title: "Betaling controleren"
+  panel-pay-confirm: "Betaling bevestigen"
+  panel-pay-cancel: "Annuleren"
+  panel-top: "Ranglijst"
+  panel-top-loading: "Ranglijst laden …"
+  panel-top-rank: "#"
+  panel-top-name: "Speler"
+  panel-top-amount: "XP-punten"
+  panel-top-own: "Jouw positie: #{rank} – {amount}"
+  panel-refresh: "Vernieuwen"
+  panel-web: "Openen op web"
+  panel-settings: "Serverinstellingen"
+  hud-bonus: "Bonus +{next_xp} XP over {time}"
+  panel-hud-settings: "HUD-weergave"
+  panel-more: "Meer"
+  panel-more-requests: "Betalingsverzoeken"
+  panel-more-request: "XP aanvragen"
+  panel-request: "XP aanvragen"
+  panel-request-intro: "De speler bevestigt het verzoek voordat er XP verschuift. Het verloopt na 24 uur."
+  panel-request-choose: "Speler kiezen"
+  panel-request-player-chosen: "Speler: {player}"
+  panel-request-player-hint: "Online, in de buurt, recent of zoek op naam"
+  panel-request-player: "Speler"
+  panel-request-player-type: "Spelersnaam"
+  panel-request-amount: "XP-punten"
+  panel-request-purpose: "Doel"
+  panel-request-purpose-hint: "1 tot 80 tekens; de speler ziet het"
+  panel-request-send: "Verzoek versturen"
+  panel-request-close: "Sluiten"
+  panel-request-missing-player: "Kies eerst een speler."
+  panel-request-no-picker: "Typ de naam van de speler in het formulier."
+  panel-request-pick-title: "XP aanvragen bij"
+  panel-request-pick-subtitle: "De speler die je kiest krijgt het verzoek"
+
+privacy:
+  title: "Zichtbaarheid van account"
+  description: "Geldt op deze server ongeacht de saldo-backend. Je eigen weergave en geautoriseerde beheerderscontroles blijven beschikbaar."
+  hidden: "Verberg saldo en ranglijstvermelding voor andere spelers"
+  unavailable: "Dit saldo is niet openbaar beschikbaar."
+  save-failed: "Kon de zichtbaarheid niet opslaan. De vorige instelling blijft actief."
+  usage: "/economy privacy <on|off> — on verbergt je account."
+  enabled: "Je account is nu verborgen voor openbare ranglijsten en saldovragen van spelers."
+  disabled: "Je account kan weer openbaar worden getoond."
+requests:
+  inbox-full: "De ontvanger heeft al 20 openstaande verzoeken."
+  resolved: "Verzoek {id} gemarkeerd als {result}."
+  evidence: "{id}: {payer} → {payee}, {amount} XP. Overeenkomende bewaarde boekingen: {rows}."
+  queue: "Verzoeken die op beoordeling wachten: {count}."
+  review-title: "Verzoek afhandelen"
+  server-capacity: "De server heeft zijn limiet voor actieve verzoeken bereikt."
+  retry: "Je kunt dit verzoek opnieuw proberen voordat het verloopt."
+  join: "Je hebt {count} openstaande verzoeken. Het eerste verloopt over {time}. Bekijk ze met /economy requests."
+  cancel: "[Annuleren]"
+  cancelled: "Verzoek geannuleerd. Er is geen XP verschoven."
+  created: "{count} verzoeken aangemaakt voor in totaal {amount}. Er is nog geen XP verschoven."
+  received: "{player} vraagt {amount} voor: {purpose}. Bekijk met /economy requests."
+  empty: "Je hebt geen recente betalingsverzoeken."
+  row: "{payer} → {payee}: {amount} · {purpose} · {state}"
+  accept: "[Betaling controleren]"
+  decline: "[Weigeren]"
+  declined: "Verzoek geweigerd."
+  saved: "Voorkeur voor verzoeken opgeslagen."
+  limits: "Je betalingslimieten: {single} per overdracht, {daily} per UTC-dag (0 = onbeperkt). Vandaag gebruikt/gereserveerd: {spent}. Deze limieten gelden voor spelersbetalingen, niet voor shop/Vault of vanilla XP-wijzigingen."
+  confirm: "{amount} betalen aan {player}? Doel: {purpose}"
+  preview: "Saldo: {before} → {after}; level: {levelBefore} → {levelAfter}."
+  paid: "Betaling voltooid."
+  review: "De uitkomst van de betaling moet door een beheerder worden beoordeeld. Stuur geen nieuwe betaling voordat dit is gecontroleerd."
+  dialog-title: "XP aanvragen bij {player}"
+  dialog-intro: "{player} krijgt een verzoek en bevestigt het voordat er XP verschuift. Het verloopt na 24 uur."
+  dialog-purpose: "Doel"
+  dialog-send: "Verzoek versturen"
+  state:
+    cancelled: "geannuleerd"
+    open: "wacht op je bevestiging (verloopt na 24 uur)"
+    processing: "onderbroken of wacht op controle; niet herhalen"
+    paid: "betaald"
+    declined: "geweigerd"
+    failed: "niet voltooid"
+    expired: "verlopen"
+  error:
+    usage: "Gebruik /economy request <player> <XP> <purpose>, split <total XP> <player,player> <purpose>, requests [accept|decline|cancel <ID>], requestblock <player> on|off, of limits [single daily]."
+    invalid: "Gebruik geldige speler-/verzoek-ID's en gehele XP-waarden van 0 tot 2147483647. Verzoeken vereisen minstens 1 XP per betaler."
+    account: "Die speler heeft geen bekend account."
+    purpose: "Voer een doel van 1–80 tekens in zonder stuurtekens."
+    capacity: "De limiet voor verzoeken of reserveringen is bereikt. Handel eerst bestaande items af."
+    rate: "Je kunt maximaal 16 betalingsverzoeken per minuut aanmaken."
+    blocked: "De ontvanger heeft betalingsverzoeken van jou geblokkeerd."
+    not-open: "Dat verzoek is niet beschikbaar, verlopen of al afgehandeld."
+    single: "Deze betaling overschrijdt je limiet per overdracht. Wijzig die met /economy limits."
+    daily: "Deze betaling overschrijdt je resterende limiet voor de UTC-dag."
+    storage: "De opslag van betalingsverzoeken/limieten is niet beschikbaar. Er is geen nieuwe betaling gestart; vraag een beheerder dit te controleren."
+history:
+  scope: "Recent geregistreerde economieboekingen (maximaal {max} items op deze server). Vanilla XP-wijzigingen zijn niet inbegrepen; recente items kunnen bij een crash vóór de volgende opslag verloren gaan."
+  empty: "Geen geregistreerde boekingen voor je account."
+  row: "{time} · {cause}: {delta} XP → {balance} XP · ID {id}"
+  exported: "Momentopname opgeslagen in exports/{file}. Vraag een beheerder om het bestand."
+  unavailable: "De boekingsgeschiedenis kon niet worden gelezen of opgeslagen. Je saldo wordt apart beheerd."
+  usage: "Gebruik /economy history of /economy history export."
+  cause:
+    fund: "Donatiedoel"
+    term: "Termijndeposito"
+    bank: "XP-bank"
+    standing: "Periodieke betaling"
+    pay: "Spelersbetaling"
+    debit: "Economie-/API-debet"
+    credit: "Economie-/API-credit"
+    set: "Saldocorrectie"
+
+# Core-configuratie-editor (/vadmin config XPVaultEconomy, Core 0.27.0+)
+config-editor:
+  storage-yaml: "Lokaal bestand"
+  storage-mysql: "MySQL (gedeelde Vystorm-database)"
+cheque:
+  origin: "Inwisselen op de uitgevende server: {server}"
+  room: "Je inventaris heeft plek voor {count} cheques."
+  usage: "/economy cheque [XP] [1–64]. Sneak en klik met rechts om in te wisselen."
+  insufficient: "<red>Je hebt {amount} hiervoor nodig."
+  no-space: "<red>Maak eerst {count} inventarisvakken vrij."
+  issued: "<green>{count} × {amount} ({total}). Sneak en klik met rechts om in te wisselen."
+  redeemed: "<green>Cheque van {amount} ingewisseld (uitgegeven door {player})."
+  invalid: "<red>Deze cheque is ongeldig of al ingewisseld."
+  full: "<red>Je XP-saldo is te vol voor deze cheque. Hij blijft geldig."
+  unavailable: "<red>Cheques zijn momenteel niet beschikbaar. Een beheerder moet het serverlogboek controleren."
+  item-name: "XP-cheque · {amount}"
+  item-issuer: "Uitgegeven door {player}"
+  item-hint: "Sneak en klik met rechts om in te wisselen"
+  admin-info: "<gray>Openstaande XP-cheques: {count} met een totale waarde van {amount}."
+playermenu:
+  standing: "<aqua>Periodieke betaling aan {player}"
+  standing-lore: "<gray>Betaal automatisch elk interval"
+  bank: "<light_purple>Voeg {player} toe aan je XP-bank"
+  bank-lore: "<gray>Daarna kunnen ze storten en opnemen"
+  pay: "<green>Betaal {player}"
+  pay-lore: "<gray>Je saldo: {amount}"
+  request: "<yellow>Vraag XP aan {player}"
+  request-lore: "<gray>Ze bevestigen voordat er XP verschuift"
+  history: "<gold>Boekingsgeschiedenis van {player}"
+  history-lore: "<gray>Saldo: {amount} · laatste 10 boekingen in de chat"
+bank:
+  disabled: "<red>XP-banken zijn uitgeschakeld op deze server."
+  usage: "<yellow>Gebruik /economy bank [list | info BANK | create NAME | deposit BANK XP | withdraw BANK XP | add BANK PLAYER | remove BANK PLAYER | delete BANK]."
+  created: "<green>XP-bank {bank} aangemaakt. Voeg leden toe en stort XP: /economy bank"
+  deposited: "<green>{amount} gestort op {bank}. Banksaldo: {balance}."
+  withdrawn: "<green>{amount} opgenomen van {bank}. Banksaldo: {balance}."
+  member-added: "<green>{player} is nu lid van {bank} en kan storten en opnemen."
+  member-removed: "<gray>{player} is geen lid meer van {bank}."
+  closed: "<gray>XP-bank {bank} gesloten; de XP ging naar de eigenaar."
+  close-title: "{bank} sluiten?"
+  close-question: "De XP-bank {bank} sluiten? De {amount} gaan naar de eigenaar {player}. Dit kan niet ongedaan worden gemaakt."
+  none: "<gray>Je maakt nog geen deel uit van een XP-bank. Maak er een met /economy bank create NAME"
+  list-header: "<gold>XP-banken ({count}):"
+  list-row: "<yellow>{bank}<gray>: {amount} · eigenaar {owner} · {members} leden"
+  button-open: "[Openen]"
+  button-open-hover: "Klik: toon deze bank"
+  button-manage: "[Beheren]"
+  button-manage-hover: "Klik: stort, neem op en beheer leden in een dialoog"
+  info-balance: "<gold>XP-bank {bank}: {amount}"
+  info-owner: "<gray>Eigenaar: {player}"
+  info-members: "<gray>Leden: {players}"
+  info-no-members: "geen"
+  log-empty: "<gray>Nog geen boekingen."
+  log-header: "<gray>Laatste boekingen:"
+  log-row: "<gray>{time} · {player}: <white>{delta}</white> → {balance}"
+  dialog-title: "XP-banken"
+  dialog-intro: "XP in een bank wordt gedeeld met de leden, is veilig als je sterft en maakt geen deel uit van je XP-balk of de ranglijst."
+  dialog-none: "<gray>Je maakt nog geen deel uit van een XP-bank."
+  dialog-bank: "{bank} ({amount})"
+  dialog-name: "Nieuwe bank (3-16 letters, cijfers, _ of -)"
+  dialog-create: "Bank aanmaken"
+  dialog-bank-title: "XP-bank {bank}"
+  dialog-yours: "Je eigen saldo: {amount}"
+  dialog-member: "Naam van lid"
+  dialog-deposit: "Storten"
+  dialog-withdraw: "Opnemen"
+  dialog-add: "Lid toevoegen"
+  dialog-remove: "Lid verwijderen"
+  dialog-close: "Bank sluiten"
+  dialog-add-title: "{player} aan een bank toevoegen"
+  dialog-add-intro: "Kies de bank waaraan {player} moet worden toegevoegd. Leden kunnen storten en opnemen."
+  admin-info: "<gray>XP-banken: {count} met in totaal {amount}."
+  error:
+    amount: "Voer een geheel XP-bedrag van minstens 1 in (ook 2.5k of 1m)."
+    unknown: "Die XP-bank bestaat niet of je bent geen lid."
+    not-member: "Alleen de eigenaar en leden kunnen deze bank gebruiken."
+    not-owner: "Alleen de eigenaar van de bank kan dat doen."
+    full: "De bank kan niet zoveel XP bevatten."
+    insufficient: "Niet genoeg XP daarvoor."
+    player-full: "Je saldo kan niet zoveel XP aan; de bank houdt het."
+    owner-full: "Het saldo van de eigenaar kan de XP van de bank niet aan; de bank blijft open."
+    name: "Banknamen hebben 3-16 letters, cijfers, _ of - nodig."
+    taken: "Die banknaam is al in gebruik."
+    owned: "Je bezit al {max} banken."
+    member: "Die speler zit al in deze bank (of is geen lid om te verwijderen)."
+    members: "Een bank kan maximaal {max} leden hebben."
+    account: "Dat spelersaccount is nog niet bekend."
+    invalid: "Dat bedrag is niet geldig."
+    capacity: "De server heeft zijn banklimiet bereikt."
+    storage: "XP-banken zijn momenteel niet beschikbaar; er is geen XP verschoven. Een beheerder moet het serverlogboek controleren."
+    deposit-denied: "Je mag niet storten in deze kas."
+    spend-denied: "Je mag niet opnemen uit deze kas."
+    single-limit: "De opname overschrijdt je limiet per betaling."
+    daily-limit: "De opname overschrijdt je resterende daglimiet."
+fund:
+  digest: "{title} heeft {amount} aan bijdragen ontvangen."
+  waiting: "Wacht op uitbetaling"
+  refunding: "Terugbetalingen in behandeling"
+  refund-wait: "Maak {space} XP aan portemonneeruimte vrij voor je terugbetaling van {title}."
+  awaiting: "Wacht op uitbetaling. Maak {space} XP aan portemonneeruimte vrij voor {title}."
+  title: "🎯 Donatiedoelen"
+  close: "Sluiten"
+  intro: "Verzamel samen XP: als het doel wordt bereikt, krijgt de eigenaar het; als de deadline eerder verstrijkt, krijgt iedereen zijn XP terug."
+  none: "<gray>Er zijn geen open donatiedoelen."
+  row: "<gold>#{id}</gold> <white>{title}</white> <gray>door {owner} · {raised}/{target} ({percent} %) · nog {time}"
+  button-create: "＋ Doel openen"
+  button-donate: "Doneer aan #{id} {title}"
+  button-cancel: "#{id} annuleren"
+  button-open: "Doel openen"
+  button-give: "Doneren"
+  create-title: "Nieuw donatiedoel"
+  create-intro: "Een titel, een doel (minstens {min}) en een looptijd van maximaal {days} dagen."
+  input-title: "Titel"
+  input-target: "Doel"
+  input-days: "Dagen"
+  donate-title: "Doneren: {title}"
+  opened: "<green>✔ Je donatiedoel is geopend."
+  donated: "<green>✔ Je hebt {amount} gedoneerd aan \"{title}\"."
+  donation-received: "<green>{player} heeft {amount} gedoneerd aan \"{title}\"."
+  reached: "<gold>🎯 \"{title}\" heeft het doel bereikt: {amount} staan op je account."
+  reached-inbox: "Je donatiedoel \"{title}\" is bereikt: {amount} XP zijn op je account gestort."
+  expired: "<gray>\"{title}\" is verlopen zonder het doel te bereiken; je {amount} zijn terug."
+  expired-inbox: "Het donatiedoel \"{title}\" is verlopen; je {amount} XP zijn terugbetaald."
+  cancelled: "<gray>\"{title}\" is geannuleerd; je {amount} zijn terug."
+  cancelled-inbox: "Het donatiedoel \"{title}\" is geannuleerd; je {amount} XP zijn terugbetaald."
+  cancel-done: "<green>\"{title}\" geannuleerd, alle donaties terugbetaald."
+  disabled: "<gray>Donatiedoelen zijn uitgeschakeld op deze server."
+  usage: "<gray>/economy fund [list|create|cancel ID]"
+  admin-info: "<gray>Donatiedoelen: {count}"
+  error:
+    title: "<red>Voer een titel in (maximaal 48 tekens)."
+    target: "<red>Het doel moet minstens {min} zijn."
+    days: "<red>Kies 1 tot {days} dagen."
+    capacity: "<red>Je hebt al {max} open doelen."
+    amount: "<red>Voer een geheel positief getal in."
+    insufficient: "<red>Je hebt niet zoveel XP."
+    unknown: "<red>Dat doel bestaat niet of is al vol."
+    closed: "<red>Dat doel is afgelopen."
+    storage: "<red>Donatiedoelen zijn vergrendeld omdat hun bestand niet kon worden gelezen of opgeslagen. Meld het aan een beheerder."
+term:
+  instalment: "Gedeeltelijke uitbetaling voor deposito #{id}. Resterend: {remaining} XP."
+  title: "🏦 Termijndeposito's"
+  close: "Sluiten"
+  intro: "Zet XP vast voor een vaste termijn en krijg het met rente terug als die afloopt – ook als je offline bent. Eerder opnemen geeft de XP zonder rente terug."
+  offer: "<gray>• {days} dag(en): <green>+{rate}"
+  none: "<gray>Je hebt geen termijndeposito's."
+  row: "<gold>#{id}</gold> <white>{amount}</white> <gray>· +{interest} ({rate}) · eindigt over {time}"
+  button-new: "＋ Nieuw termijndeposito"
+  button-early: "#{id} eerder opnemen"
+  button-term: "{days} dag(en) · +{rate}"
+  create-title: "Nieuw termijndeposito"
+  create-intro: "Hoeveel XP wil je vastzetten? Minstens {min}. Je saldo: {balance}. Kies daarna de termijn."
+  confirm-title: "Termijndeposito openen?"
+  confirm: "{amount} vastzetten voor {days} dag(en)? Je krijgt aan het einde {interest} rente ({rate})."
+  opened: "<green>✔ {amount} vastgezet voor {days} dag(en)."
+  early-title: "Eerder opnemen?"
+  early-question: "#{id} ({amount}) nu opnemen? Je verliest de rente van {interest}."
+  withdrawn: "<green>✔ #{id}: {amount} staat weer op je account."
+  matured: "<green>🏦 Termijndeposito #{id} is afgelopen: {amount} + {interest} rente staan weer op je account."
+  matured-inbox: "Termijndeposito #{id} is afgelopen: {amount} XP + {interest} XP rente zijn op je account gestort."
+  payout-blocked: "<red>Termijndeposito #{id} kon niet worden uitbetaald omdat je saldo op het maximum staat. Het wordt uitbetaald zodra er ruimte is."
+  disabled: "<gray>Termijndeposito's zijn uitgeschakeld op deze server."
+  usage: "<gray>/economy term [list|open|withdraw <id>]"
+  admin-info: "<gray>Termijndeposito's: {count} ({amount})"
+  error:
+    amount: "<red>Voer een geheel positief getal in."
+    minimum: "<red>Een termijndeposito vereist minstens {min}."
+    capacity: "<red>Je hebt al {max} termijndeposito's."
+    insufficient: "<red>Je hebt niet zoveel XP."
+    storage: "<red>Termijndeposito's zijn vergrendeld omdat hun bestand niet kon worden gelezen of opgeslagen. Meld het aan een beheerder."
+    unknown: "<red>Zo'n termijndeposito bestaat niet."
+    full: "<red>Je saldo staat op het maximum; de uitbetaling moet wachten."
+    early: "<red>Eerder opnemen is uitgeschakeld op deze server."
+standing:
+  missed-summary: "Gemiste periodieke betalingen: {count} ({first} tot {last}). Gepauzeerde opdrachten: {pauses}. Bekijk met /economy standing."
+  edit-preview: "Betaal {player} {amount} XP vanaf {date}, elke {interval}."
+  edit: "#{id} bewerken"
+  cancel-preview: "De betaling van {amount} XP aan {player} annuleren? Volgende geplande datum: {date}."
+  disabled: "<red>Periodieke betalingen zijn uitgeschakeld op deze server."
+  usage: "<yellow>Gebruik /economy standing [list | add PLAYER XP INTERVAL [RUNS] | pause ID | resume ID | cancel ID]. Interval zoals 12h, 1d of 1w; runs 0 = tot annulering."
+  created: "<green>Periodieke betaling #{id} opgeslagen: {amount} aan {player} elke {interval}. De eerste betaling loopt nu."
+  paid: "<gray>Periodieke betaling #{id}: {amount} betaald aan {player}."
+  paid-last: "<gray>Periodieke betaling #{id}: {amount} betaald aan {player}. Dat was de laatste uitvoering; de opdracht is afgerond."
+  received: "<green>{player} heeft je {amount} betaald (periodieke betaling)."
+  failed: "Periodieke betaling #{id} aan {player} kon niet worden betaald: {reason}"
+  failed-paused: "Periodieke betaling #{id} aan {player} mislukte opnieuw en is nu gepauzeerd: {reason}"
+  join-paused: "<yellow>{count} van je periodieke betalingen zijn gepauzeerd na mislukte betalingen."
+  confirm-title: "Periodieke betaling bevestigen"
+  confirm: "{amount} betalen aan {player} elke {interval} ({runs})? De eerste betaling loopt direct, latere ook als je offline bent. Pauzeer of annuleer op elk moment met /economy standing."
+  runs-unlimited: "tot annulering"
+  runs-count: "nog {runs} uitvoeringen"
+  cancelled: "<gray>Periodieke betaling #{id} geannuleerd."
+  paused: "<gray>Periodieke betaling #{id} gepauzeerd."
+  resumed: "<green>Periodieke betaling #{id} hervat."
+  state-paused: "gepauzeerd"
+  state-active: "actief"
+  state-next: "volgende over {time}"
+  row: "<yellow>#{id}</yellow> → {player}: {amount} elke {interval} · {runs} · {state}"
+  last-error: "<red>(laatste uitvoering mislukt: {reason})"
+  none: "<gray>Je hebt geen periodieke betalingen."
+  list-header: "<gold>Je periodieke betalingen ({count}/{max}):"
+  button-pause: "[Pauzeren]"
+  button-resume: "[Hervatten]"
+  button-cancel: "[Annuleren]"
+  button-hover: "Klik: wijzig deze opdracht"
+  button-list: "[Periodieke betalingen]"
+  button-list-hover: "Klik: toon je periodieke betalingen"
+  incoming-header: "<gold>Aan jou betaald ({count}):"
+  incoming-row: "<gray>{player}: {amount} elke {interval} · {state}"
+  dialog-title: "Periodieke betalingen"
+  dialog-intro: "Betaal een speler elk interval hetzelfde bedrag, bijv. huur of loon. Loopt ook als je offline bent; je betalingslimieten gelden."
+  dialog-incoming: "{count} actieve periodieke betalingen betalen jou."
+  dialog-new: "Nieuwe periodieke betaling"
+  dialog-pause: "#{id} pauzeren"
+  dialog-resume: "#{id} hervatten"
+  dialog-cancel: "#{id} annuleren"
+  dialog-create-title: "Nieuwe periodieke betaling"
+  dialog-create-intro: "Interval zoals 12h, 1d of 2w (minstens {min}). Uitvoeringen: 0 = tot je annuleert."
+  dialog-interval: "Interval"
+  dialog-runs: "Aantal uitvoeringen (0 = onbeperkt)"
+  admin-info: "<gray>Periodieke betalingen: {count}."
+  error:
+    amount: "Voer een geheel XP-bedrag van minstens 1 in (ook 2.5k of 1m)."
+    interval: "Voer een interval in zoals 12h, 1d of 2w, minstens {min} en hoogstens een jaar."
+    runs: "Uitvoeringen moeten een geheel getal zijn van 0 (onbeperkt) tot 1000."
+    capacity: "Je kunt maximaal {max} periodieke betalingen hebben."
+    insufficient: "niet genoeg XP"
+    unknown: "Je hebt geen periodieke betaling met dat nummer."
+    account: "een account is niet meer bekend"
+    permission: "je hebt de toestemming niet meer"
+    payee-full: "het saldo van de ontvanger is vol; je XP is teruggegeven"
+    limit: "het overschrijdt je persoonlijke betalingslimiet"
+    review: "een onverwachte fout; een beheerder moet het logboek controleren"
+    storage: "Periodieke betalingen zijn momenteel niet beschikbaar; er is niets betaald. Een beheerder moet het serverlogboek controleren."
+
+# Commando's via Vystorm Core: beschrijving, hulp en tab-aanvulling per speler. "aliases" direct onder een commando zijn
+# extra hoofdcommando's (serverbreed, de beheerder kiest de talen: Core-config commands.localized-aliases); "name" en
+# "aliases" van een subcommando worden in elke taal geaccepteerd, Engels werkt altijd.
+away:
+  summary: "<green>Terwijl je weg was, heb je <yellow>{amount}</yellow> ontvangen in {count} betalingen van {players}."
+  summary-one: "<green>Terwijl je weg was, heeft {players} je <yellow>{amount}</yellow> betaald."
+
+commands:
+  money:
+    description: "Toon je XP-saldo (of dat van een andere speler)"
+    aliases: []
+    usage: "[PLAYER]"
+  pay:
+    description: "Betaal een speler met XP-punten"
+    aliases: []
+    usage: "[PLAYER [XP]]"
+  baltop:
+    description: "XP-ranglijst van alle accounts"
+    aliases: []
+    usage: "[PAGE]"
+  economy:
+    description: "XP-account, betalingen, banken, periodieke betalingen en beheer"
+    aliases: []
+    sub:
+      account:
+        name: account
+        aliases: []
+        description: "Open je accountdialoog"
+        usage: "[PLAYER]"
+      balance:
+        name: balance
+        aliases: []
+        description: "Toon je saldo of dat van een andere speler"
+        usage: "[PLAYER]"
+      web:
+        name: web
+        aliases: []
+        description: "Open je account op de webpagina"
+      goal:
+        name: goal
+        aliases: []
+        description: "Toon je spaardoel"
+        sub:
+          show:
+            name: show
+            aliases: []
+            description: "Toon je spaardoel"
+          set:
+            name: set
+            aliases: []
+            description: "Stel een spaardoel in"
+            usage: "XP [LABEL]"
+          clear:
+            name: clear
+            aliases: []
+            description: "Verwijder je spaardoel"
+          notify:
+            name: notify
+            aliases: []
+            description: "Melding als het doel is bereikt aan of uit"
+      privacy:
+        name: privacy
+        aliases: []
+        description: "Verberg je saldo voor andere spelers (on) of toon het (off)"
+      statement:
+        name: statement
+        aliases: []
+        description: "Vat je bewaarde boekingen samen per periode en oorzaak"
+        usage: "[1|7|30]"
+        sub:
+          summary:
+            name: summary
+            aliases: []
+            description: "Toon een privé-chatoverzicht van je bewaarde boekingen"
+            usage: "[1|7|30]"
+          export:
+            name: export
+            aliases: []
+            description: "Exporteer een persoonlijk overzicht met totalen en boekingen"
+            usage: "[1|7|30]"
+      history:
+        name: history
+        aliases: []
+        description: "Je laatste boekingen"
+        sub:
+          export:
+            name: export
+            aliases: []
+            description: "Exporteer je boekingen naar een bestand"
+      pay:
+        name: pay
+        aliases: []
+        description: "Betaal een speler met XP-punten"
+        usage: "[PLAYER [XP]]"
+      favorite:
+        name: favorite
+        aliases: []
+        description: "Je favoriete ontvangers"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je favoriete ontvangers"
+          add:
+            name: add
+            aliases: []
+            description: "Voeg een favoriete ontvanger toe"
+            usage: "PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Verwijder een favoriete ontvanger"
+            usage: "PLAYER"
+          pay:
+            name: pay
+            aliases: []
+            description: "Betaal een favoriete ontvanger"
+            usage: "PAYEE XP"
+      request:
+        name: request
+        aliases: []
+        description: "Vraag een speler om een betaling"
+        usage: "PLAYER XP PURPOSE"
+      requests:
+        name: requests
+        aliases: []
+        description: "Je openstaande betalingsverzoeken"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je openstaande betalingsverzoeken"
+          accept:
+            name: accept
+            aliases: []
+            description: "Betaal een verzoek"
+            usage: "ID"
+          decline:
+            name: decline
+            aliases: []
+            description: "Weiger een verzoek"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Annuleer je eigen openstaande betalingsverzoek"
+            usage: "ID"
+      split:
+        name: split
+        aliases: []
+        description: "Verdeel een bedrag over meerdere spelers als betalingsverzoeken"
+        usage: "XP PLAYER,PLAYER... PURPOSE"
+      requestblock:
+        name: requestblock
+        aliases: []
+        description: "Blokkeer of sta betalingsverzoeken van een speler toe"
+        usage: "PLAYER on|off"
+      limits:
+        name: limits
+        aliases: []
+        description: "Toon of stel je persoonlijke betalingslimieten in"
+        usage: "[SINGLE DAILY]"
+      cheque:
+        name: cheque
+        aliases: []
+        description: "Schrijf XP-cheques uit van je saldo"
+        usage: "[XP [COUNT]]"
+      bank:
+        name: bank
+        aliases: []
+        description: "Gedeelde XP-banken"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je banken"
+          info:
+            name: info
+            aliases: []
+            description: "Saldo, leden en boekingen van een bank"
+            usage: "BANK"
+          create:
+            name: create
+            aliases: []
+            description: "Maak een bank aan"
+            usage: "NAME"
+          deposit:
+            name: deposit
+            aliases: []
+            description: "Stort XP op een bank"
+            usage: "BANK XP"
+          withdraw:
+            name: withdraw
+            aliases: []
+            description: "Neem XP op uit een bank"
+            usage: "BANK XP"
+          add:
+            name: add
+            aliases: []
+            description: "Voeg een lid toe"
+            usage: "BANK PLAYER"
+          remove:
+            name: remove
+            aliases: []
+            description: "Verwijder een lid"
+            usage: "BANK PLAYER"
+          delete:
+            name: delete
+            aliases: []
+            description: "Sluit een bank (de rest gaat naar de eigenaar)"
+            usage: "BANK"
+          policy:
+            name: "policy"
+            aliases: []
+            description: "Kasrechten"
+          history:
+            name: "history"
+            aliases: []
+            description: "Auditgeschiedenis"
+      fund:
+        name: "fund"
+        aliases: []
+        description: "Donatiedoelen"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Alle open donatiedoelen"
+          create:
+            name: "create"
+            aliases: []
+            description: "Open een donatiedoel"
+          cancel:
+            name: "cancel"
+            aliases: []
+            description: "Annuleer je doel; donateurs krijgen hun XP terug"
+            usage: "ID"
+      term:
+        name: "term"
+        aliases: []
+        description: "Termijndeposito's"
+        sub:
+          list:
+            name: "list"
+            aliases: []
+            description: "Toon je termijndeposito's"
+          open:
+            name: "open"
+            aliases: []
+            description: "Zet XP vast voor een termijn met rente"
+          withdraw:
+            name: "withdraw"
+            aliases: []
+            description: "Neem een termijndeposito eerder op"
+            usage: "ID"
+      standing:
+        name: standing
+        aliases: []
+        description: "Periodieke betalingen"
+        sub:
+          list:
+            name: list
+            aliases: []
+            description: "Toon je periodieke betalingen"
+          add:
+            name: add
+            aliases: []
+            description: "Betaal een speler elk interval een vast bedrag"
+            usage: "PLAYER XP INTERVAL [RUNS]"
+          pause:
+            name: pause
+            aliases: []
+            description: "Pauzeer een periodieke betaling"
+            usage: "ID"
+          resume:
+            name: resume
+            aliases: []
+            description: "Hervat een periodieke betaling"
+            usage: "ID"
+          cancel:
+            name: cancel
+            aliases: []
+            description: "Annuleer een periodieke betaling"
+            usage: "ID"
+      top:
+        name: top
+        aliases: []
+        description: "XP-ranglijst"
+        usage: "[PAGE]"
+      admin:
+        name: admin
+        aliases: []
+        description: "Economiebeheer"
+        sub:
+          import:
+            name: import
+            aliases: []
+            description: "Importeer saldi uit EssentialsX of CMI"
+            usage: "essentials|cmi [RATE] [confirm]"
+          give:
+            name: give
+            aliases: []
+            description: "Geef een speler XP"
+            usage: "PLAYER XP"
+          take:
+            name: take
+            aliases: []
+            description: "Neem XP af van een speler"
+            usage: "PLAYER XP"
+          set:
+            name: set
+            aliases: []
+            description: "Stel het saldo van een speler in"
+            usage: "PLAYER XP"
+          migration:
+            name: migration
+            aliases: []
+            description: "Bekijk opgeslagen portemonnees en controleer migratieback-ups"
+          review:
+            name: review
+            aliases: []
+            description: "Bekijk onderbroken verzoeken"
+            usage: "[ID paid|unpaid]"
+          history:
+            name: history
+            aliases: []
+            description: "De laatste boekingen van een speler"
+            usage: "PLAYER [COUNT]"
+          info:
+            name: info
+            aliases: []
+            description: "Accounts, opslag, cheques, banken en periodieke betalingen"
+          reload:
+            name: reload
+            aliases: []
+            description: "Herlaad config- en taalbestanden"
+
+statement:
+  earliest: "De oudste bewaarde boeking is {date}."
+  title: "XP-overzicht"
+  close: "Sluiten"
+  scope: "Alleen bewaarde economieboekingen: het journaal bewaart {max} items voor deze hele server. Oudere items en vanilla XP-wijzigingen ontbreken; niet-opgeslagen items kunnen bij een crash verloren gaan. Deze totalen zijn niet je saldo of een volledig rekeningoverzicht."
+  period: "Voortschrijdende periode (UTC): {from} tot {until}"
+  total: "{count} boekingen: inkomend {incoming} XP, uitgaand {outgoing} XP, netto {net} XP"
+  row: "{cause}: {count} boekingen, +{incoming} / -{outgoing} XP, netto {net} XP"
+  empty: "Geen bewaarde boekingen in deze periode."
+  days: "Laatste {days} dagen"
+  export: "Deze momentopname exporteren"
+  back: "Terug naar account"
+  exported: "Momentopname opgeslagen in exports/{file}. Vraag een beheerder om het bestand."
+  usage: "Gebruik /economy statement [1|7|30], /economy statement summary [1|7|30] of /economy statement export [1|7|30]. Standaard: 7 dagen."
+  summary-scope: "Laatste {days} dagen: alleen bewaarde economieboekingen (serverjournaal: {max} items). Oudere boekingen en vanilla XP-wijzigingen kunnen ontbreken; dit is niet je saldo."
+
+treasury:
+  allowance: "Storten: {deposit}. Opnemen: {withdraw}. Maximaal {single} XP per opname, nog {remaining} XP tot 00:00 UTC."
+  title: "Kasrechten"
+  intro: "Stel onafhankelijke stort- en opnamerechten in voor bestaande bankleden. Daglimieten worden om middernacht UTC gereset; eigenaren en beheerders houden volledige toegang."
+  single: "Maximum per opname (XP)"
+  daily: "Maximum per UTC-dag (XP)"
+  save: "Ledenbeleid opslaan"
+  saved: "Beleid opgeslagen voor {player} in {bank}."
+  usage: "/economy bank policy BANK SPELER on/off on/off PER_KEER DAGELIJKS; /economy bank history BANK [PAGINA]"
+  history-button: "Auditgeschiedenis"
+  history: "{bank}: auditpagina {page}/{pages}"
+  entry: "{time} {player}: {kind}, {delta} XP; saldo {balance}"
+  policy-change: "Beleidswijziging"
+  policy-detail: "{player}: storten {deposit}, opnemen {withdraw}; per keer {single}, per dag {daily}"
+  "yes": "ja"
+  "no": "nee"
+  deposit-denied: "Je mag niet storten in deze kas."
+  spend-denied: "Je mag niet opnemen uit deze kas."
+  single-limit: "De opname overschrijdt je limiet per betaling."
+  daily-limit: "De opname overschrijdt je resterende daglimiet."
+feature-off: "<red>Deze functie is uitgeschakeld op deze server."
+feature-needs: "<red>Hiervoor is “{name}” ({switch}) nodig, dat op deze server is uitgeschakeld."
+switch-names:
+  bank-deposits: "Bankstortingen en nieuwe banken"
+  online-rewards: "Online bonus"
+  reward-notifications: "Bonusmeldingen"
+  reward-status: "Bonusstatus onder /money"
+  afk-pause: "AFK-pauze"
+  payments: "Betalingen"
+  requests: "Betalingsverzoeken"
+  limits: "Persoonlijke limieten"
+  history: "Boekingsgeschiedenis"
+  privacy: "Saldoprivacy"
+  statements: "Rekeningoverzichten"
+  savings-goal: "Spaardoel"
+  cheques: "XP-cheques"
+  banks: "XP-banken"
+  standing-orders: "Periodieke betalingen"
+  term-deposits: "Termijndeposito's"
+  funds: "Donatiedoelen"
+  leaderboard: "Ranglijst"
+  rankings: "Ranglijsten"
+  account-menu: "Accountmenu"
+  away-summary: "Afwezigheidsoverzicht"
+  player-menu: "Items in het spelersmenu"
+  web: "Webpagina"
+  tutorial: "Handleiding"
+switches:
+  bank-deposits: "Zet uit voor een werking met alleen opnames. Controleer openstaande XP met /economy admin info."
+  online-rewards: "Online bonus: XP voor online doorgebrachte tijd"
+  reward-notifications: "Een bericht bij elke uitbetaling van de online bonus"
+  reward-status: "Status van de online bonus onder /money"
+  afk-pause: "De online bonus pauzeert voor inactieve spelers"
+  payments: "Spelersbetalingen: /pay, favorieten en het betaalformulier"
+  requests: "Betalingsverzoeken en rekening splitsen"
+  limits: "Persoonlijke limieten per betaling en per dag"
+  history: "Eigen boekingsgeschiedenis met export"
+  privacy: "Spelers mogen hun saldo verbergen"
+  statements: "Rekeningoverzichten over 1, 7 of 30 dagen"
+  savings-goal: "Persoonlijk spaardoel met voortgang"
+  cheques: "Nieuwe XP-cheques (bestaande kunnen nog worden ingewisseld)"
+  banks: "Gedeelde XP-banken"
+  standing-orders: "Periodieke betalingen op vaste intervallen"
+  term-deposits: "Termijndeposito's met rente"
+  funds: "Donatiedoelen met terugbetaling"
+  leaderboard: "Ranglijst (/baltop)"
+  rankings: "Ranglijst xpvault:balance voor borden en placeholders (vereist Vystorm Core 0.67.0)"
+  account-menu: "Accountmenu (/economy, hoofdmenu)"
+  away-summary: "Overzicht van betalingen die offline zijn ontvangen"
+  player-menu: "Items in het spelersmenu"
+  web: "Webpagina van het XP-account"
+  tutorial: "Handleiding in het hoofdmenu"
+placeholder:
+  balance: "XP-saldo van de speler (getal)"
+  balance_formatted: "XP-saldo met scheidingstekens en valutanaam"
+  level: "Level dat het saldo bereikt"
+  rank: "Plek in de ranglijst, leeg als niet vermeld"
+  top: "Naam of saldo op een ranglijstplek"
+  bank_total: "XP in de banken van de speler"
+  banks_count: "Banken waartoe de speler behoort"
+  goal_percent: "Voortgang van het spaardoel in procenten, leeg zonder doel"
+  reward_streak: "Reeks van de online bonus"
+  reward_next_xp: "XP van de volgende online bonus"
+  reward_remaining: "Seconden tot de volgende online bonus"
+  accounts: "Aantal accounts"
+config-error: "<red>config.yml is niet geladen: YAML-fout bij {problem}. Het bestand is ongewijzigd gelaten en de laatste goede instellingen blijven actief."
+rankings:
+  balance:
+    label: "Rijkste spelers"
+    description: "XP-saldo; spelers die hun saldo hebben verborgen worden niet vermeld"
+
+qol:
+  settings: "Betalingsinstellingen"
+  cheques: "Cheques uitgeven"
+  each: "XP per cheque"
+  count: "Aantal cheques"
+  preview: "Voorbeeld"
+  cheque-preview: "{count} × {amount} XP. {total} XP afschrijven?"
+  admin-preview: "{player}: {before} XP → {after} XP"
+  split: "Rekening splitsen"
+  total: "Totaal van de rekening (XP)"
+  players: "Kies betalers"
+  remaining: "Nog beschikbaar vandaag: {amount}"
+  block-name: "Spelersnaam"
+  search: "Zoek geblokkeerde spelers"
+  block: "Speler blokkeren"
+  unblock: "{player} deblokkeren"
+  refund: "“{title}” annuleren en {amount} terugbetalen aan {count} donateurs?"
+  keep: "Doel behouden"
+  cancel: "Annulering bevestigen"
+  single: "Maximum per betaling (XP)"
+  save-limits: "Limieten opslaan"
+  payer-names: "Betalers (namen gescheiden door komma's)"

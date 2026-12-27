@@ -8,7 +8,15 @@
     "it": "Alcune scelte rapide per XPVaultEconomy. Il resto resta predefinito.",
     "pt_br": "Algumas escolhas rápidas para XPVaultEconomy. O resto fica no padrão.",
     "ru": "Несколько быстрых решений для XPVaultEconomy. Остальное останется по умолчанию.",
-    "zh_cn": "XPVaultEconomy 的几个快速选项，其余保持默认。"
+    "zh_cn": "XPVaultEconomy 的几个快速选项，其余保持默认。",
+    "nl": "Een paar snelle keuzes voor XPVaultEconomy. Al het andere blijft op de standaardwaarden.",
+    "pl": "Kilka szybkich wyborów dla XPVaultEconomy. Wszystko inne zostaje na ustawieniach domyślnych.",
+    "id": "Beberapa pilihan cepat untuk XPVaultEconomy. Semua yang lain tetap pada nilai bawaan.",
+    "ja": "XPVaultEconomyのかんたん設定です。それ以外は初期値のままです。",
+    "ko": "XPVaultEconomy를 위한 간단한 선택 몇 가지입니다. 나머지는 기본값으로 유지됩니다.",
+    "tr": "XPVaultEconomy için birkaç hızlı seçim. Geri kalan her şey varsayılan kalır.",
+    "vi": "Vài lựa chọn nhanh cho XPVaultEconomy. Mọi thứ khác giữ mặc định.",
+    "el": "Μερικές γρήγορες επιλογές για το XPVaultEconomy. Όλα τα άλλα μένουν στις προεπιλογές."
   },
   "gameplay": {
     "groups": [
@@ -22,7 +30,15 @@
           "it": "Bonus di presenza",
           "pt_br": "Bônus por tempo online",
           "ru": "Бонус за онлайн",
-          "zh_cn": "在线奖励"
+          "zh_cn": "在线奖励",
+          "nl": "Online bonus",
+          "pl": "Bonus online",
+          "id": "Bonus online",
+          "ja": "オンラインボーナス",
+          "ko": "온라인 보너스",
+          "tr": "Çevrimiçi bonus",
+          "vi": "Thưởng trực tuyến",
+          "el": "Online μπόνους"
         },
         "description": {
           "en": "Players earn new XP for every minute online, growing with their streak.",
@@ -32,7 +48,15 @@
           "it": "I giocatori ricevono nuova XP per ogni minuto online, crescente con la loro serie.",
           "pt_br": "Jogadores ganham XP nova a cada minuto online, crescendo com a sequência.",
           "ru": "Игроки получают новый опыт за каждую минуту в игре, больше с каждой серией.",
-          "zh_cn": "玩家每在线一分钟都会获得新的经验，连续在线越久越多。"
+          "zh_cn": "玩家每在线一分钟都会获得新的经验，连续在线越久越多。",
+          "nl": "Spelers verdienen nieuwe XP voor elke minuut online, steeds meer naarmate hun reeks groeit.",
+          "pl": "Gracze zdobywają nowe XP za każdą minutę online, coraz więcej wraz z serią.",
+          "id": "Pemain mendapat XP baru untuk setiap menit online, makin banyak seiring rangkaiannya.",
+          "ja": "オンライン1分ごとに新しいXPを獲得。連続が長いほど増えます。",
+          "ko": "온라인 1분마다 새 XP를 얻고, 연속이 길수록 늘어납니다.",
+          "tr": "Oyuncular çevrimiçi geçirilen her dakika için yeni XP kazanır, serileriyle birlikte artar.",
+          "vi": "Người chơi nhận XP mới cho mỗi phút trực tuyến, tăng dần theo chuỗi của họ.",
+          "el": "Οι παίκτες κερδίζουν νέα XP για κάθε λεπτό σε σύνδεση, αυξανόμενα με τη σειρά τους."
         },
         "recommended": true,
         "switches": ["online-rewards.enabled", "online-rewards.afk.enabled"]
@@ -47,7 +71,15 @@
           "it": "Banche di XP condivise",
           "pt_br": "Bancos de XP compartilhados",
           "ru": "Общие банки опыта",
-          "zh_cn": "共享经验银行"
+          "zh_cn": "共享经验银行",
+          "nl": "Gedeelde XP-banken",
+          "pl": "Wspólne banki XP",
+          "id": "Bank XP bersama",
+          "ja": "共有XP銀行",
+          "ko": "공유 XP 은행",
+          "tr": "Ortak XP bankaları",
+          "vi": "Ngân hàng XP chung",
+          "el": "Κοινές τράπεζες XP"
         },
         "description": {
           "en": "Named XP pots with members. XP in a bank is not on anyone's XP bar, so it is safe from deaths.",
@@ -57,7 +89,15 @@
           "it": "Riserve di XP con nome e membri. La XP in banca non è su nessuna barra e non si perde alla morte.",
           "pt_br": "Reservas de XP com nome e membros. XP no banco não está em nenhuma barra e não se perde ao morrer.",
           "ru": "Именные копилки опыта с участниками. Опыт в банке не на полосе опыта и не теряется при смерти.",
-          "zh_cn": "带成员的命名经验储蓄。存入银行的经验不在经验条上，死亡时不会丢失。"
+          "zh_cn": "带成员的命名经验储蓄。存入银行的经验不在经验条上，死亡时不会丢失。",
+          "nl": "Benoemde XP-potten met leden. XP in een bank staat op niemands XP-balk en is dus veilig bij overlijden.",
+          "pl": "Nazwane pule XP z członkami. XP w banku nie jest na niczyim pasku XP, więc jest bezpieczne po śmierci.",
+          "id": "Kantong XP bernama dengan anggota. XP di bank tidak ada di bar XP siapa pun, jadi aman dari kematian.",
+          "ja": "メンバー付きの名前付きXPの貯め場。銀行のXPは誰の経験値バーにも載らず、死亡しても安全です。",
+          "ko": "구성원이 있는 이름 붙은 XP 저장소. 은행의 XP는 누구의 XP 바에도 없어서 죽어도 안전합니다.",
+          "tr": "Üyeli, adlandırılmış XP havuzları. Bankadaki XP kimsenin XP çubuğunda değildir, bu yüzden ölümlere karşı güvendedir.",
+          "vi": "Quỹ XP có tên kèm thành viên. XP trong ngân hàng không nằm trên thanh XP của ai, nên an toàn khi chết.",
+          "el": "Ονομασμένα αποθέματα XP με μέλη. Τα XP μιας τράπεζας δεν βρίσκονται στη μπάρα XP κανενός, οπότε είναι ασφαλή από τον θάνατο."
         },
         "recommended": true,
         "switches": ["banks.enabled"]
@@ -72,7 +112,15 @@
           "it": "Depositi vincolati con interessi",
           "pt_br": "Depósitos a prazo com juros",
           "ru": "Срочные вклады с процентами",
-          "zh_cn": "带利息的定期存款"
+          "zh_cn": "带利息的定期存款",
+          "nl": "Termijndeposito's met rente",
+          "pl": "Lokaty terminowe z odsetkami",
+          "id": "Deposito berjangka dengan bunga",
+          "ja": "利息付き定期預金",
+          "ko": "이자가 있는 정기예금",
+          "tr": "Faizli vadeli mevduat",
+          "vi": "Tiền gửi có kỳ hạn có lãi",
+          "el": "Προθεσμιακές καταθέσεις με τόκο"
         },
         "description": {
           "en": "Players lock XP for a fixed term and get it back with interest: the interest is new XP.",
@@ -82,7 +130,15 @@
           "it": "I giocatori vincolano XP per un periodo fisso e la riavranno con gli interessi: gli interessi sono XP nuova.",
           "pt_br": "Jogadores bloqueiam XP por um prazo fixo e a recebem de volta com juros: os juros são XP nova.",
           "ru": "Игроки замораживают опыт на срок и получают его обратно с процентами: проценты — это новый опыт.",
-          "zh_cn": "玩家将经验锁定固定期限，到期连本带息取回：利息是新产生的经验。"
+          "zh_cn": "玩家将经验锁定固定期限，到期连本带息取回：利息是新产生的经验。",
+          "nl": "Spelers zetten XP vast voor een vaste termijn en krijgen het met rente terug: de rente is nieuwe XP.",
+          "pl": "Gracze blokują XP na stały termin i odbierają je z odsetkami: odsetki to nowe XP.",
+          "id": "Pemain mengunci XP untuk jangka tetap dan menerimanya kembali dengan bunga: bunganya adalah XP baru.",
+          "ja": "XPを一定期間預けて、利息付きで受け取ります。利息は新しいXPです。",
+          "ko": "XP를 정해진 기간 동안 묶어 두고 이자와 함께 돌려받습니다. 이자는 새 XP입니다.",
+          "tr": "Oyuncular XP'yi sabit bir süre kilitler ve faiziyle geri alır: faiz yeni XP'dir.",
+          "vi": "Người chơi khóa XP theo kỳ hạn cố định và nhận lại kèm lãi: tiền lãi là XP mới.",
+          "el": "Οι παίκτες κλειδώνουν XP για σταθερό διάστημα και τα παίρνουν πίσω με τόκο: ο τόκος είναι νέα XP."
         },
         "recommended": true,
         "switches": ["term-deposits.enabled"]
@@ -97,7 +153,15 @@
           "it": "Obiettivi di donazione",
           "pt_br": "Metas de doação",
           "ru": "Цели пожертвований",
-          "zh_cn": "捐赠目标"
+          "zh_cn": "捐赠目标",
+          "nl": "Donatiedoelen",
+          "pl": "Cele zbiórek",
+          "id": "Target donasi",
+          "ja": "寄付目標",
+          "ko": "기부 목표",
+          "tr": "Bağış hedefleri",
+          "vi": "Mục tiêu quyên góp",
+          "el": "Στόχοι δωρεών"
         },
         "description": {
           "en": "Players open public goals and anyone donates XP; reached goals pay the owner, missed ones refund every donor.",
@@ -107,7 +171,15 @@
           "it": "I giocatori aprono obiettivi pubblici e chiunque dona XP; raggiunti pagano il creatore, mancati rimborsano i donatori.",
           "pt_br": "Jogadores abrem metas públicas e qualquer um doa XP; metas atingidas pagam o dono, perdidas reembolsam os doadores.",
           "ru": "Игроки открывают публичные цели, любой жертвует опыт; достигнутая цель платит владельцу, проваленная возвращает всё жертвователям.",
-          "zh_cn": "玩家发起公开目标，任何人都可捐赠经验；达成后归发起人，未达成则退还所有捐赠者。"
+          "zh_cn": "玩家发起公开目标，任何人都可捐赠经验；达成后归发起人，未达成则退还所有捐赠者。",
+          "nl": "Spelers openen openbare doelen en iedereen kan XP doneren; bereikte doelen betalen de eigenaar uit, gemiste doelen betalen elke donateur terug.",
+          "pl": "Gracze otwierają publiczne cele, a każdy może wpłacać XP; osiągnięte cele wypłacają właścicielowi, nieosiągnięte zwracają wpłaty darczyńcom.",
+          "id": "Pemain membuka target publik dan siapa pun bisa mendonasikan XP; target tercapai dibayarkan ke pemilik, yang gagal dikembalikan ke setiap donatur.",
+          "ja": "公開の目標を作り、誰でもXPを寄付できます。達成で所有者に支払われ、未達成なら全員に返金されます。",
+          "ko": "공개 목표를 열고 누구나 XP를 기부할 수 있습니다. 달성하면 소유자에게 지급되고, 못 채우면 모든 기부자에게 환불됩니다.",
+          "tr": "Oyuncular herkese açık hedefler açar ve herkes XP bağışlayabilir; ulaşılan hedefler sahibine öder, kaçırılanlar her bağışçıya iade eder.",
+          "vi": "Người chơi mở mục tiêu công khai và ai cũng quyên góp XP được; mục tiêu đạt sẽ trả cho chủ, mục tiêu hụt sẽ hoàn lại cho từng người quyên góp.",
+          "el": "Οι παίκτες ανοίγουν δημόσιους στόχους και όλοι μπορούν να δωρίσουν XP· οι στόχοι που επιτυγχάνονται πληρώνουν τον ιδιοκτήτη, οι αποτυχημένοι επιστρέφουν σε κάθε δωρητή."
         },
         "recommended": true,
         "switches": ["funds.enabled"]
@@ -122,7 +194,15 @@
           "it": "Assegni di XP",
           "pt_br": "Cheques de XP",
           "ru": "Чеки опыта",
-          "zh_cn": "经验支票"
+          "zh_cn": "经验支票",
+          "nl": "XP-cheques",
+          "pl": "Czeki XP",
+          "id": "Cek XP",
+          "ja": "XP小切手",
+          "ko": "XP 수표",
+          "tr": "XP çekleri",
+          "vi": "Séc XP",
+          "el": "Επιταγές XP"
         },
         "description": {
           "en": "Players turn XP into a cheque item that anyone can redeem. Cheques already issued can always be redeemed.",
@@ -132,7 +212,15 @@
           "it": "I giocatori trasformano XP in un assegno che chiunque può incassare. Gli assegni già emessi restano incassabili.",
           "pt_br": "Jogadores transformam XP em um cheque que qualquer um pode resgatar. Cheques já emitidos sempre podem ser resgatados.",
           "ru": "Игроки превращают опыт в чек, который может обналичить любой. Уже выданные чеки всегда можно обналичить.",
-          "zh_cn": "玩家可将经验做成任何人都能兑现的支票。已开出的支票随时可以兑现。"
+          "zh_cn": "玩家可将经验做成任何人都能兑现的支票。已开出的支票随时可以兑现。",
+          "nl": "Spelers veranderen XP in een chequeitem dat iedereen kan inwisselen. Reeds uitgegeven cheques kunnen altijd worden ingewisseld.",
+          "pl": "Gracze zamieniają XP w przedmiot-czek, który każdy może zrealizować. Wystawione już czeki zawsze można zrealizować.",
+          "id": "Pemain mengubah XP menjadi item cek yang bisa ditukar siapa pun. Cek yang sudah diterbitkan selalu bisa ditukar.",
+          "ja": "XPを、誰でも換金できる小切手アイテムにします。発行済みの小切手はいつでも換金できます。",
+          "ko": "XP를 누구나 환전할 수 있는 수표 아이템으로 바꿉니다. 이미 발행된 수표는 언제든 환전할 수 있습니다.",
+          "tr": "Oyuncular XP'yi herkesin bozdurabileceği bir çek eşyasına dönüştürür. Düzenlenmiş çekler her zaman bozdurulabilir.",
+          "vi": "Người chơi biến XP thành vật phẩm séc mà ai cũng đổi được. Séc đã phát hành luôn đổi được.",
+          "el": "Οι παίκτες μετατρέπουν XP σε αντικείμενο επιταγής που μπορεί να εξαργυρώσει οποιοσδήποτε. Οι επιταγές που έχουν ήδη εκδοθεί εξαργυρώνονται πάντα."
         },
         "recommended": true,
         "switches": ["cheques.enabled"]
@@ -149,7 +237,15 @@
           "it": "Nessuna XP nuova (senza bonus di presenza né interessi)",
           "pt_br": "Sem XP nova (sem bônus online nem juros)",
           "ru": "Без нового опыта (без бонуса за онлайн и процентов)",
-          "zh_cn": "不产生新经验（无在线奖励和利息）"
+          "zh_cn": "不产生新经验（无在线奖励和利息）",
+          "nl": "Geen nieuwe XP (zonder online bonus en rente)",
+          "pl": "Brak nowego XP (bez bonusu online i odsetek)",
+          "id": "Tanpa XP baru (tanpa bonus online dan bunga)",
+          "ja": "新しいXPなし（オンラインボーナスと利息なし）",
+          "ko": "새 XP 없음 (온라인 보너스와 이자 제외)",
+          "tr": "Yeni XP yok (çevrimiçi bonus ve faiz olmadan)",
+          "vi": "Không có XP mới (không có thưởng trực tuyến và lãi)",
+          "el": "Χωρίς νέα XP (χωρίς online μπόνους και τόκο)"
         },
         "groups": ["banks", "funds", "cheques"]
       }
@@ -166,7 +262,15 @@
         "it": "Saldo iniziale dei nuovi giocatori?",
         "pt_br": "Saldo inicial dos novos jogadores?",
         "ru": "Стартовый баланс новых игроков?",
-        "zh_cn": "新玩家的初始余额？"
+        "zh_cn": "新玩家的初始余额？",
+        "nl": "Hoeveel moeten nieuwe spelers als start krijgen?",
+        "pl": "Ile mają dostać na start nowi gracze?",
+        "id": "Berapa awalan untuk pemain baru?",
+        "ja": "新規プレイヤーの初期XPはいくつにしますか？",
+        "ko": "새 플레이어는 얼마로 시작할까요?",
+        "tr": "Yeni oyuncular ne kadarla başlasın?",
+        "vi": "Người chơi mới nên bắt đầu với bao nhiêu?",
+        "el": "Με πόσα να ξεκινούν οι νέοι παίκτες;"
       },
       "type": "number",
       "target": "config.yml:economy.first-join-grant",
@@ -183,7 +287,15 @@
         "it": "Premiare il tempo online?",
         "pt_br": "Recompensar tempo online?",
         "ru": "Награждать за время в игре?",
-        "zh_cn": "奖励在线时长？"
+        "zh_cn": "奖励在线时长？",
+        "nl": "Spelers belonen voor online tijd?",
+        "pl": "Nagradzać graczy za czas online?",
+        "id": "Beri hadiah pemain untuk waktu online?",
+        "ja": "オンライン時間に報酬を出しますか？",
+        "ko": "온라인 시간에 보상을 줄까요?",
+        "tr": "Oyuncular çevrimiçi süre için ödüllendirilsin mi?",
+        "vi": "Thưởng cho người chơi theo thời gian trực tuyến?",
+        "el": "Να ανταμείβονται οι παίκτες για τον χρόνο σε σύνδεση;"
       },
       "type": "choice",
       "recommended": "on",
@@ -198,7 +310,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:online-rewards.enabled": true
@@ -214,7 +334,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Nonaktif",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:online-rewards.enabled": false
@@ -232,7 +360,15 @@
         "it": "Attivare le banche condivise?",
         "pt_br": "Ativar bancos compartilhados?",
         "ru": "Включить общие банки?",
-        "zh_cn": "启用共享银行？"
+        "zh_cn": "启用共享银行？",
+        "nl": "Gedeelde banken inschakelen?",
+        "pl": "Włączyć wspólne banki?",
+        "id": "Aktifkan bank bersama?",
+        "ja": "共有銀行を有効にしますか？",
+        "ko": "공유 은행을 켤까요?",
+        "tr": "Ortak bankalar etkinleştirilsin mi?",
+        "vi": "Bật ngân hàng chung?",
+        "el": "Ενεργοποίηση κοινών τραπεζών;"
       },
       "type": "choice",
       "recommended": "on",
@@ -247,7 +383,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:banks.enabled": true
@@ -263,7 +407,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Nonaktif",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:banks.enabled": false
@@ -281,7 +433,15 @@
         "it": "Attivare gli ordini permanenti?",
         "pt_br": "Ativar ordens permanentes?",
         "ru": "Включить регулярные платежи?",
-        "zh_cn": "启用定期转账？"
+        "zh_cn": "启用定期转账？",
+        "nl": "Periodieke betalingen inschakelen?",
+        "pl": "Włączyć zlecenia stałe?",
+        "id": "Aktifkan perintah tetap?",
+        "ja": "定期支払いを有効にしますか？",
+        "ko": "자동이체를 켤까요?",
+        "tr": "Düzenli ödemeler etkinleştirilsin mi?",
+        "vi": "Bật lệnh trả định kỳ?",
+        "el": "Ενεργοποίηση πάγιων εντολών;"
       },
       "type": "choice",
       "recommended": "on",
@@ -296,7 +456,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:standing-orders.enabled": true
@@ -312,7 +480,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Nonaktif",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:standing-orders.enabled": false
@@ -330,7 +506,15 @@
         "it": "Offrire depositi vincolati (vincolare XP, riaverli con interessi)?",
         "pt_br": "Oferecer depósitos a prazo (guardar XP e receber com juros)?",
         "ru": "Предлагать срочные вклады (отложить XP и получить с процентами)?",
-        "zh_cn": "提供定期存款（锁定经验，到期连本带息取回）？"
+        "zh_cn": "提供定期存款（锁定经验，到期连本带息取回）？",
+        "nl": "Termijndeposito's aanbieden (XP een tijdje vastzetten, met rente terug)?",
+        "pl": "Oferować lokaty terminowe (zablokuj XP na jakiś czas, odbierz je z odsetkami)?",
+        "id": "Tawarkan deposito berjangka (kunci XP sementara, terima kembali dengan bunga)?",
+        "ja": "定期預金を提供しますか（XPをしばらく預けて、利息付きで受け取る）？",
+        "ko": "정기예금을 제공할까요 (XP를 잠시 묶어 두고 이자와 함께 돌려받기)?",
+        "tr": "Vadeli mevduat sunulsun mu (XP'yi bir süre kilitle, faiziyle geri al)?",
+        "vi": "Cung cấp tiền gửi có kỳ hạn (khóa XP một thời gian, nhận lại kèm lãi)?",
+        "el": "Προσφορά προθεσμιακών καταθέσεων (κλείδωμα XP για λίγο, επιστροφή με τόκο);"
       },
       "type": "choice",
       "recommended": "on",
@@ -345,7 +529,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:term-deposits.enabled": true
@@ -361,7 +553,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Nonaktif",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:term-deposits.enabled": false
@@ -379,7 +579,15 @@
         "it": "Consentire gli obiettivi di donazione (raccolta comune di XP)?",
         "pt_br": "Permitir metas de doação (jogadores juntam XP)?",
         "ru": "Разрешить сборы (игроки вместе собирают XP)?",
-        "zh_cn": "允许众筹目标（玩家一起筹集经验）？"
+        "zh_cn": "允许众筹目标（玩家一起筹集经验）？",
+        "nl": "Donatiedoelen toestaan (spelers verzamelen samen XP)?",
+        "pl": "Zezwolić na cele zbiórek (gracze zbierają XP razem)?",
+        "id": "Izinkan target donasi (pemain mengumpulkan XP bersama)?",
+        "ja": "寄付目標を許可しますか（プレイヤーがXPを集める）？",
+        "ko": "기부 목표를 허용할까요 (플레이어가 함께 XP를 모으기)?",
+        "tr": "Bağış hedeflerine izin verilsin mi (oyuncular birlikte XP toplar)?",
+        "vi": "Cho phép mục tiêu quyên góp (người chơi cùng gom XP)?",
+        "el": "Να επιτρέπονται οι στόχοι δωρεών (οι παίκτες μαζεύουν XP μαζί);"
       },
       "type": "choice",
       "recommended": "on",
@@ -394,7 +602,15 @@
             "it": "Attivo",
             "pt_br": "Ligado",
             "ru": "Вкл.",
-            "zh_cn": "开启"
+            "zh_cn": "开启",
+            "nl": "Aan",
+            "pl": "Włączone",
+            "id": "Aktif",
+            "ja": "オン",
+            "ko": "켜짐",
+            "tr": "Açık",
+            "vi": "Bật",
+            "el": "Ενεργό"
           },
           "set": {
             "config.yml:funds.enabled": true
@@ -410,7 +626,15 @@
             "it": "Disattivo",
             "pt_br": "Desligado",
             "ru": "Выкл.",
-            "zh_cn": "关闭"
+            "zh_cn": "关闭",
+            "nl": "Uit",
+            "pl": "Wyłączone",
+            "id": "Nonaktif",
+            "ja": "オフ",
+            "ko": "꺼짐",
+            "tr": "Kapalı",
+            "vi": "Tắt",
+            "el": "Ανενεργό"
           },
           "set": {
             "config.yml:funds.enabled": false

@@ -1,0 +1,52 @@
+title: 'XPVaultEconomy'
+permission: xpeconomy.balance
+pages:
+  - title: 'XP như tiền'
+    text: |
+      XP trong ví đi theo thanh kinh nghiệm của bạn. Chết có thể làm mất XP trong ví. Khi có ngân hàng, /economy bank deposit Savings 100 chuyển 100 XP vào ngân hàng tên Savings của bạn, nơi cái chết không lấy đi được.
+
+      1. Nhận hoặc mất XP như bình thường.
+      2. Mở tài khoản trong menu Vystorm: /vmenu → Kinh tế → Tài khoản XP (hoặc /economy). Trong trò chuyện: /money, /bal hoặc /economy balance.
+      3. Khi vào game lần đầu, XP thật bạn đang có sẽ được chuyển vào tài khoản.
+      4. Giới hạn mặc định là 2.000.000.000 điểm XP; cấu hình máy chủ có thể đổi tên tiền tệ và giới hạn.
+  - title: 'Số dư của bạn và người khác'
+    text: |
+      1. Gõ /money hoặc /bal để xem số dư của bạn.
+      2. Hoặc: /economy balance.
+      3. Với tài khoản người chơi khác đã biết: /money <player> hoặc /economy balance <player>.
+      4. Xem tài khoản người khác cần xpeconomy.balance.others. Không có quyền này bạn chỉ thấy số dư của mình.
+  - title: 'Trả XP cho người chơi'
+    permission: xpeconomy.pay
+    text: |
+      Thanh toán chuyển điểm XP thật giữa các tài khoản người chơi đã biết ngay lập tức.
+
+      1. Mở /vmenu → Kinh tế → Tài khoản XP và chọn "Gửi XP".
+      2. Nhập người chơi và số tiền, nhấp "Tiếp tục" rồi xác nhận thanh toán.
+      3. Bằng lệnh: /pay <player> <XP points> (ví dụ /pay Alex 250) hoặc /economy pay.
+      4. Số tiền phải là số nguyên dương. Bạn không thể tự trả cho mình. Người nhận phải đã có tài khoản được biết; nếu có gì thất bại, không có khoản trả một phần nào được giữ lại.
+  - title: 'Thưởng trực tuyến'
+    text: |
+      Mặc định, thưởng trực tuyến trả XP sau mỗi phút trực tuyến trọn vẹn. Lần trả đầu là 2 XP; mỗi phút hoàn thành tăng lần trả tiếp theo thêm 2 %.
+
+      1. Ở lại trực tuyến 60 giây.
+      2. Mặc định khoản trả hiện trên thanh hành động.
+      3. Tài khoản XP trong menu Vystorm và /money hiện chuỗi, lần trả tiếp theo và thời gian còn lại.
+      4. Nếu bạn quay lại trong 30 phút, chuỗi, phút đã bắt đầu và XP lẻ được giữ. Các mặc định này có thể đổi trên máy chủ; thưởng cũng có thể bị tắt.
+  - title: 'Bảng xếp hạng XP'
+    permission: xpeconomy.top
+    text: |
+      Bảng xếp hạng hiện các tài khoản có nhiều điểm XP nhất: hạng, tên, số dư và cấp.
+
+      1. Gõ /baltop (cũng /moneytop, /xptop hoặc /economy top).
+      2. Duyệt bằng /baltop <page> hoặc các nút [Tiếp »] và [« Quay lại].
+      3. Nếu bạn không có trên trang, "Hạng của bạn" hiện vị trí của bạn. Trong tài khoản XP, "Bảng xếp hạng" mở cùng danh sách dưới dạng hộp thoại.
+      4. Người chơi trực tuyến được tính theo XP hiện tại. Danh sách được lưu đệm ngắn (mặc định 30 giây) nên có thể hơi chậm.
+  - title: 'Quản trị kinh tế'
+    permission: xpeconomy.admin
+    text: |
+      Quản trị viên quản lý các tài khoản đã biết bằng /economy admin.
+
+      1. /economy admin info hiện số tài khoản và bộ lưu trữ đang dùng. Đặt số dư ban đầu, tiền tệ, thưởng trực tuyến và bảng xếp hạng tại /vsettings → Máy chủ → Kinh tế XP; /economy admin reload tải lại config.yml và các tệp ngôn ngữ.
+      2. /economy admin give <player> <XP points> cộng XP.
+      3. /economy admin take <player> <XP points> trừ XP.
+      4. /economy admin set <player> <XP points> đặt số dư. Số tiền là số nguyên không âm và không được vượt giới hạn tài khoản.

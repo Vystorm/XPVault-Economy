@@ -1,3 +1,9 @@
+## 1.34.0-26.2 — 2026-12-27
+
+- New languages: Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek. All texts and the tutorial are translated, 16 languages in total. Players get the language of their Minecraft client automatically or pick one with `/language`. Vystorm Core 0.92.0 has the same languages for its own menus and the language selection.
+- Folia: the activity check of the online bonus is safe when players in different regions move at the same time.
+- Permission descriptions (LuckPerms editor, `/help`) are in English.
+
 ## 1.33.2-26.2 — 2026-12-26
 
 - Other plugins can now charge or pay amounts with decimals through Vault (a shop item for 9.99, a tax, a bet of 12.5). Before, every such amount failed with "not enough money". Costs are rounded up to the next whole XP point and payouts are rounded down, so nobody gains XP from rounding: 9.99 costs 10 XP, a payout of 12.5 gives 12 XP. The same applies to XP banks used through Vault.

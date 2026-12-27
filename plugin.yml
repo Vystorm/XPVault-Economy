@@ -9,7 +9,7 @@ depend: [Vault, vystorm_core]
 loadbefore: [MythicMobs, MMOItems, VystormSkills]
 permissions:
   xpeconomy.*:
-    description: Alle Rechte der XP-Wirtschaft
+    description: All XP economy permissions
     default: op
     children:
       xpeconomy.admin: true
@@ -23,34 +23,34 @@ permissions:
       xpeconomy.term: true
       xpeconomy.fund: true
   xpeconomy.balance:
-    description: Eigenes XP-Guthaben ansehen, Kontodialog, Web, Sparziel, Privatsphäre, Verlauf (/money, /bal, /economy)
+    description: View your own XP balance, account dialog, web, savings goal, privacy and history (/money, /bal, /economy)
     default: true
   xpeconomy.balance.others:
-    description: XP-Guthaben anderer Spieler ansehen
+    description: View other players' XP balance
     default: op
   xpeconomy.pay:
-    description: XP an andere Spieler zahlen, Favoriten, Zahlungsanfragen, Aufteilen, Sperren und Limits (/pay, /economy pay|request|split|…)
+    description: Pay XP to other players, favourites, payment requests, splitting, blocks and limits (/pay, /economy pay|request|split|…)
     default: true
   xpeconomy.top:
-    description: XP-Rangliste ansehen (/baltop, /economy top)
+    description: View the XP leaderboard (/baltop, /economy top)
     default: true
   xpeconomy.cheque:
-    description: XP-Schecks ausstellen und einlösen (/economy cheque <XP> [Anzahl], Rechtsklick)
+    description: Write and cash XP cheques (/economy cheque <XP> [amount], right-click)
     default: true
   xpeconomy.bank:
-    description: Gemeinschaftliche XP-Banken erstellen, verwalten, ein- und auszahlen (/economy bank)
+    description: Create and manage shared XP banks, deposit and withdraw (/economy bank)
     default: true
   xpeconomy.standing:
-    description: Daueraufträge an andere Spieler einrichten und verwalten (/economy standing)
+    description: Set up and manage standing orders to other players (/economy standing)
     default: true
   xpeconomy.fund:
-    description: Spendenziele eröffnen und XP spenden (/economy fund)
+    description: Open donation goals and donate XP (/economy fund)
     default: true
   xpeconomy.term:
-    description: XP als Festgeld anlegen und mit Zinsen zurückbekommen (/economy term)
+    description: Put XP in a term deposit and get it back with interest (/economy term)
     default: true
   xpeconomy.admin:
-    description: Guthaben geben/nehmen/setzen, Info, Reload und Server-Einstellungen (/economy admin); enthält alle anderen Rechte
+    description: Give, take and set balances, info, reload and server settings (/economy admin); includes all other permissions
     default: op
     children:
       xpeconomy.balance: true

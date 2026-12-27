@@ -105,6 +105,22 @@ class RewardActivityTest {
         ((RewardChat.Paper) listener).chat(event);
         assertEquals(java.util.List.of(id), seen);
     }
+    @Test void givenFoliaRegionThreads_whenManyPlayersActAtOnce_thenNoActivityIsLost() throws Exception {
+        // On Folia move events for players in different regions run on different threads at the same time.
+        RewardActivity activity = new RewardActivity(() -> 1000, () -> 10_000L);
+        int threads = 8, perThread = 20_000;
+        UUID[][] ids = new UUID[threads][perThread];
+        for (UUID[] row : ids) for (int i = 0; i < perThread; i++) row[i] = UUID.randomUUID();
+        java.util.concurrent.CountDownLatch start = new java.util.concurrent.CountDownLatch(1);
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        java.util.List<java.util.concurrent.Future<?>> done = new java.util.ArrayList<>();
+        for (UUID[] row : ids) done.add(pool.submit(() -> { start.await(); for (UUID id : row) activity.action(id); return null; }));
+        start.countDown();
+        for (java.util.concurrent.Future<?> f : done) f.get(30, java.util.concurrent.TimeUnit.SECONDS);
+        pool.shutdown();
+        long lost = java.util.Arrays.stream(ids).flatMap(java.util.Arrays::stream).filter(id -> activity.eligible(id, 1000, 2000) == 0).count();
+        assertEquals(0, lost, "every player's activity is kept");
+    }
     @Test void givenDisabledPolicy_whenIdle_thenExistingAccrualIsPreserved() {
         assertEquals(50_000, new RewardActivity(() -> 0, () -> 0).eligible(UUID.randomUUID(), 1, 50_001));
     }
